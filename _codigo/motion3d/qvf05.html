@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.opt{left:60px;right:60px;display:flex;justify-content:center}
+.opt .chip{font-size:44px;padding:20px 32px}
+.selo{left:0;right:0;text-align:center}
+.selo span{display:inline-block;background:#ffd21f;color:#0b1b2e;font-size:40px;padding:12px 28px;border-radius:16px;border:4px solid #0b1b2e;letter-spacing:2px}
+.ic img{width:260px;height:260px;border-radius:60px;border:8px solid #fff;box-shadow:0 18px 50px rgba(11,27,46,.35)}
+.psi span{display:inline-block;font-size:60px;color:#0b1b2e;background:#ffd21f;border:8px solid #0b1b2e;border-radius:24px;padding:4px 26px;white-space:nowrap}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel curto sem narração "Qual você faz?" 05: Furou o pneu na rodovia. (12 s) -->
+<div id="ui">
+  <div class="ov selo" data-a="-1" data-b="8.6" data-fx="fade" style="top:215px"><span>QUAL VOCÊ FAZ?</span></div>
+  <div class="ov tt" data-a="-1" data-b="8.6" data-fx="fade" style="top:300px">Furou o pneu<br><b>na rodovia.</b></div>
+  <div class="ov opt" data-a=".6" data-b="5.6" style="top:540px"><span class="chip">A) 🛑 PARA NA FAIXA MESMO</span></div>
+  <div class="ov opt" data-a="1.2" data-b="5.6" style="top:645px"><span class="chip">B) ⚠️ PISCA E ACOSTAMENTO</span></div>
+  <div class="ov opt" data-a="1.8" data-b="5.6" style="top:750px"><span class="chip">C) 🔧 TROCA O PNEU NA PISTA</span></div>
+  <div class="ov opt" data-a="5.6" data-b="8.6" data-fx="fade" style="top:540px"><span class="chip bad">A) ❌ PARA NA FAIXA MESMO</span></div>
+  <div class="ov opt" data-a="5.6" data-b="8.6" style="top:645px"><span class="chip ok">B) ✅ PISCA E ACOSTAMENTO</span></div>
+  <div class="ov opt" data-a="5.6" data-b="8.6" data-fx="fade" style="top:750px"><span class="chip bad">C) ❌ TROCA O PNEU NA PISTA</span></div>
+  <div class="ov opt" data-a="3.2" data-b="5.5" data-fx="up" style="top:880px"><span class="chip y">⏱️ PENSA RÁPIDO...</span></div>
+  <div class="ov opt" data-a="6.3" data-b="8.6" data-fx="up" style="top:870px"><span class="chip" style="font-size:36px">TRIÂNGULO A 30 M OU MAIS ATRÁS</span></div>
+  <div class="ov opt" data-a="6.9" data-b="8.6" data-fx="up" style="top:960px"><span class="chip" style="font-size:36px">🧍 ESPERA FORA DO CARRO, LONGE DA PISTA</span></div>
+  <div class="ov pin psi" id="psi" data-a=".3" data-b="2.9" data-fx="stamp" data-rot="-8"><span>PSSSS!</span></div>
+
+  <div class="ov tt m" data-a="8.7" style="top:215px">Você acertou?<br><b>Comenta aí 👇</b></div>
+  <div class="ov opt" data-a="9.1" data-fx="up" style="top:430px"><span class="chip y">📲 MANDA PRA QUEM PEGA ESTRADA</span></div>
+  <div class="ov end ic" data-a="9.5" style="top:560px"><img src="icon-512.png"></div>
+  <div class="ov end" data-a="9.9" style="top:870px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="10.3" data-fx="up" style="top:1010px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const DUR = 12;
+const $ = id => document.getElementById(id);
+K.ground(0, 0, 160, 0x56606c);
+const faixas = [...Array(16)].map((_, i) => box(2.2, .03, .25, 0xffffff, (i - 8) * 5, .02, 0, s));
+box(160, .03, .3, 0xffd21f, 0, .02, -5.5); box(160, .03, .3, 0xffd21f, 0, .02, 5.5);
+box(160, .04, 4, 0x6b747e, 0, .02, 7.6);                       // acostamento
+const cg = grp(0, 0, 0); const car = K.carro(cg); car.position.set(0, 0, 0);
+// roda da frente do lado da câmera (x 2, z 1.5): murcha depois do furo
+const rodaFD = car.children.filter(m => Math.abs(m.position.x - 2) < .01 && Math.abs(m.position.z - 1.5) < .01 && Math.abs(m.position.y - .72) < .01);
+const bolha = box(1.7, .22, .62, 0x20262e, 2, .11, 1.5, car); // pneu amassado no chão
+const pisca = [box(.3, .32, .3, M(0xffb020, { emissive: 0xffb020, emissiveIntensity: 1.2 }), 3.16, 1.45, 1.3, car), box(.3, .32, .3, M(0xffb020, { emissive: 0xffb020, emissiveIntensity: 1.2 }), -3.16, 1.45, 1.3, car)];
+// triângulo atrás do carro (aparece na explicação)
+const tri = grp(-4.7, 0, 7.4); [[0, 1.1, 0], [-.55, .15, 1.05], [.55, .15, -1.05]].forEach(() => {});
+const trM = M(0xff3b30, { emissive: 0xff3b30, emissiveIntensity: .5 });
+const tl = box(.18, 1.6, .12, trM, -.42, .7, 0, tri); tl.rotation.z = -.5; const tr = box(.18, 1.6, .12, trM, .42, .7, 0, tri); tr.rotation.z = .5; box(1.65, .18, .12, trM, 0, .05, 0, tri);
+K.camKeys([{ t: 0, p: [17, 9, 34], l: [0, 6.4, 2] }, { t: 8.6, p: [18, 8.5, 38], l: [-.5, 6.4, 5.5], e: 'lin' }, { t: 8.6, p: [-14, 8, 37], l: [0, 7.0, 7] }, { t: 12.2, p: [-13, 7.5, 35], l: [0, 7.0, 7], e: 'lin' }]);
+window.setT = t => {
+  K.fundo('linear-gradient(#7fb6e6,#d8ecfb)'); K.zone(0, 0);
+  const enc = io(seg(t, 5.9, 7.8));
+  const v = 9 * (1 - enc);
+  const dd = Math.min(Math.max(t - 5.9, 0), 1.9); const dist = t < 5.9 ? t * 9 : 53.1 + 9 * (dd - dd * dd / 3.8);
+  faixas.forEach((m, i) => { m.position.x = (((i * 5 - dist) % 80) + 80) % 80 - 40; });
+  cg.position.z = mix(0, 6.9, enc); cg.rotation.y = -Math.sin(enc * Math.PI) * .18;
+  // furo: a roda murcha e o carro afunda daquele lado, puxando e tremendo
+  const f = io(seg(t, .3, 1.4));
+  rodaFD.forEach(m => { m.scale.z = mix(1, .62, f); m.position.y = mix(.72, .46, f); });
+  bolha.visible = f > .2; bolha.scale.set(mix(.5, 1, f), 1, 1);
+  car.rotation.x = -.045 * f; car.rotation.z = -.03 * f;
+  car.position.y = v > .5 ? (.03 + .05 * f) * Math.abs(Math.sin(t * (9 + 5 * f))) : 0;
+  cg.rotation.y += t < 5.9 ? Math.sin(t * 7) * .02 * f : 0;
+  pisca.forEach(m => m.visible = t > 5.7 && Math.floor(t * 2.5) % 2 == 0);
+  tri.visible = t > 7.8; tri.scale.setScalar(1.5 * io(seg(t, 7.8, 8.2)));
+  if (t < 2.9) K.pin($('psi'), 2.4, 2.2, 1.5, 120, 0);
+  K.camAt(t); K.cam.updateMatrixWorld(); K.ui(t); K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
