@@ -100,3 +100,16 @@ Retorno do Fernando: "Ficou muito bom. O personagem poderia fechar falando: inst
 - Na cena: placa 4 "INSTALE AGORA / o app é 100% grátis" com a logo, de 15,05 a 18,5 s; fecho escrito de 18,5 a 21,5 s. Captura dos textos: `ALPHA=1 node cap3d.mjs "b02.html?alpha=1" ovb 21.5`.
 - A cada cena gerada a partir do último quadro da anterior o rosto muda um pouco. Três cenas em sequência ainda passa; para vídeos mais longos, partir sempre de `b01/dr-jarvys.png` e emendar com corte seco.
 - Total do B02: 6.060 créditos (2.424 + 2.424 + 1.212).
+
+## B03 "A gasolina some mais rápido depois da metade?" (01/12/2026, sai em 05/12 19h30)
+
+Segundo reel do formato B híbrido (modelo do B01): o Dr. Jarvys feito por IA fala o gancho e o resto é 3D com a mesma voz. Desde 01/12 sai 1 por semana (decisão do teste de formatos; o Fernando liberou os créditos).
+
+- Narração: `../motion/audio/reel-b03-voz.mp3` (Jhony Tygas, eleven_v4, 1 take, 25,0 s, 64 palavras, 365 créditos; flow JM5RaHHourYMBEHndY2d, nó C2g3sAsFLTu9j4sSUqy7, geração HxW3DHrX1bezwlzKrN6a). Transcrição 0 (tempos das palavras no `W0`).
+- Gancho: `../motion/audio/reel-b03-gancho.mp3` (0 a 3,66 s: "A gasolina some mais rápido depois da metade? Calma:"; o mp3 mede 3,71 s, abaixo de 4,0 s) + `b01/dr-jarvys.png` no `heygen-avatar4` (expressive, 9:16, 1080p): 2.424 créditos. Clipe em `b03/clip.mp4` (geração QCwAJGdDhbf9ACE7yY8b). Quadros: `ffmpeg -i b03/clip.mp4 -vf "fps=30,scale=1080:1920" -q:v 2 b03/cf%04d.jpg` (110 quadros, fora do git).
+- Cena `b03.html` (`node cap3d.mjs "b03.html?n=110" frb3 28.3`, em duas metades ao mesmo tempo): gancho com o apresentador; tanque 1 (caixa de vidro com gargalo, gasolina que desce primeiro no gargalo, boia vermelha presa por um braço) com o marcador desenhado em SVG por cima (ponteiro parado no cheio); tanque 2 em degrau (parte larga em cima, estreita embaixo), com o volume saindo em ritmo constante, então o nível e o ponteiro aceleram na parte estreita; rua com o hodômetro parcial zerando; fecho com a logo de 320 px.
+- Peças novas que dá para reaproveitar: marcador de combustível (`#gg`, ponteiro de -78 a +78 graus), mostrador de hodômetro (`#trip`), caixa de líquido com nível (`nivel(malha, fundo, nível, altura)`), rótulos presos em objeto que gira (`wl(grupo, x, y, z)` + `K.pin`).
+- Enquadramento do tanque: câmera a 32 de distância olhando para y 3,9 deixa o objeto de 4 unidades de altura entre 880 e 1.340 px, abaixo do marcador (452 a 752) e da faixa dos chips (745 a 842) e acima da legenda (1.395).
+- Som: `python3 audio_b03.py audb3`, `trilha-02.mp3 -ss 1 -t 28.3`, voz com `adelay=150` e -16 LUFS, `AUD=audb3 ../motion/mix2.sh frb3 saida.mp4 audb3/voz.wav`. Final 28,3 s, -14,3 LUFS. Mídia `2026-12/dia-05/reel-b03.mp4`, capa em 0,5 s.
+- No Buffer: `isAiGenerated: true` e "Cena ilustrativa, feita com IA." na legenda.
+- Fontes: AutoPapo (Boris Feldman) e Canaltech (20/10/2026); links em `claude/teste-de-formatos.md`.
