@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+#clip{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;display:none}
+.ia{left:40px;top:150px;font-size:28px;-webkit-text-stroke:7px #0b1b2e;paint-order:stroke fill;letter-spacing:.5px}
+.num{display:inline-block;background:#ffd21f;color:#0b1b2e;-webkit-text-stroke:0;border:6px solid #0b1b2e;border-radius:50%;width:112px;height:112px;line-height:100px;font-size:72px;letter-spacing:0;margin-right:16px;vertical-align:middle}
+/* marcador de combustível (ponteiro gira de -78 graus, vazio, a +78 graus, cheio) */
+#gg{position:absolute;left:300px;top:452px;width:480px;height:300px;opacity:0;background:#0b1b2e;border:8px solid #fff;border-radius:40px;box-shadow:0 0 0 6px #0b1b2e,0 18px 40px rgba(11,27,46,.45)}
+#gg svg{position:absolute;left:0;top:0}
+#gg text{font-family:Inter;font-weight:800;fill:#fff}
+/* hodômetro parcial */
+#trip{position:absolute;left:190px;top:470px;width:700px;height:250px;opacity:0;background:#0b1b2e;border:8px solid #fff;border-radius:40px;box-shadow:0 0 0 6px #0b1b2e,0 18px 40px rgba(11,27,46,.45);text-align:center}
+#trip .l{font-size:40px;color:#58c4ff;letter-spacing:6px;margin-top:26px}
+#trip .v{font-size:128px;line-height:1.05;letter-spacing:4px;color:#ffd21f;font-variant-numeric:tabular-nums}
+#trip .v small{font-size:54px;color:#fff;letter-spacing:0;margin-left:10px}
+.lb{font-size:38px;background:#fff;color:#0b1b2e;padding:10px 20px;border-radius:16px;border:5px solid #0b1b2e;white-space:nowrap}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel B03 (formato B híbrido, modelo do B01): o Dr. Jarvys feito por IA fala o gancho; o resto é 3D com a mesma voz.
+     "A gasolina some mais rápido depois da metade?" (28,3 s). Fontes no README (seção B03). -->
+<img id="clip">
+<div id="ui">
+  <div class="ov ia" data-a="-1" data-b="3.8" data-fx="fade">cena ilustrativa, feita com IA</div>
+  <div class="ov tt" data-a="-1" data-b="3.8" data-fx="fade" style="top:1150px;font-size:74px">A gasolina some<br><b>depois da metade?</b></div>
+
+  <div class="ov tt m" data-a="3.85" data-b="5.9" style="top:215px">Calma:<br><b>o consumo é o mesmo</b></div>
+  <div class="ov tt m" data-a="5.95" data-b="12.6" style="top:215px"><span class="num">1</span>Cabe gasolina<br><b>acima da boia</b></div>
+  <div class="ov row" data-a="10.6" data-b="12.6" style="top:775px"><span class="chip y">PONTEIRO PARADO NO CHEIO</span></div>
+  <div class="ov tt m" data-a="12.65" data-b="18.3" style="top:215px"><span class="num">2</span>O tanque<br><b>tem curvas</b></div>
+  <div class="ov row" data-a="15.5" data-b="18.3" style="top:775px"><span class="chip bad">⚠️ parte estreita: desce mais rápido</span></div>
+  <div class="ov tt m" data-a="18.35" data-b="25.35" style="top:215px">Não confia<br><b>só no ponteiro</b></div>
+  <div class="ov row" data-a="20.8" data-b="23.3" style="top:745px"><span class="chip y">⛽ ABASTECEU? ZERA O PARCIAL</span></div>
+  <div class="ov row" data-a="23.4" data-b="25.35" style="top:745px"><span class="chip y">📲 MANDA PRA QUEM VIVE NA RESERVA</span></div>
+
+  <div class="ov pin lb" id="lbB" data-a="6.9" data-b="12.6">boia</div>
+  <div class="ov pin lb" id="lbG" data-a="7.4" data-b="12.6">gasolina a mais</div>
+  <div class="ov pin lb" id="lbL" data-a="13.7" data-b="16.3">parte larga</div>
+  <div class="ov pin lb" id="lbE" data-a="15.5" data-b="18.3">parte estreita</div>
+
+  <div id="gg"><svg width="480" height="300" viewBox="0 0 480 300">
+    <path d="M 70 240 A 170 170 0 0 1 410 240" fill="none" stroke="#35506e" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 70 240 A 170 170 0 0 1 112 128" fill="none" stroke="#e03437" stroke-width="26" stroke-linecap="round"/>
+    <text x="58" y="286" font-size="44" text-anchor="middle">E</text><text x="240" y="52" font-size="40" text-anchor="middle">1/2</text><text x="422" y="286" font-size="44" text-anchor="middle">F</text>
+    <g id="nd"><path d="M 240 240 L 232 240 L 240 88 L 248 240 Z" fill="#ffd21f" stroke="#0b1b2e" stroke-width="4"/></g>
+    <circle cx="240" cy="240" r="24" fill="#fff" stroke="#0b1b2e" stroke-width="6"/>
+  </svg></div>
+  <div id="trip"><div class="l">TRIP A</div><div class="v"><span id="tv">487,3</span><small>km</small></div></div>
+
+  <div class="ov end g" data-a="25.45" style="top:150px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="25.75" data-fx="up" style="top:525px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="26.1" style="top:665px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="26.45" data-fx="up" style="top:812px">jarvys.com.br</div>
+  <div class="ov ia" data-a="25.45" data-fx="fade" style="left:0;right:0;top:100px;text-align:center">personagem do começo ilustrativo, feito com IA</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .15, DUR = 28.3, H = 3.8, NCLIP = +(new URLSearchParams(location.search).get('n') || 111);
+const W0 = [0,.16,.64,.96,1.2,1.68,1.92,2.0,3.04,3.8,3.92,4.64,4.72,4.8,5.84,6.68,7.0,7.52,8.04,8.16,8.88,9.32,9.52,9.8,9.88,10.44,10.56,10.92,11.2,11.6,11.76,12.56,13.48,13.68,14.12,14.32,15.28,15.52,15.64,15.72,15.92,16.64,16.72,17.04,17.32,17.6,18.24,18.72,18.88,19.44,19.6,19.79,20.64,20.92,21.01,21.52,22.08,22.24,23.28,23.6,23.72,23.92,24.12,24.24];
+const TXT = "A gasolina some mais rápido depois da metade? Calma: o consumo é o mesmo. Primeiro: cabe gasolina acima da boia. Enquanto esse extra é gasto, o ponteiro fica parado no cheio. Segundo: o tanque tem curvas. Onde ele é mais estreito, o nível desce mais rápido. Então não confia só no ponteiro: zera o hodômetro parcial quando abastecer. Manda pra quem vive na reserva.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 25.3);
+
+const vidro = () => M(0xcfe6ff, { transparent: true, opacity: .32, depthWrite: false });
+const gas = () => M(0xf2a81b, { emissive: 0xf2a81b, emissiveIntensity: .28, transparent: true, opacity: .8 });
+const semS = m => { m.castShadow = false; return m; };
+// nível: põe a caixa de gasolina entre y0 e y (altura mínima para não sumir a geometria)
+const nivel = (m, y0, y, h0) => { const h = Math.max(.001, y - y0); m.scale.y = h / h0; m.position.y = y0 + h / 2; m.visible = h > .01; };
+
+// ================= TANQUE 1 (x = 300): caixa + gargalo, boia presa no teto
+K.ground(300, 0, 60, 0xdfe9f2);
+const T1 = grp(300, 0, 0); cyl(3.3, 3.5, .5, 0x0a84d6, 0, .25, 0, T1, 24);
+const B1 = .6, TOP1 = 2.9, NK = 4.5;                                   // fundo, teto do tanque e topo do gargalo
+semS(box(4.6, TOP1 - B1, 2.4, vidro(), 0, (B1 + TOP1) / 2, 0, T1)); semS(cyl(.5, .5, NK - TOP1, vidro(), -1.55, (NK + TOP1) / 2, 0, T1, 14));
+box(4.7, .12, 2.5, 0x14365c, 0, B1 - .06, 0, T1); cyl(.58, .58, .16, 0x14365c, -1.55, NK + .08, 0, T1, 14);
+const f1 = semS(box(4.4, 1, 2.2, gas(), 0, 1, 0, T1)), f1n = semS(cyl(.4, .4, 1, gas(), -1.55, 3, 0, T1, 14));
+const BM = () => M(0xff3b30, { emissive: 0xff3b30, emissiveIntensity: .35 });
+const braco1 = grp(1.9, TOP1 - .15, 1.16, T1); semS(box(1.9, .12, .1, 0x20262e, -.95, 0, 0, braco1)); const boia1 = semS(cyl(.34, .34, .3, BM(), -1.9, 0, 0, braco1, 14)); boia1.rotation.x = Math.PI / 2;
+
+// ================= TANQUE 2 (x = 400): parte larga em cima, parte estreita embaixo
+K.ground(400, 0, 60, 0xdfe9f2);
+const T2 = grp(400, 0, 0); cyl(3.3, 3.5, .5, 0x0a84d6, 0, .25, 0, T2, 24);
+const B2 = .6, MID = 2.3, TOP2 = 3.6, WL = 4.8, WE = 1.9;                // fundo, degrau, teto, largura larga e estreita
+semS(box(WL, TOP2 - MID, 2.4, vidro(), 0, (MID + TOP2) / 2, 0, T2)); semS(box(WE, MID - B2, 2.4, vidro(), 0, (B2 + MID) / 2, 0, T2));
+box(WE + .1, .12, 2.5, 0x14365c, 0, B2 - .06, 0, T2); box((WL - WE) / 2, .12, 2.5, 0x14365c, -(WL + WE) / 4, MID - .06, 0, T2); box((WL - WE) / 2, .12, 2.5, 0x14365c, (WL + WE) / 4, MID - .06, 0, T2);
+const f2a = semS(box(WL - .2, 1, 2.2, gas(), 0, 3, 0, T2)), f2b = semS(box(WE - .2, 1, 2.2, gas(), 0, 1, 0, T2));
+const boia2 = semS(cyl(.34, .34, .3, BM(), 0, 3, 1.16, T2, 14)); boia2.rotation.x = Math.PI / 2;
+const A1 = WL * (TOP2 - MID), A2 = WE * (MID - B2), TA = 13.5 + VO, TB = 18.0 + VO;   // o volume sai em ritmo constante de TA a TB
+const nivel2 = t => { const v = (A1 + A2) * (1 - seg(t, TA, TB)); return v > A2 ? MID + (v - A2) / WL : B2 + v / WE; };
+
+// ================= RUA DO FECHO (origem)
+K.ground(0, 0); box(16, .02, .25, 0xffd21f, 0, .02, 4.4);
+const car = K.carro(s, 0xf4f7fa, 0x0a84d6); car.position.set(-.6, 0, 0); car.rotation.y = -.5;
+const dono = K.pessoa(s, { camisa: 0x12a35a }); dono.position.set(3.9, 0, 3.2); dono.rotation.y = .5; dono.scale.setScalar(.9);
+
+K.camKeys([
+  { t: 0, p: [303.5, 7.6, 32], l: [300, 3.9, 0] },
+  { t: H, p: [303.5, 7.6, 32], l: [300, 3.9, 0] }, { t: 12.6, p: [301.4, 7.2, 30.6], l: [300, 3.85, 0], e: 'lin' },
+  { t: 12.6, p: [396.5, 7.6, 32], l: [400, 3.9, 0] }, { t: 18.3, p: [398.6, 7.2, 30.6], l: [400, 3.85, 0], e: 'lin' },
+  { t: 18.3, p: [12.5, 9, 29], l: [.9, 3.3, 0] }, { t: 28.5, p: [10.6, 8.3, 25.6], l: [.9, 3.3, 0], e: 'lin' },
+]);
+const clip = document.getElementById('clip'), $ = id => document.getElementById(id), gg = $('gg'), nd = $('nd'), trip = $('trip'), tv = $('tv');
+window.setT = async t => {
+  const hook = t < H, t1 = t >= H && t < 12.6, t2 = t >= 12.6 && t < 18.3, rua = t >= 18.3;
+  K.fundo('linear-gradient(#a9d8f8,#e6f4ff)'); K.zone(rua ? 0 : t2 ? 400 : 300, 0);
+  clip.style.display = hook ? 'block' : 'none';
+  if (hook) { const n = Math.max(1, Math.min(NCLIP, Math.round((t - VO) * 30) + 1)), src = `b03/cf${String(n).padStart(4, '0')}.jpg`; if (!clip.src.endsWith(src)) { clip.src = src; await clip.decode(); } }
+  // tanque 1: o gargalo esvazia de 9,0 a 11,6 s e só depois o nível entra no tanque
+  const L1 = t < 9.0 ? NK - .15 : t < 11.6 ? mix(NK - .15, TOP1, seg(t, 9.0, 11.6)) : mix(TOP1, TOP1 - .55, seg(t, 11.6, 12.6));
+  nivel(f1, B1, Math.min(L1, TOP1 - .02), 1); nivel(f1n, TOP1, Math.max(L1, TOP1), 1);
+  const by1 = Math.min(L1, TOP1 - .3); braco1.rotation.z = Math.asin(Math.max(-1, Math.min(1, ((TOP1 - .15) - by1) / 1.9)));
+  T1.rotation.y = -.18 + Math.sin(t * .8) * .06; T1.scale.setScalar(t1 ? Math.max(.001, back(seg(t, H, H + .4))) : 1);
+  // tanque 2
+  const L2 = nivel2(t); nivel(f2a, MID, Math.max(L2, MID), 1); nivel(f2b, B2, Math.min(L2, MID), 1); boia2.position.y = L2 - .05;
+  T2.rotation.y = .18 + Math.sin(t * .8) * .06; T2.scale.setScalar(t2 ? Math.max(.001, back(seg(t, 12.6, 13.0))) : 1);
+  // ponteiro
+  const frac = t1 ? (L1 >= TOP1 ? 1 : mix(1, .86, seg(t, 11.6, 12.6))) : t2 ? (L2 - B2) / (TOP2 - B2) : 1;
+  const tre = (t1 && t < 11.6) ? Math.sin(t * 9) * .6 : 0;
+  nd.setAttribute('transform', `rotate(${mix(-78, 78, frac) + tre} 240 240)`);
+  const gk = (t1 || t2) ? Math.min(back(seg(t, t1 ? H + .1 : 12.65, (t1 ? H + .1 : 12.65) + .4)), 1.08) : 0;
+  gg.style.opacity = (t1 || t2) ? Math.min(1, seg(t, t1 ? H + .1 : 12.65, (t1 ? H + .1 : 12.65) + .15)) : 0; gg.style.transform = `scale(${Math.max(.01, gk)})`;
+  // hodômetro parcial: zera em 21,3 s
+  const kt = rua && t < 25.35 ? back(seg(t, 18.9, 19.3)) : 0; trip.style.opacity = rua && t >= 18.9 && t < 25.35 ? 1 : 0; trip.style.transform = `scale(${Math.max(.01, Math.min(kt, 1.08)) * (1 + .1 * Math.sin(Math.PI * seg(t, 21.3, 21.6)))})`;
+  tv.textContent = t < 21.3 ? '487,3' : '000,0'; tv.style.color = t >= 21.3 && t < 22.0 ? '#7CFFB2' : '';
+  dono.bd.rotation.x = -2.7; dono.bd.rotation.z = .25 + Math.sin(t * 7) * .28; dono.cab.rotation.z = Math.sin(t * 3.5) * .06;
+  K.camAt(t); K.cam.updateMatrixWorld(); K.ui(t);
+  const wl = (g, x, y, z) => { g.updateMatrixWorld(); const v = g.localToWorld(new T.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
+  if (t1) { K.pin($('lbB'), ...wl(T1, 1.9 - 1.9 * Math.cos(braco1.rotation.z), by1, 1.2), 0, 120); K.pin($('lbG'), ...wl(T1, -1.55, (NK + TOP1) / 2 + .15, 0), 245, 34); }
+  if (t2) { K.pin($('lbL'), ...wl(T2, -1.1, TOP2, 1.2), 0, -16); K.pin($('lbE'), ...wl(T2, WE / 2, 1.35, 1.2), 185, 34); }
+  K.caps(t); K.render();
+};
+window.setT(0).then(() => { window.READY = true; });
+</script></body></html>
