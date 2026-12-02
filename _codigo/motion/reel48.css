@@ -1,0 +1,14 @@
+/* ===== reel 48: Seu Polo (série Seu [modelo]) ===== */
+.serie.polo span{background:rgba(58,199,255,.12);border-color:rgba(58,199,255,.6);color:var(--neon)}
+.e48duo{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:40px}
+.e48t{width:400px;padding:28px 20px;border-radius:36px;background:rgba(23,37,55,.95);border:4px solid rgba(58,199,255,.55);text-align:center;opacity:0}
+.e48t.tb{border-color:rgba(249,199,24,.6)}
+.e48t b{display:block;font-family:Orbitron;font-weight:700;font-size:56px;color:var(--neon);letter-spacing:4px}
+.e48t.tb b{color:var(--warn)}
+.e48t small{display:block;font-size:34px;font-weight:700;color:var(--fg);margin-top:8px}
+.e48lbl{position:absolute;padding:12px 24px;border-radius:18px;background:rgba(12,25,42,.92);border:3px solid rgba(201,211,221,.6);font-size:36px;font-weight:800;white-space:nowrap;opacity:0}
+.e48lbl.y{border-color:rgba(249,199,24,.7);color:var(--warn)}
+.e48big2{position:absolute;left:0;right:0;text-align:center;font-family:Inter;font-weight:800;font-size:150px;line-height:1;white-space:nowrap;opacity:0}
+.e48oil{position:absolute;left:0;right:0;text-align:center;font-size:170px;line-height:1;opacity:0;filter:drop-shadow(0 0 40px rgba(249,199,24,.5))}
+@keyframes rot48{to{transform:rotate(360deg)}}
+@keyframes tilt48{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
