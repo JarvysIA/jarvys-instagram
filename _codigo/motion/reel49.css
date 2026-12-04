@@ -1,0 +1,14 @@
+/* ===== reel 49: Seu Strada (série Seu [modelo]) ===== */
+.serie.strada span{background:rgba(249,199,24,.12);border-color:rgba(249,199,24,.6);color:var(--warn)}
+.e49stack{position:absolute;left:150px;width:780px;height:90px;border-radius:26px;background:rgba(255,255,255,.08);border:4px solid rgba(255,255,255,.22);overflow:hidden;opacity:0}
+.e49stack i{position:absolute;top:0;bottom:0;transform-origin:left center;transform:scaleX(0)}
+.e49stack i.g{left:0;width:100%;background:linear-gradient(90deg,#2fbf75,#41d686)}
+.e49stack i.r{left:0;width:22.2%;background:linear-gradient(90deg,#f94144,#ff6b6b)}
+.e49seg{position:absolute;font-size:40px;font-weight:800;white-space:nowrap;opacity:0}
+.e49kg{position:absolute;left:0;right:0;text-align:center;font-family:Inter;font-weight:800;font-size:200px;line-height:1;color:#41d686;text-shadow:0 0 50px rgba(65,214,134,.5);white-space:nowrap;opacity:0}
+.e49man{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.e49ndl{transform-box:view-box;transform-origin:200px 200px;animation:ndl49 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ndl49{from{transform:rotate(-110deg)}to{transform:rotate(var(--a))}}
+@keyframes gate49{from{transform:rotate(90deg)}to{transform:rotate(0deg)}}
+@keyframes drop49{from{opacity:0;transform:translateY(-260px)}70%{opacity:1;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sag49{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
