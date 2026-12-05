@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.stamp.w span{color:#0a84d6;border-color:#0a84d6}
+.big{left:0;right:0;text-align:center;font-family:Inter;font-weight:800;font-size:150px;letter-spacing:-4px;color:#fff;-webkit-text-stroke:16px #0b1b2e;paint-order:stroke fill}
+.big b{color:#ff5a2a}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A07: O que acontece se você nunca troca o fluido de freio? (30,5 s) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="3.84" data-fx="fade" style="top:215px;font-size:86px">O que acontece se<br>você nunca troca<br>o <b>fluido de freio</b>?</div>
+  <div class="ov chip pin bad" id="pCar" data-a=".9" data-b="3.84" data-fx="pop">🛑 FLUIDO VENCIDO</div>
+
+  <div class="ov tt m" data-a="3.84" data-b="8.0" style="top:215px">Ele <b>puxa a umidade</b><br>do ar</div>
+  <div class="ov row" data-a="5.96" data-b="8.0" style="top:420px"><span class="chip">📅 COM O TEMPO</span></div>
+  <div class="ov chip pin rust s" id="pRes" data-a="6.72" data-b="8.0" data-fx="pop">💧 ÁGUA NO FLUIDO</div>
+
+  <div class="ov tt m" data-a="8.0" data-b="11.36" style="top:215px">Freada forte:<br>o freio <b>esquenta</b></div>
+  <div class="ov big" data-a="10.32" data-b="11.36" data-fx="pop" style="top:420px">+<b>100</b> °C</div>
+
+  <div class="ov tt m" data-a="11.36" data-b="17.16" style="top:215px">O fluido aguenta.<br>A <b>água ferve</b>.</div>
+  <div class="ov row" data-a="13.6" data-b="17.16" style="top:420px"><span class="chip">🫧 VIRA BOLHA</span></div>
+  <div class="ov chip pin bad s" id="pPad" data-a="15.2" data-b="17.16" data-fx="pop">⚠️ APERTA MENOS</div>
+  <div class="ov stamp" data-a="16.32" data-b="17.16" data-fx="stamp" data-rot="-5" style="top:510px"><span style="font-size:84px">PERDE FORÇA</span></div>
+
+  <div class="ov tt m" data-a="17.16" data-b="22.92" style="top:215px">Troca a cada<br><b>2 anos</b></div>
+  <div class="ov row" data-a="19.84" data-b="22.92" style="top:420px"><span class="chip ok">📅 PELO TEMPO</span></div>
+  <div class="ov row" data-a="20.32" data-b="22.92" style="top:520px"><span class="chip bad">❌ NÃO PELA KM</span></div>
+  <div class="ov row" data-a="21.72" data-b="22.92" style="top:620px"><span class="chip y">📖 CONFERE NO MANUAL</span></div>
+  <div class="ov chip pin ok s" id="pNew" data-a="19.0" data-b="22.92" data-fx="pop">✅ FLUIDO NOVO</div>
+
+  <div class="ov tt m" data-a="22.92" data-b="24.52" style="top:225px">Manda pra quem<br><b>nunca trocou</b></div>
+  <div class="ov row" data-a="23.2" data-b="24.52" style="top:430px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="24.52" data-b="27.05" style="top:225px">E o seu,<br><b>quando trocou?</b></div>
+  <div class="ov row" data-a="25.0" data-b="27.05" style="top:430px"><span class="chip ok">✅ TÁ EM DIA</span><span class="chip bad">⏳ NUNCA TROQUEI</span></div>
+  <div class="ov row" data-a="26.32" data-b="27.05" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="27.1" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="27.35" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="27.8" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="28.25" data-fx="up" style="top:852px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, col, box, cyl, grp, M } = K;
+const VO = .4, DUR = 30.5;
+const W0 = [0,0.12,0.32,0.84,0.96,1.44,1.84,2.12,2.24,2.52,2.64,3.44,3.68,3.973,4.04,4.48,4.64,5.08,5.2,5.36,5.56,5.92,6.32,6.6,6.68,7.6,7.84,8.48,8.92,9.04,9.48,9.68,9.92,10.08,10.96,11.12,11.44,12.16,12.32,12.4,12.72,13.2,13.32,13.6,14.32,14.48,14.64,15.2,15.36,15.64,15.92,16.76,16.88,17.28,17.6,17.8,17.947,18.2,18.56,19.12,19.44,19.92,20.08,20.24,21.32,21.6,21.88,22.52,22.8,22.92,23.067,23.28,24.12,24.2,24.32,24.84,25.12,25.92,26.2];
+const TXT = "O que acontece se você nunca troca o fluido de freio? Ele puxa a umidade do ar, e com o tempo junta água no sistema. Numa frenagem forte, o freio passa de 100 graus. O fluido aguenta, mas a água ferve e vira bolha. E com bolha, o freio perde força. A troca costuma ser a cada 2 anos, pelo tempo, não por quilometragem. Confere no manual. Manda pra quem nunca trocou. E o seu, quando trocou? Comenta aí.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 27.05);
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+const GLASS = () => M(0xeaf6ff, { transparent: true, opacity: .3, roughness: .05, depthWrite: false });
+const FL_OK = 0xf0b93a, FL_OLD = 0x6e3f14;
+
+// ================= RUA (origem)
+K.ground(0, 0, 160, 0x6b7480);
+const faixas = [...Array(14)].map((_, i) => box(2.2, .03, .25, 0xffffff, (i - 7) * 5, .02, 0, s));
+box(160, .03, .3, 0xffd21f, 0, .02, -5.5); box(160, .03, .3, 0xffd21f, 0, .02, 5.5);
+const cg = grp(0, 0, 0); const car = K.carro(cg, 0xf4f7fa, 0xd23b2f); car.position.set(0, 0, 1.2);
+const capo = grp(2.4, 2.4, 1.2, cg);
+
+// reservatório de fluido de freio (devolve o grupo, o líquido e a altura máxima)
+function reserv(x, z) {
+  const g = grp(x, 0, z);
+  box(5.2, 1.6, 2.4, 0x8a95a3, 0, .8, 0, g);                                  // cilindro mestre
+  cyl(.5, .5, 2.2, 0x6f7a88, -2.9, .9, 0, g, 12).rotation.z = Math.PI / 2;      // haste
+  const gl = box(3.8, 3.0, 2.2, GLASS(), 0, 3.1, 0, g); gl.castShadow = false;
+  const liq = box(3.5, 2.5, 1.9, M(FL_OK, { roughness: .2, emissive: 0x3a2000, emissiveIntensity: .25, transparent: true, opacity: .72 }), 0, 1.85, 0, g); liq.castShadow = false;
+  box(3.82, .05, 2.22, 0x0b1b2e, 0, 3.35, 0, g);                                // marca MÁX
+  box(3.82, .05, 2.22, 0x0b1b2e, 0, 2.3, 0, g);                                 // marca MÍN
+  const tampa = cyl(.8, .8, .5, 0xffd21f, 0, 4.85, 0, g, 14); cyl(.9, .9, .12, 0xe0b800, 0, 4.65, 0, g, 14);
+  g.liq = liq; g.tampa = tampa;
+  g.nivel = k => { const h = Math.max(.01, 2.5 * k); liq.scale.y = h / 2.5; liq.position.y = 1.85 - 1.25 + h / 2; };
+  return g;
+}
+// ================= A: reservatório puxando umidade (x = -200)
+const AX = -200; K.ground(AX, 0, 80, 0xdfe8f0);
+const RA = reserv(AX, 0);
+const gotasAr = [...Array(46)].map((_, i) => { const m = box(.22, .22, .22, M(0x58b8ff, { emissive: 0x58b8ff, emissiveIntensity: .35 }), 0, 0, 0, s); m.castShadow = false; m.userData = [rnd(i) * 14 - 7, 4 + rnd(i + 40) * 6, rnd(i + 80) * 6 - 3, rnd(i + 120)]; return m; });
+const gotasIn = [...Array(26)].map((_, i) => { const m = box(.2, .2, .2, M(0x58b8ff, { emissive: 0x58b8ff, emissiveIntensity: .5 }), rnd(i + 7) * 3 - 1.5, .9 + rnd(i + 9) * 2.1, rnd(i + 11) * 1.4 - .7, RA); m.castShadow = false; return m; });
+
+// ================= B: disco de freio esquentando (x = 200)
+const BX = 200; K.ground(BX, 0, 80, 0x2b3644);
+box(1.4, 3.6, 1.4, 0x3b4654, BX, 1.8, -1.2);                                   // manga de eixo
+const DG = grp(BX, 4.2, 0);
+const dmat = M(0x9aa3ad, { emissive: 0xff3a00, emissiveIntensity: 0, roughness: .5 });
+const disco = cyl(3.2, 3.2, .45, dmat, 0, 0, 0, DG, 28); disco.rotation.x = Math.PI / 2;
+const cubo = cyl(1.3, 1.3, .7, 0x56606c, 0, 0, .1, DG, 16); cubo.rotation.x = Math.PI / 2;
+[...Array(5)].forEach((_, i) => { const a = i / 5 * Math.PI * 2; cyl(.2, .2, .8, 0x1a2028, Math.cos(a) * .75, Math.sin(a) * .75, .2, DG, 8).rotation.x = Math.PI / 2; });
+const riscos = [...Array(8)].map((_, i) => { const a = i / 8 * Math.PI * 2; const m = box(.9, .1, .5, 0x707a85, Math.cos(a) * 2.3, Math.sin(a) * 2.3, 0, DG); m.rotation.z = a; return m; });
+const CAL = grp(BX + 1.9, 4.2 + 1.9, 0); CAL.rotation.z = -Math.PI / 4;
+box(1.3, 2.4, 1.8, 0xd23b2f, 0, .2, 0, CAL); box(1.0, 1.0, 1.9, 0xb3261e, 0, 1.2, 0, CAL);
+const calor = [...Array(16)].map((_, i) => { const m = box(.25, .25, .25, M(0xff7a2a, { emissive: 0xff5a00, emissiveIntensity: .9, transparent: true, opacity: .8 }), 0, 0, 0, s); m.castShadow = false; m.userData = rnd(i + 3); return m; });
+
+// ================= B2: raio-x do sistema: pedal, fluido e pastilha (x = 400)
+const CX = 400; K.ground(CX, 0, 80, 0x16283c);
+box(7.2, .5, 3.4, 0x9aa3ad, CX, 2.55, 0);                                       // disco (de lado)
+box(1.6, 2.3, 1.6, 0x3b4654, CX, 1.15, 0);
+const PAD = grp(CX, 0, 0); box(2.8, .5, 1.9, 0x34383d, 0, 3.55, 0, PAD); box(2.8, .3, 1.9, 0xd23b2f, 0, 3.95, 0, PAD);
+const tubo = cyl(1.35, 1.35, 4.2, GLASS(), CX, 6.25, 0, s, 18); tubo.castShadow = false;
+const coluna = cyl(1.12, 1.12, 4.0, M(FL_OLD, { roughness: .2, emissive: 0x2a1400, emissiveIntensity: .3, transparent: true, opacity: .82, depthWrite: false }), CX, 6.25, 0, s, 18); coluna.castShadow = false; coluna.renderOrder = 1; tubo.renderOrder = 3;
+const EMB = grp(CX, 0, 0); box(1.9, .4, 1.9, 0x8a95a3, 0, 8.45, 0, EMB); box(.5, 1.2, .5, 0x6f7a88, 0, 9.2, 0, EMB);
+const PED = grp(CX, 0, 0); box(2.6, .35, 1.8, 0x2b3440, 0, 9.9, 0, PED); box(2.2, .12, 1.5, 0x56606c, 0, 10.1, 0, PED);
+const bolhas = [...Array(30)].map((_, i) => { const m = box(.42, .42, .42, M(0xffffff, { transparent: true, opacity: .9, emissive: 0xcfe9ff, emissiveIntensity: .3 }), CX + (rnd(i + 2) * 1.6 - .8), 4.5 + rnd(i + 5) * 3.6, rnd(i + 8) * 1.0 + .2, s); m.castShadow = false; m.renderOrder = 2; m.material.depthTest = false; m.userData = rnd(i + 13); return m; });
+
+// ================= C: fluido novo (z = 200)
+const CZ = 200; K.ground(0, CZ, 80, 0xe3f0e8);
+const RC = reserv(0, CZ);
+const cal = grp(-5.4, 0, CZ); box(2.6, 3.0, .4, 0xffffff, 0, 3.0, 0, cal); box(2.6, .7, .45, 0xd23b2f, 0, 4.4, 0, cal);
+[[-.7, 2.6], [0, 2.6], [.7, 2.6], [-.7, 1.9], [0, 1.9], [.7, 1.9]].forEach(([x, y]) => box(.4, .4, .1, 0xcfdeeb, x, y, .25, cal));
+box(.4, .4, .12, 0x0a84d6, .7, 1.9, .27, cal);
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [17, 11, 33], l: [0, 3.0, 1] }, { t: 3.84, p: [15, 10, 29], l: [0, 2.9, 1], e: 'lin' },
+  { t: 3.84, p: [AX + 8, 8.5, 29], l: [AX, 2.6, 0] }, { t: 8.0, p: [AX + 6, 7.5, 25], l: [AX, 2.6, 0], e: 'lin' },
+  { t: 8.0, p: [BX + 4, 7, 24], l: [BX, 3.9, 0] }, { t: 11.36, p: [BX + 3, 6.2, 20.5], l: [BX, 4.0, 0], e: 'lin' },
+  { t: 11.36, p: [CX + 9, 9.5, 33], l: [CX, 5.9, 0] }, { t: 17.16, p: [CX + 7, 9, 30], l: [CX, 5.9, 0], e: 'lin' },
+  { t: 17.16, p: [6, 7.5, CZ + 28], l: [-1.4, 3.4, CZ] }, { t: 22.92, p: [5, 7, CZ + 25], l: [-1.4, 3.4, CZ], e: 'lin' },
+  { t: 22.92, p: [12, 8, 25], l: [0.3, 2.3, 1.5] }, { t: 24.52, p: [11, 7.5, 23], l: [0.3, 2.3, 1.5], e: 'lin' },
+  { t: 24.52, p: [-10, 8.5, 26], l: [0, 2.7, 1.2] }, { t: 27.05, p: [-9, 8, 24], l: [0, 2.7, 1.2], e: 'lin' },
+  { t: 27.05, p: [14, 10, 31], l: [0, 4.0, 0] }, { t: 30.7, p: [12.5, 9.5, 28.5], l: [0, 4.0, 0], e: 'lin' },
+]);
+
+window.setT = t => {
+  const z = t < 3.84 || t >= 22.92 ? 0 : t < 8 ? 1 : t < 11.36 ? 2 : t < 17.16 ? 3 : 4;
+  K.fundo(['linear-gradient(#8fc4ee,#dcefff)', 'linear-gradient(#cfe4f6,#f2f8fd)', 'linear-gradient(#1b2a3c,#3a4d63)', 'linear-gradient(#0d2238,#1b3c5e)', 'linear-gradient(#d7f0e2,#f4fbf7)'][z]);
+  K.zone([0, AX, BX, CX, 0][z], z == 4 ? CZ : 0);
+  // ---- rua
+  const vel = t < 3.04 ? 9 : t < 3.84 ? 9 * (1 - seg(t, 3.04, 3.7)) + 2 : 9;
+  faixas.forEach((m, i) => { m.position.x = (((i * 5 - t * vel) % 70) + 70) % 70 - 35; });
+  cg.rotation.z = -.035 * Math.sin(Math.PI * seg(t, 3.04, 3.8));
+  // ---- A: umidade
+  const um = seg(t, 4.2, 7.6);
+  gotasAr.forEach((m, i) => { const [x, y, zz, o] = m.userData; const u = Math.max(0, Math.min(1, (t - 4.0 - o * 3.0) / 1.3));
+    m.visible = z == 1 && u < 1; m.position.set(AX + mix(x, 0, io(u)) + Math.sin(t * 2 + i) * .15 * (1 - u), mix(y, 4.9, io(u)), mix(zz, 0, io(u))); m.scale.setScalar(Math.max(.001, 1 - u * .6)); });
+  gotasIn.forEach((m, i) => { m.visible = i / gotasIn.length < um; m.position.y += 0; });
+  RA.liq.material.color.copy(col(FL_OK, FL_OLD, seg(t, 5.6, 7.8)));
+  RA.nivel(1);
+  // ---- B: disco esquentando
+  const vB = t < 8.4 ? 10 : 10 * Math.max(.15, 1 - seg(t, 8.4, 10.4) * .85);
+  DG.rotation.z = -(t * vB);
+  const heat = seg(t, 8.5, 10.4);
+  dmat.color.copy(col(0x9aa3ad, 0xff5a2a, heat)); dmat.emissiveIntensity = heat * .85;
+  calor.forEach((m, i) => { const o = m.userData; const u = (t * .7 + o) % 1; const a = o * Math.PI * 2;
+    m.visible = z == 2 && heat > .3; m.position.set(BX + Math.cos(a) * 2.6, 4.2 + Math.sin(a) * 2.6 + u * 3, .6); m.scale.setScalar(Math.max(.001, (1 - u) * heat)); });
+  // ---- B2: pedal, bolha, pastilha
+  const tc = t - 11.6, P = 1.7, press = tc > 0 ? Math.max(0, Math.sin(Math.PI * ((tc % P) / P))) ** 1.4 : 0;
+  const ruim = seg(t, 13.6, 14.8);
+  const curso = mix(.45, 1.25, ruim), aperto = mix(.62, .18, ruim);
+  PED.position.y = -press * curso; EMB.position.y = -press * curso;
+  PAD.position.y = -press * aperto;
+  bolhas.forEach((m, i) => { const k = seg(t, 13.1 + m.userData * 1.3, 13.6 + m.userData * 1.3); m.visible = k > 0; m.scale.setScalar(Math.max(.001, k * (1 - .45 * press * ruim) * (.8 + .5 * m.userData))); m.position.y += 0; });
+  // ---- C: troca (escoa o velho, entra o novo)
+  const desce = seg(t, 17.4, 18.2), sobe = seg(t, 18.3, 19.2);
+  RC.nivel(t < 18.25 ? 1 - desce : sobe);
+  RC.liq.material.color.copy(col(FL_OLD, FL_OK, t < 18.25 ? 0 : 1));
+  // ---- câmera, rótulos, textos, legenda
+  K.camAt(t, 0); K.cam.updateMatrixWorld();
+  K.ui(t); K.caps(t);
+  if (z == 0 && t < 3.84) K.pin($('pCar'), ...K.wp(capo), 0, -70);
+  if (z == 1) K.pin($('pRes'), ...K.wp(RA.tampa), 250, 10);
+  if (z == 3) K.pin($('pPad'), ...K.wp(PAD.children[1]), 250, 30);
+  if (z == 4) K.pin($('pNew'), ...K.wp(RC.liq), 0, -20);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
