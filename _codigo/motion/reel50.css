@@ -1,0 +1,25 @@
+/* ===== reel 50: Na véspera, vai viajar no Natal? 5 coisas antes de sair ===== */
+.serie.vesp span{background:rgba(249,65,68,.12);border-color:rgba(249,65,68,.6);color:#ff9c9c}
+.e50prog{position:absolute;left:0;right:0;top:140px;display:flex;justify-content:center;gap:28px}
+.e50prog i{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Inter;font-weight:800;font-size:50px;border:5px solid #2a3d52;color:#5d7186;background:rgba(255,255,255,.03)}
+.e50prog i.ok{border-color:rgba(65,214,134,.85);color:#7ff0b3;background:rgba(65,214,134,.14)}
+.e50prog i.cur{border-color:var(--neon);color:var(--neon);background:rgba(58,199,255,.16);box-shadow:0 0 40px rgba(58,199,255,.6)}
+.e50spin{transform-box:fill-box;transform-origin:center;animation:spin50 2.4s linear infinite}
+@keyframes spin50{to{transform:rotate(360deg)}}
+.e50road{position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 90px,transparent 90px 170px);animation:road50 .6s linear infinite}
+@keyframes road50{from{background-position:0 0}to{background-position:-170px 0}}
+.e50gift{position:absolute;font-size:120px;line-height:1;filter:drop-shadow(0 0 24px rgba(249,65,68,.5))}
+.e50oil{transform-box:fill-box;transform-origin:right center;animation:oil50 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes oil50{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.e50lv{transform-box:fill-box;transform-origin:center bottom;animation:lv50 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lv50{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.e50wipe{transform-box:view-box;transform-origin:450px 330px;animation:wipe50 1.3s ease-in-out infinite alternate}
+@keyframes wipe50{from{transform:rotate(-62deg)}to{transform:rotate(58deg)}}
+.e50lt{position:absolute;width:230px;text-align:center;opacity:0}
+.e50lt b{display:block;width:150px;height:150px;margin:0 auto 14px;border-radius:50%;border:6px solid #3a4d61;background:#142233}
+.e50lt span{font-size:40px;font-weight:800;white-space:nowrap}
+.e50lt.on b{animation:lit50 .9s steps(1) infinite}
+@keyframes lit50{0%{background:var(--c);box-shadow:0 0 60px var(--c);border-color:#fff}50%{background:#142233;box-shadow:none;border-color:#3a4d61}}
+.e50lt.fix b{background:var(--c);box-shadow:0 0 60px var(--c);border-color:#fff;animation:none}
+.e50kit{position:absolute;width:310px;height:330px;border-radius:36px;background:rgba(23,37,55,.95);border:4px solid rgba(58,199,255,.55);box-shadow:0 24px 70px -24px rgba(58,199,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0}
+.e50kit b{font-size:42px;font-weight:800;white-space:nowrap}
