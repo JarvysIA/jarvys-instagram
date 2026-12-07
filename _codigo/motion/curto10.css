@@ -1,0 +1,8 @@
+/* ===== reel curto Qual você faz? 10: achou um prego no pneu ===== */
+.c10tyre{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.c10tyre svg{overflow:visible}
+.c10spin{transform-origin:270px 270px;animation:spin10 6s linear infinite}
+@keyframes spin10{to{transform:rotate(360deg)}}
+.c10nail{animation:blink10 1s ease-in-out infinite}
+@keyframes blink10{0%,100%{filter:drop-shadow(0 0 6px #f9c718)}50%{filter:drop-shadow(0 0 26px #f9c718)}}
+.c10opt .c6t{font-size:48px}
