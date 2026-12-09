@@ -1,0 +1,10 @@
+/* ===== reel curto Qual você faz? 11: o volante começou a tremer na estrada ===== */
+.c11wh{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.c11shake{animation:shake11 .09s linear infinite alternate}
+@keyframes shake11{from{transform:translate(-7px,2px) rotate(-1.6deg)}to{transform:translate(7px,-2px) rotate(1.6deg)}}
+.c11zz{position:absolute;font-size:80px;animation:zz11 .5s ease-in-out infinite alternate}
+@keyframes zz11{from{opacity:.3;transform:translateX(-8px)}to{opacity:1;transform:translateX(8px)}}
+.c11spd{position:absolute;left:0;right:0;top:1035px;text-align:center;font-family:Inter;font-weight:800;color:#fff}
+.c11spd b{font-size:96px;text-shadow:0 0 30px rgba(249,199,24,.6);color:var(--warn)}
+.c11spd span{font-size:40px;color:var(--muted);margin-left:10px}
+.c10opt .c6t{font-size:48px}
