@@ -113,3 +113,16 @@ Segundo reel do formato B híbrido (modelo do B01): o Dr. Jarvys feito por IA fa
 - Som: `python3 audio_b03.py audb3`, `trilha-02.mp3 -ss 1 -t 28.3`, voz com `adelay=150` e -16 LUFS, `AUD=audb3 ../motion/mix2.sh frb3 saida.mp4 audb3/voz.wav`. Final 28,3 s, -14,3 LUFS. Mídia `2026-12/dia-05/reel-b03.mp4`, capa em 0,5 s.
 - No Buffer: `isAiGenerated: true` e "Cena ilustrativa, feita com IA." na legenda.
 - Fontes: AutoPapo (Boris Feldman) e Canaltech (20/10/2026); links em `claude/teste-de-formatos.md`.
+
+## B04 "Antes de aprovar um orçamento, faz três perguntas" (10/12/2026, sai em 12/12 19h30)
+
+Terceiro reel do formato B híbrido. Mesmo tema do F02 do avatar (que o Instagram não distribuiu), agora com o Dr. Jarvys.
+
+- Narração: `../motion/audio/reel-b04-voz.mp3` (Jhony Tygas, eleven_v4, 1 take, 20,7 s, 61 palavras, 155 créditos; flow JM5RaHHourYMBEHndY2d, nó NUyhH9RGTUo9im6Ls0FR, geração QAKD8TxJtbEQF6zOKeMx). Os tempos das palavras vêm no `creative_get_flow_run_status` (`words`) e estão no `W0`.
+- Gancho abaixo de 3 s: `../motion/audio/reel-b04-gancho.mp3` (0 a 2,90 s da narração, cortado na pausa depois de "faz três perguntas!"; o mp3 mede 2,95 s) + `b01/dr-jarvys.png` no `heygen-avatar4` (expressive, 9:16, 1080p). Estimativa 1.818, cobrado 909. Ao subir de novo um mp3 com o mesmo nome, anexar pelo link raw preso ao commit (o link de `main` fica em cache).
+- Baixar o `content_url` do resultado (1080x1920). O `preview_content` é 480x852 e fica borrado. Clipe em `b04/clip.mp4` (geração MFIyYNrmY86b6bNmk9E5). Quadros: `ffmpeg -i b04/clip.mp4 -vf "fps=30,scale=1080:1920" -q:v 2 b04/cf%04d.jpg` (88 quadros, fora do git).
+- Cena `b04.html` (`node cap3d.mjs "b04.html?n=88" frb4 23.9`, em duas metades ao mesmo tempo; 717 quadros): gancho com o apresentador; pergunta 1 na oficina (capô aberto, mecânico com o papel, dono) com a folha de orçamento em HTML por cima (`#orc`, linhas marcadas REVISÃO ou EXTRA, palavra "exemplo", sem preço); pergunta 2 num pedestal com o filtro de ar velho e o novo e os rótulos presos com `K.pin`; pergunta 3 com os chips "É urgente" e "Dá pra esperar"; "Oficina séria responde na hora"; folha de novo com o carimbo "É DIREITO SEU · CDC, art. 40"; chip "MANDA PRA QUEM VAI NA OFICINA"; fecho com a logo de 320 px.
+- Cuidados de enquadramento: o pedestal precisa da câmera a uns 20 de distância (mais perto corta os filtros); o carimbo fica em `top: 885` com `z-index: 5` para não sumir atrás da folha.
+- Som: `python3 audio_b04.py audb4`, `trilha-02.mp3 -ss 3 -t 23.9`, voz com `adelay=150` e -16 LUFS, `AUD=audb4 ../motion/mix2.sh frb4 saida.mp4 audb4/voz.wav`. Final 23,9 s, -14,2 LUFS. Mídia `2026-12/dia-12/reel-b04.mp4`.
+- No Buffer: `isAiGenerated: true` e "Cena ilustrativa, feita com IA. Orçamento de exemplo." na legenda.
+- Fonte: CDC, arts. 39, VI, e 40 (link do Procon-SP em `claude/teste-de-formatos.md`).
