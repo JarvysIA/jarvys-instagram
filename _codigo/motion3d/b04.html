@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+#clip{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;display:none}
+.ia{left:40px;top:150px;font-size:28px;-webkit-text-stroke:7px #0b1b2e;paint-order:stroke fill;letter-spacing:.5px}
+.num{display:inline-block;background:#ffd21f;color:#0b1b2e;-webkit-text-stroke:0;border:6px solid #0b1b2e;border-radius:50%;width:112px;height:112px;line-height:100px;font-size:72px;letter-spacing:0;margin-right:16px;vertical-align:middle}
+.lb{font-size:40px;background:#fff;color:#0b1b2e;padding:10px 22px;border-radius:16px;border:5px solid #0b1b2e;white-space:nowrap}
+.lb.v{background:#e03437;color:#fff}.lb.n{background:#12a35a;color:#fff}
+/* folha do orçamento */
+#orc{position:absolute;left:170px;top:438px;width:740px;opacity:0;background:#fff;border:7px solid #0b1b2e;border-radius:30px;box-shadow:0 18px 40px rgba(11,27,46,.4);color:#0b1b2e;overflow:hidden;transform-origin:50% 0}
+#orc h4{margin:0;background:#0b1b2e;color:#fff;font-size:42px;letter-spacing:3px;padding:14px 30px;display:flex;justify-content:space-between;align-items:center}
+#orc h4 small{font-size:26px;letter-spacing:0;color:#9fc6ea}
+#orc .r{display:flex;justify-content:space-between;align-items:center;font-size:42px;padding:13px 30px;border-top:3px solid #d5dde8;opacity:0}
+#orc .tg{font-size:30px;padding:6px 16px;border-radius:12px;color:#fff;letter-spacing:1px}
+#orc .tg.rv{background:#12a35a}#orc .tg.ex{background:#f08a0a}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel B04 (formato B híbrido, modelo do B01 e do B03): o Dr. Jarvys feito por IA fala o gancho; o resto é 3D com a mesma voz.
+     "Antes de aprovar um orçamento, faz três perguntas" (23,9 s). Fonte do direito ao orçamento prévio no README (seção B04). -->
+<img id="clip">
+<div id="ui">
+  <div class="ov ia" data-a="-1" data-b="3.1" data-fx="fade">cena ilustrativa, feita com IA</div>
+  <div class="ov tt" data-a="-1" data-b="3.1" data-fx="fade" style="top:1150px;font-size:74px">Antes de aprovar<br><b>o orçamento...</b></div>
+
+  <div class="ov tt m" data-a="3.15" data-b="7.4" style="top:215px"><span class="num">1</span>O que é da revisão<br><b>e o que é extra?</b></div>
+  <div class="ov tt m" data-a="7.45" data-b="9.8" style="top:215px"><span class="num">2</span>Posso ver<br><b>a peça velha?</b></div>
+  <div class="ov row" data-a="8.4" data-b="9.8" style="top:470px"><span class="chip y">TROCOU? PEDE PRA VER</span></div>
+  <div class="ov tt m" data-a="9.85" data-b="12.95" style="top:215px"><span class="num">3</span>E se eu deixar<br><b>pra próxima?</b></div>
+  <div class="ov row" data-a="10.9" data-b="12.95" style="top:470px"><span class="chip bad">🔴 É urgente</span></div>
+  <div class="ov row" data-a="11.6" data-b="12.95" style="top:585px"><span class="chip ok">🟢 Dá pra esperar</span></div>
+  <div class="ov tt m" data-a="13.0" data-b="15.3" style="top:215px">Oficina séria<br><b>responde na hora</b></div>
+  <div class="ov row" data-a="14.0" data-b="15.3" data-fx="stamp" style="top:480px"><span class="chip ok">✅ SEM ENROLAR</span></div>
+  <div class="ov tt m" data-a="15.35" data-b="20.95" style="top:215px">Orçamento antes<br><b>do serviço</b></div>
+  <div class="ov row" data-a="17.6" data-b="18.7" data-fx="stamp" style="top:885px;z-index:5"><span class="chip y">É DIREITO SEU · CDC, art. 40</span></div>
+  <div class="ov row" data-a="18.75" data-b="20.95" style="top:470px"><span class="chip y">📲 MANDA PRA QUEM VAI NA OFICINA</span></div>
+
+  <div class="ov pin lb v" id="lbV" data-a="7.9" data-b="9.8">velha</div>
+  <div class="ov pin lb n" id="lbN" data-a="8.3" data-b="9.8">nova</div>
+
+  <div id="orc"><h4>ORÇAMENTO<small>exemplo</small></h4>
+    <div class="r"><span>Óleo e filtro</span><span class="tg rv">REVISÃO</span></div>
+    <div class="r"><span>Filtro de ar</span><span class="tg rv">REVISÃO</span></div>
+    <div class="r"><span>Limpeza de bicos</span><span class="tg ex">EXTRA</span></div>
+    <div class="r"><span>Higienização do ar</span><span class="tg ex">EXTRA</span></div></div>
+
+  <div class="ov end g" data-a="21.05" style="top:150px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="21.35" data-fx="up" style="top:525px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="21.7" style="top:665px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="22.05" data-fx="up" style="top:812px">jarvys.com.br</div>
+  <div class="ov ia" data-a="21.05" data-fx="fade" style="left:0;right:0;top:100px;text-align:center">personagem do começo ilustrativo, feito com IA</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .15, DUR = 23.9, H = 3.1, NCLIP = +(new URLSearchParams(location.search).get('n') || 88);
+const W0 = [0,.36,.52,.84,.96,1.8,2.16,2.4,3.52,4.24,4.4,4.52,4.64,4.72,5.16,5.24,5.44,6.04,6.13,6.24,6.36,6.48,7.36,8.24,8.48,8.6,8.68,8.96,9.76,10.6,10.68,10.8,11.4,11.48,11.56,11.84,12.0,12.88,13.52,13.96,14.4,14.56,15.2,15.36,15.57,15.68,16.24,16.6,16.72,17.56,17.68,18.0,18.64,18.92,19.04,19.2,19.32,19.56,19.68,19.88,20.0];
+const TXT = "Antes de aprovar um orçamento, faz três perguntas! Um: o que é da revisão do meu carro, e o que é extra? Dois: posso ver a peça velha? Três: o que acontece se eu deixar pra próxima? Oficina séria responde na hora. E pede o orçamento antes do serviço: é direito seu. Manda pra quem vai levar o carro na oficina.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 20.95);
+
+// ================= PEDESTAL (x = 300): filtro de ar velho e novo, lado a lado
+K.ground(300, 0, 60, 0xdfe9f2);
+const P = grp(300, 0, 0); cyl(2.9, 3.1, 1.0, 0x0a84d6, 0, .5, 0, P, 24); cyl(2.7, 2.7, .1, 0xffffff, 0, 1.05, 0, P, 24);
+const filtro = (x, quadro, prega) => { const g = grp(x, 2.0, 0, P); g.rotation.set(1.0, 0, 0); g.scale.setScalar(.82); box(2.3, .5, 1.6, quadro, 0, 0, 0, g); for (let i = 0; i < 12; i++) box(.1, .56, 1.4, prega, -.99 + i * .18, .03, 0, g); return g; };
+const fV = filtro(-1.3, 0x7a4a22, 0x4d4033), fN = filtro(1.3, 0xff8a3d, 0xfff6e8);
+for (let i = 0; i < 7; i++) box(.22, .6, .22, 0x2e2620, -.8 + (i * 37 % 17) / 10, .06, -.5 + (i * 53 % 11) / 10, fV);   // sujeira presa no filtro velho
+
+// ================= OFICINA (origem): carro de capô aberto, mecânico com a folha e o dono
+K.ground(0, 0); box(16, .02, .25, 0xffd21f, 0, .02, 4.4);
+const car = K.carro(s, 0xf4f7fa, 0xe03437); car.position.set(-.6, 0, 0); car.rotation.y = -.5; car.hood(1);
+const mec = K.pessoa(s, { camisa: 0x14365c, calca: 0x14365c, bone: 0x0a84d6 }); mec.position.set(3.0, 0, 2.7); mec.rotation.y = .75; mec.scale.setScalar(.9);
+box(.62, .82, .05, 0xffffff, 0, -1.5, .26, mec.bd); box(.46, .06, .06, 0x0b1b2e, 0, -1.3, .3, mec.bd); box(.46, .06, .06, 0x0b1b2e, 0, -1.5, .3, mec.bd); box(.3, .06, .06, 0x0b1b2e, -.08, -1.7, .3, mec.bd);
+const dono = K.pessoa(s, { camisa: 0x12a35a }); dono.position.set(5.3, 0, 3.6); dono.rotation.y = -.35; dono.scale.setScalar(.9);
+
+K.camKeys([
+  { t: 0, p: [12.5, 9, 29], l: [1.6, 3.3, 0] },
+  { t: H, p: [12.5, 9, 29], l: [1.6, 3.3, 0] }, { t: 7.4, p: [11.4, 8.6, 27], l: [2.0, 3.3, 0], e: 'lin' },
+  { t: 7.4, p: [303.5, 6.4, 21], l: [300, 3.3, 0] }, { t: 9.8, p: [302.2, 6.1, 20], l: [300, 3.3, 0], e: 'lin' },
+  { t: 9.8, p: [10, 8.4, 27], l: [2.6, 3.2, 0] }, { t: 12.95, p: [9.2, 8.2, 25.6], l: [2.8, 3.2, 0], e: 'lin' },
+  { t: 12.95, p: [13.5, 8.2, 26.5], l: [2.6, 3.2, 0] }, { t: 15.3, p: [12.7, 8.0, 25.4], l: [2.6, 3.2, 0], e: 'lin' },
+  { t: 15.3, p: [12.5, 9, 29], l: [1.6, 3.3, 0] }, { t: 24.1, p: [10.8, 8.4, 25.8], l: [1.8, 3.3, 0], e: 'lin' },
+]);
+const clip = document.getElementById('clip'), $ = id => document.getElementById(id), orc = $('orc'), rows = [...orc.querySelectorAll('.r')];
+const RT = [4.35, 4.95, 6.2, 6.6];                                       // entrada de cada linha da folha na pergunta 1
+window.setT = async t => {
+  const hook = t < H, ped = t >= 7.4 && t < 9.8;
+  K.fundo('linear-gradient(#a9d8f8,#e6f4ff)'); K.zone(ped ? 300 : 0, 0);
+  clip.style.display = hook ? 'block' : 'none';
+  if (hook) { const n = Math.max(1, Math.min(NCLIP, Math.round((t - VO) * 30) + 1)), src = `b04/cf${String(n).padStart(4, '0')}.jpg`; if (!clip.src.endsWith(src)) { clip.src = src; await clip.decode(); } }
+  // folha do orçamento: pergunta 1 (linhas entrando) e "orçamento antes do serviço" (inteira)
+  const o1 = t >= 3.4 && t < 7.4, o2 = t >= 15.6 && t < 18.7, oa = o1 ? 3.4 : 15.6;
+  orc.style.opacity = (o1 || o2) ? Math.min(1, seg(t, oa, oa + .15)) : 0; orc.style.transform = `scale(${(o1 || o2) ? Math.min(1.06, Math.max(.01, back(seg(t, oa, oa + .4)))) : .01})`;
+  rows.forEach((r, i) => { const ta = o2 ? 15.8 + i * .18 : RT[i]; r.style.opacity = seg(t, ta, ta + .15); r.style.transform = `translateX(${mix(50, 0, out(seg(t, ta, ta + .3)))}px)`; });
+  // pedestal
+  [fV, fN].forEach((g, i) => { const a = 7.4 + i * .35; g.scale.setScalar(.82 * Math.max(.001, back(seg(t, a, a + .4)))); g.rotation.z = Math.sin((t - a) * 1.3 + i) * .08; }); P.rotation.y = Math.sin(t * .9) * .12;
+  // gente
+  mec.bd.rotation.x = (t < 7.4 || (t >= 15.3 && t < 18.7)) ? -1.25 + Math.sin(t * 2.2) * .06 : (t >= 12.95 && t < 15.3) ? -2.7 : -.5;      // mostra a folha; braço para cima no "responde na hora"
+  mec.bd.rotation.z = (t >= 12.95 && t < 15.3) ? .2 + Math.sin(t * 7) * .22 : 0;
+  mec.cab.rotation.x = (t >= 12.95 && t < 15.3) ? Math.sin(t * 8) * .12 : 0;                                                                // faz que sim com a cabeça
+  dono.be.rotation.x = (t >= 9.8 && t < 12.95) ? -2.3 : 0; dono.cab.rotation.z = (t >= 9.8 && t < 12.95) ? .16 : Math.sin(t * 3.2) * .05;   // dúvida na pergunta 3
+  dono.bd.rotation.x = t >= 18.7 ? -2.7 : 0; dono.bd.rotation.z = t >= 18.7 ? .25 + Math.sin(t * 7) * .28 : 0;                              // acena no fim
+  K.camAt(t); K.cam.updateMatrixWorld(); K.ui(t);
+  if (ped) { const wl = (g, x, y, z) => { g.updateMatrixWorld(); const v = g.localToWorld(new T.Vector3(x, y, z)); return [v.x, v.y, v.z]; }; K.pin($('lbV'), ...wl(P, -1.3, 2.95, 0), 0, -10); K.pin($('lbN'), ...wl(P, 1.3, 2.95, 0), 0, -10); }
+  K.caps(t); K.render();
+};
+window.setT(0).then(() => { window.READY = true; });
+</script></body></html>
