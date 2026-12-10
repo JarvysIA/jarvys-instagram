@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.tag{background:#fff;color:#0b1b2e;border:6px solid #0b1b2e;border-radius:26px;padding:18px 30px;text-align:center;font-size:40px;line-height:1.1;box-shadow:0 14px 0 #0b1b2e}
+.tag small{display:block;font-size:30px;color:#5a6b7d;letter-spacing:2px}
+.tag em{display:inline-block;margin-top:10px;font-style:normal;background:#b3261e;color:#fff;border-radius:14px;padding:8px 20px;font-size:44px}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A08: O que acontece se você nunca troca o filtro de ar? (29,3 s) -->
+<div id="ui">
+  <div class="ov tt m" data-a="-1" data-b="3.6" data-fx="fade" style="top:215px">O que acontece<br>se você nunca troca<br>o <b>filtro de ar?</b></div>
+  <div class="ov pin" id="tag" data-a=".9" data-b="3.6" data-fx="pop"><div class="tag"><small>FILTRO DE AR</small>ÚLTIMA TROCA<br><em>⛔ NUNCA</em></div></div>
+
+  <div class="ov tt m" data-a="3.62" data-b="7.78" style="top:215px">Ele vai<br><b>entupindo</b></div>
+  <div class="ov row" data-a="4.5" data-b="7.78" style="top:420px"><span class="chip rust">💨 POEIRA</span></div>
+  <div class="ov row" data-a="5.9" data-b="7.78" style="top:530px"><span class="chip bad">📉 MOTOR RESPIRA MENOS</span></div>
+  <div class="ov chip pin s" id="pAr" data-a="3.9" data-b="7.78" data-fx="pop">🌬️ AR</div>
+
+  <div class="ov tt m" data-a="7.8" data-b="13.98" style="top:215px">Pouco ar =<br><b>menos combustível</b></div>
+  <div class="ov chip pin y s" id="pInj" data-a="8.84" data-b="13.98" data-fx="pop">⛽ INJEÇÃO</div>
+  <div class="ov row" data-a="11.3" data-b="13.98" style="top:420px"><span class="chip bad">📉 PERDE FORÇA</span></div>
+  <div class="ov row" data-a="12.65" data-b="13.98" style="top:530px"><span class="chip bad">⛽ PODE GASTAR MAIS</span></div>
+
+  <div class="ov tt m" data-a="14.0" data-b="18.68" style="top:215px">No extremo:<br><b>sujeira passa</b></div>
+  <div class="ov chip pin rust s" id="pSuj" data-a="15.3" data-b="18.68" data-fx="pop">💨 SUJEIRA</div>
+  <div class="ov row" data-a="16.7" data-b="18.68" style="top:420px"><span class="chip bad">⚠️ RISCA O CILINDRO</span></div>
+  <div class="ov row" data-a="17.9" data-b="18.68" style="top:530px"><span class="chip bad">⭕ E OS ANÉIS</span></div>
+
+  <div class="ov tt" data-a="18.7" data-b="22.6" style="top:215px">O certo:</div>
+  <div class="ov row" data-a="19.25" data-b="22.6" style="top:345px"><span class="chip">📘 PRAZO DO MANUAL</span></div>
+  <div class="ov row" data-a="20.3" data-b="22.6" style="top:450px"><span class="chip y">🛣️ ESTRADA DE TERRA?</span></div>
+  <div class="ov row" data-a="21.5" data-b="22.6" style="top:560px"><span class="chip ok">⏰ TROCA ANTES</span></div>
+  <div class="ov chip pin bad s" id="pVel" data-a="18.9" data-b="22.6" data-fx="pop">VELHO</div>
+  <div class="ov chip pin ok s" id="pNov" data-a="19.1" data-b="22.6" data-fx="pop">NOVO</div>
+
+  <div class="ov tt m" data-a="22.62" data-b="24.2" style="top:225px">Manda pra quem<br><b>nunca trocou</b></div>
+  <div class="ov row" data-a="22.95" data-b="24.2" style="top:430px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="24.22" data-b="26.4" style="top:225px">O seu tá<br><b>em dia?</b></div>
+  <div class="ov row" data-a="24.6" data-b="26.4" style="top:430px"><span class="chip ok">✅ EM DIA</span><span class="chip bad">⏰ NUNCA TROQUEI</span></div>
+  <div class="ov row" data-a="25.36" data-b="26.4" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="26.42" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="26.67" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="27.1" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="27.55" data-fx="up" style="top:852px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 29.3;
+const W0 = [0,.12,.32,.84,.96,1.44,1.84,2.12,2.32,2.56,2.72,3.28,3.44,3.6,4.04,4.16,4.84,4.92,5.16,5.48,5.92,6.32,6.64,7.44,7.64,8.04,8.36,8.44,9,9.2,9.44,10.48,10.64,10.96,11.28,12,12.12,12.32,12.6,13.04,13.68,13.88,14.56,14.68,15,15.28,16,16.133,16.32,16.68,16.8,17.32,17.4,17.52,18.32,18.72,18.84,19.12,19.2,19.92,20.36,20.48,21.12,21.68,22.24,22.52,22.64,22.84,23.16,23.84,24,24.2,24.28,24.4,24.96,25.32];
+const TXT = "O que acontece se você nunca troca o filtro de ar? Ele vai entupindo de poeira, e o motor respira cada vez menos. Com pouco ar, a injeção põe menos combustível: o carro perde força. E pode até gastar mais. No extremo, ele deixa passar sujeira, que pode riscar o cilindro e os anéis. Troca no prazo do manual. Estrada de terra? Troca antes. Manda pra quem nunca trocou. O seu tá em dia? Comenta aí.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 26.25);
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+const LIMPO = 0xfff1c9, SUJO = 0x4a2e16, POEIRA = 0x8a5a2b;
+
+// ================= RUA (origem): capô aberto, mecânico mostrando o filtro sujo
+K.ground(0, 0, 160); box(16, .02, .25, 0xffd21f, 0, .02, 4.4);
+const car = K.carro(); car.position.set(-.6, 0, 0); car.rotation.y = -.5;
+const mot = K.pessoa(s, { camisa: 0xff8a3d }); mot.position.set(4.6, 0, 1.6); mot.rotation.y = -.9;
+const mec = K.pessoa(s, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec.position.set(4.3, 0, 3.4); mec.rotation.y = .35;
+const fRua = grp(0, -1.5, .45, mec.bd); box(1.7, .22, 1.25, M(0x7a4a22, { roughness: 1 }), 0, 0, 0, fRua); box(1.8, .1, 1.35, 0x20262e, 0, .14, 0, fRua);
+for (let i = 0; i < 8; i++) box(.07, .25, 1.2, 0x3a2410, -.7 + i * .2, .02, 0, fRua);
+
+// ================= RAIO-X (x = 200): caixa do filtro + duto + motor, visto de frente
+K.ground(200, 0, 60, 0x0f2440);
+const E = grp(200, .4, 0);
+const parede = M(0xdfe7ef), metal = M(0x8f9aa6);
+// caixa do filtro de ar
+const CX = -3.6;
+box(.25, 3.4, 1.4, parede, -5.0, 5.6, 0, E); box(.25, 3.4, 1.4, parede, -2.2, 5.6, 0, E);
+box(3.05, .25, 1.4, parede, -3.6, 7.3, 0, E); box(3.05, .25, 1.4, parede, -3.6, 3.9, 0, E);
+box(.8, 1.0, 1.0, parede, -5.5, 5.6, 0, E);   // boca da entrada
+const filtM = M(LIMPO, { roughness: 1 }), plM = M(0xf3dfa8, { roughness: 1 });
+box(.75, 3.1, 1.2, filtM, CX, 5.6, -.1, E);
+const pregas = [...Array(11)].map((_, i) => { const m = box(.8, .07, .2, plM, CX, 4.2 + i * .28, .62, E); m.rotation.z = i % 2 ? .45 : -.45; m.castShadow = false; return m; });
+// duto até o coletor
+box(4.4, .7, .9, parede, -.1, 6.7, 0, E).castShadow = false;
+box(.7, 1.3, .9, parede, -2.0, 6.2, 0, E).castShadow = false;
+// motor (2 cilindros)
+const XS = [.9, 3.3];
+const bloco = box(4.8, 5.0, 2, metal, 2.1, 2.9, -.3, E);
+box(5.1, .55, 2.1, 0x6b7684, 2.1, 5.6, -.3, E);       // cabeçote
+XS.forEach(x => box(.7, 1.0, .9, parede, x, 6.1, 0, E).castShadow = false); // entradas do coletor
+const liner = XS.map(x => box(1.7, 3.6, .1, 0x1c2733, x, 3.4, .72, E));
+const pist = XS.map(x => { const g = grp(x, 3.5, .85, E); box(1.45, .95, .3, 0xd9e1ea, 0, 0, 0, g); g.ring = box(1.48, .1, .32, M(0x3b4654, { emissive: 0xff2a1a, emissiveIntensity: 0 }), 0, .28, 0, g); g.ring2 = box(1.48, .1, .32, g.ring.material, 0, .1, 0, g); return g; });
+const biela = XS.map(x => box(.3, 1.6, .2, 0xaab4bf, x, 2.0, .9, E));
+// riscos no cilindro
+const riscos = []; XS.forEach((x, j) => { for (let i = 0; i < 6; i++) { const m = box(.05, .8 + rnd(i + j * 7) * 1.4, .04, M(0xff6a5a, { emissive: 0xff3b30, emissiveIntensity: .6 }), x - .6 + rnd(i * 3 + j) * 1.2, 3.0 + rnd(i * 5 + j) * 1.2, .79, E); m.castShadow = false; m.userData.t0 = 16.75 + i * .09 + j * .05; riscos.push(m); } });
+// bicos injetores e combustível
+const inj = XS.map(x => { const b = box(.28, .7, .28, 0x20262e, x + .55, 6.35, .55, E); b.rotation.z = .5; return b; });
+const fuelM = M(0xf2b632, { emissive: 0xf2b632, emissiveIntensity: .7 });
+const gotas = [...Array(16)].map(() => { const m = box(.13, .13, .13, fuelM, 0, 0, .7, E); m.castShadow = false; return m; });
+// partículas de ar e de poeira
+const arM = M(0xd8f3ff, { emissive: 0x9fe3ff, emissiveIntensity: .7 });
+const ar = [...Array(30)].map(() => { const m = box(.2, .2, .2, arM, 0, 0, .8, E); m.castShadow = false; return m; });
+const poM = M(POEIRA, { roughness: 1 });
+const po = [...Array(18)].map(() => { const m = box(.2, .2, .2, poM, 0, 0, .85, E); m.castShadow = false; return m; });
+const grudado = [...Array(34)].map((_, i) => { const m = box(.18 + rnd(i) * .14, .16 + rnd(i + 5) * .14, .2, poM, CX - .48 - rnd(i + 2) * .12, 4.2 + rnd(i + 9) * 2.8, .5 + rnd(i + 4) * .25, E); m.castShadow = false; m.userData.t0 = 4.3 + rnd(i + 11) * 3.2; return m; });
+const passa = [...Array(10)].map(() => { const m = box(.17, .17, .17, M(0x6b4220, { roughness: 1 }), 0, 0, .9, E); m.castShadow = false; return m; });
+// caminho do ar: entrada -> filtro -> duto -> desce no cilindro j
+const P0 = [[-6.0, 5.6], [-2.0, 5.6], [-2.0, 6.7], [0, 6.7]];
+const caminho = (u, j) => { const X = XS[j]; const pts = [...P0, [X, 6.7], [X, 4.3]]; const L = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); L.push(d); tot += d; } let d = u * tot; for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const k = d / L[i]; return [mix(pts[i][0], pts[i + 1][0], k), mix(pts[i][1], pts[i + 1][1], k)]; } d -= L[i]; } return pts[pts.length - 1]; };
+
+// ================= BANCADA (x = -200): filtro velho x novo e o manual
+K.ground(-200, 0, 50, 0xdfe9f2);
+const B = grp(-200, 0, 0);
+box(9, .4, 4, 0x8a5a33, 0, 2.2, 0, B); [[-4, -1.6], [4, -1.6], [-4, 1.6], [4, 1.6]].forEach(([x, z]) => box(.35, 2.2, .35, 0x6b4426, x, 1.1, z, B));
+const painel = (x, cor, cp) => { const g = grp(x, 2.75, .3, B); box(2.6, .3, 1.9, 0x20262e, 0, -.1, 0, g); box(2.4, .35, 1.7, M(cor, { roughness: 1 }), 0, .05, 0, g); for (let i = 0; i < 9; i++) box(.07, .36, 1.6, cp, -1.05 + i * .26, .08, 0, g); g.rotation.x = .5; return g; };
+const velho = painel(-2.1, SUJO, 0x2a180a), novo = painel(1.4, LIMPO, 0xe8cf8c);
+const manual = grp(3.7, 2.4, .4, B); box(1.2, .25, 1.6, 0x0a84d6, 0, 0, 0, manual); box(1.0, .27, .2, 0xffffff, 0, 0, -.4, manual); manual.rotation.y = -.4;
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [12.5, 7.8, 24], l: [2.4, 2.9, 1.4] }, { t: 3.6, p: [11, 7.2, 21.5], l: [2.4, 2.9, 1.4], e: 'lin' },
+  { t: 3.6, p: [198.6, 5.4, 46], l: [199.3, 4.9, 0] }, { t: 7.78, p: [199.2, 5.4, 43], l: [199.3, 4.9, 0], e: 'lin' },
+  { t: 7.78, p: [200.6, 5.6, 42], l: [199.8, 4.9, 0] }, { t: 13.98, p: [200.2, 5.6, 38.5], l: [199.8, 4.9, 0], e: 'lin' },
+  { t: 13.98, p: [199.0, 5.6, 44], l: [199.3, 4.9, 0] }, { t: 15.8, p: [200.4, 6.0, 36], l: [200.6, 5.1, 0] },
+  { t: 18.68, p: [201.6, 6.2, 31], l: [201.3, 5.3, 0], e: 'lin' },
+  { t: 18.68, p: [-195.8, 8.8, 25], l: [-199.4, 3.2, 0] }, { t: 22.6, p: [-196.8, 8.2, 22.5], l: [-199.4, 3.2, 0], e: 'lin' },
+  { t: 22.6, p: [10.5, 6.8, 19], l: [2.6, 2.8, 1.2] }, { t: 24.2, p: [9.4, 6.3, 17], l: [2.6, 2.8, 1.2], e: 'lin' },
+  { t: 24.2, p: [7, 6.6, 27], l: [1.6, 2.6, 1.2] }, { t: 26.42, p: [6.4, 6.3, 25], l: [1.8, 2.4, 1.4], e: 'lin' },
+  { t: 26.42, p: [12.5, 9, 29], l: [.9, 3.3, 0] }, { t: 29.3, p: [11.2, 8.5, 26.5], l: [.9, 3.3, 0], e: 'lin' },
+]);
+
+// fluxo de ar (fase determinística: velocidade cai quando o filtro entope)
+const sujo = t => seg(t, 4.3, 7.6);
+const vel = t => mix(1, .38, sujo(t));
+const FA = [0]; for (let i = 1; i <= DUR * 60 + 60; i++) FA.push(FA[i - 1] + vel(i / 60) / 60 * .16);
+const rpmF = t => t < 11.0 ? 9 : mix(9, 4.5, seg(t, 11.0, 11.9));
+const AN = [0]; for (let i = 1; i <= DUR * 60 + 60; i++) AN.push(AN[i - 1] + rpmF(i / 60) / 60);
+const lut = (a, t) => { const x = Math.max(0, t) * 60, i = Math.min(a.length - 2, Math.floor(x)); return mix(a[i], a[i + 1], x - i); };
+
+window.setT = t => {
+  const z = t < 3.6 ? 0 : t < 18.68 ? 1 : t < 22.6 ? 2 : 0;
+  K.fundo(z == 1 ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(z == 1 ? 200 : z == 2 ? -200 : 0, 0);
+  // ---- rua
+  const fim = t >= 26.42; car.hood(t < 3.6 ? 1 : 0);
+  mot.visible = !fim; mec.visible = t < 3.6 || fim;
+  if (t < 3.6) { mec.bd.rotation.set(-1.25 + Math.sin(t * 2.4) * .08, 0, .15); mec.be.rotation.set(-.2, 0, 0); mec.cab.rotation.set(.15, -.3, 0); fRua.visible = true; mot.bd.rotation.set(-.2, 0, .1); mot.be.rotation.set(-.2, 0, 0); mot.cab.rotation.set(0, .4 + Math.sin(t * 2) * .1, Math.sin(t * 3) * .05); }
+  else if (t < 24.2) { mot.bd.rotation.set(-2.6, 0, .15 + Math.sin(t * 6) * .25); mot.be.rotation.set(-.2, 0, 0); mot.cab.rotation.set(0, 0, Math.sin(t * 3) * .06); }
+  else { mot.bd.rotation.set(-.5, 0, .5); mot.be.rotation.set(-.5, 0, -.5); mot.cab.rotation.set(0, Math.sin(t * 2.5) * .25, 0); }
+  if (fim) { fRua.visible = false; const k = back(seg(t, 26.42, 26.92)); mec.scale.setScalar(Math.max(.001, k)); mec.bd.rotation.set(-2.7, 0, .25 + Math.sin(t * 7) * .28); mec.be.rotation.set(-.2, 0, 0); mec.cab.rotation.set(0, 0, Math.sin(t * 3.5) * .06); }
+  else mec.scale.setScalar(1);
+  // ---- raio-x
+  const k = sujo(t);
+  filtM.color.copy(K.col(LIMPO, SUJO, k)); plM.color.copy(K.col(0xf3dfa8, 0x3a2410, k));
+  grudado.forEach(m => { const v = back(seg(t, m.userData.t0, m.userData.t0 + .35)); m.visible = t >= m.userData.t0; m.scale.setScalar(Math.max(.001, v)); });
+  const fa = lut(FA, t), nAr = Math.round(mix(30, 10, k));
+  ar.forEach((m, i) => { m.visible = i < nAr; const u = ((fa * (1 + (i % 3) * .05) + i / 30) % 1 + 1) % 1; const q = caminho(u, i % 2); m.position.set(q[0], q[1] + Math.sin(i * 7.3) * .15, .8); });
+  // poeira chega e para no filtro (até 14 s); no extremo, uma parte passa
+  po.forEach((m, i) => { const u = ((t * .35 + i / po.length) % 1); m.visible = t > 3.7 && t < 14.0; m.position.set(mix(-6.2, CX - .55, u), 4.3 + rnd(i) * 2.6, .85); });
+  passa.forEach((m, i) => { const t0 = 14.6 + i * .32, u = seg(t, t0, t0 + 1.6); m.visible = t > t0 && t < 18.68 && u < 1; const q = caminho(mix(.12, 1, u), i % 2); m.position.set(q[0], q[1] + Math.sin(i * 3.1) * .12, .9); });
+  // pistões, bielas e combustível
+  const ang = lut(AN, t);
+  pist.forEach((p, i) => { const y = 3.6 + Math.sin(ang + i * Math.PI) * .9; p.position.y = y; const bot = 1.1 + Math.cos(ang + i * Math.PI) * .25, top = y - .45; biela[i].position.y = (top + bot) / 2; biela[i].scale.y = Math.max(.2, (top - bot) / 1.6); });
+  const nG = Math.round(t < 8.9 ? 16 : mix(16, 5, seg(t, 8.9, 10.2)));
+  gotas.forEach((m, i) => { const j = i % 2, u = ((t * 1.6 + i / 16) % 1); m.visible = i < nG && z == 1; m.position.set(XS[j] + .35 - u * .45 + Math.sin(i * 5.1) * .12, 6.05 - u * 1.4, .7); m.scale.setScalar(1 - u * .5); });
+  riscos.forEach(m => { const v = seg(t, m.userData.t0, m.userData.t0 + .25); m.visible = t >= m.userData.t0; m.scale.y = Math.max(.001, v); });
+  const anel = seg(t, 17.9, 18.2) * (.7 + .3 * Math.sin(t * 9));
+  pist.forEach(p => { p.ring.material.emissiveIntensity = anel * 1.2; p.ring.material.color.copy(K.col(0x3b4654, 0xe03437, anel)); });
+  // ---- bancada
+  if (z == 2) { novo.position.y = 2.75 + Math.max(0, Math.sin(seg(t, 19.1, 19.6) * Math.PI)) * .5; manual.rotation.y = -.4 + Math.sin(t * 1.5) * .05; }
+  // ---- câmera, rótulos, textos, legenda
+  K.camAt(t, 0); K.cam.updateMatrixWorld();
+  K.ui(t); K.caps(t);
+  if (z == 0 && t < 3.6) K.pin($('tag'), ...K.wp(fRua), 0, -120);
+  if (z == 1) { K.pin($('pAr'), 200 - 5.5, .4 + 6.4, .8, 30, -8); K.pin($('pInj'), 200 + XS[1] + .6, .4 + 7.1, .5, 40, -8); K.pin($('pSuj'), 200 + .4, .4 + 7.2, .9, 0, -8); }
+  if (z == 2) { K.pin($('pVel'), -200 - 2.1, 3.6, .3, 0, -10); K.pin($('pNov'), -200 + 1.4, 3.6, .3, 0, -10); }
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
