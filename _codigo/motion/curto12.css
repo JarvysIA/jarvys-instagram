@@ -1,0 +1,15 @@
+/* ===== reel curto Qual você faz? 12: bateu o sono na estrada ===== */
+.c12sc{position:relative;width:880px;height:560px;border-radius:40px;overflow:hidden;background:linear-gradient(#050b16,#0d1c33 60%,#14243a);border:5px solid #22344a;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.c12sky i{position:absolute;width:6px;height:6px;border-radius:50%;background:#dfe9f5;opacity:.8}
+.c12moon{position:absolute;right:90px;top:46px;width:90px;height:90px;border-radius:50%;background:#f3f0d8;box-shadow:0 0 50px 10px rgba(243,240,216,.35)}
+.c12road{position:absolute;left:0;bottom:0}
+.c12dash{animation:dash12 .55s linear infinite}
+@keyframes dash12{from{transform:translateY(0)}to{transform:translateY(130px)}}
+.c12lid{position:absolute;left:0;right:0;height:50%;background:#02050b;z-index:3}
+.c12lid.t{top:0;transform-origin:top;animation:lidT 2.6s ease-in-out 0s both}
+.c12lid.b{bottom:0;transform-origin:bottom;animation:lidB 2.6s ease-in-out 0s both}
+@keyframes lidT{0%{transform:scaleY(0)}30%{transform:scaleY(.15)}45%{transform:scaleY(.85)}52%{transform:scaleY(.1)}75%{transform:scaleY(.4)}88%{transform:scaleY(.95)}100%{transform:scaleY(.55)}}
+@keyframes lidB{0%{transform:scaleY(0)}30%{transform:scaleY(.15)}45%{transform:scaleY(.85)}52%{transform:scaleY(.1)}75%{transform:scaleY(.4)}88%{transform:scaleY(.95)}100%{transform:scaleY(.55)}}
+.c12z{position:absolute;font-family:Inter;font-weight:800;font-size:80px;color:#9fdcff;text-shadow:0 0 20px rgba(58,199,255,.6);animation:z12 1.2s ease-in-out infinite;z-index:5}
+@keyframes z12{0%{opacity:0;transform:translate(0,20px)}50%{opacity:1}100%{opacity:0;transform:translate(20px,-30px)}}
+.c10opt .c6t{font-size:48px}
