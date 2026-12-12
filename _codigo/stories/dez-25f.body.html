@@ -1,0 +1,127 @@
+<!-- 25/12 12h15 CARROSSEL claro · pneu tem validade? como ler o DOT. Montar: ./feed-claro.sh dez-25f cd25-1 ... cd25-7 -->
+<style>
+.ex{font-size:24px;color:var(--muted);letter-spacing:1px}
+.qn{font-family:Inter;font-weight:800;letter-spacing:-4px;font-size:170px;line-height:1;color:var(--neon);text-shadow:0 0 40px rgba(58,199,255,.55)}
+.ico{flex:none;width:200px;height:200px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:110px;background:radial-gradient(circle at 50% 35%,#163a5a,#0a1626);border:3px solid rgba(58,199,255,.45);box-shadow:0 30px 90px -20px rgba(58,199,255,.5)}
+.sh{display:flex;align-items:center;justify-content:space-between}
+.stt{font-weight:800;font-size:78px;line-height:1.1;letter-spacing:-2px}
+.sx{font-size:44px;line-height:1.45;color:var(--muted)}
+.tip{display:flex;gap:20px;align-items:flex-start;background:var(--soft);border:2px solid rgba(58,199,255,.45);border-radius:28px;padding:26px 30px}
+.tip em{font-style:normal;font-size:46px}.tip span{font-size:38px;line-height:1.4}
+.tip.w{background:rgba(249,199,24,.1);border-color:rgba(249,199,24,.55)}
+.okm{color:var(--ok);font-weight:700}
+.trip{display:flex;align-items:center;gap:18px;margin-top:40px}
+.trip .tk{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 10px;border-radius:30px;background:var(--card);border:3px solid var(--border)}
+.trip .tk em{font-style:normal;font-size:60px}.trip .tk b{font-size:30px;text-align:center;line-height:1.2}
+.sm{margin-top:10px;padding:20px 24px;border-radius:24px;background:#0b1626;border:2px solid var(--border)}
+.sm .tt{font-family:Inter;font-weight:800;font-size:64px;color:var(--neon);letter-spacing:-2px;text-shadow:0 0 26px rgba(58,199,255,.5);line-height:1.05}
+.sm .rw{display:flex;justify-content:space-between;font-size:29px;margin-top:12px}.sm .rw span{color:var(--muted)}
+.sm .br{height:14px;border-radius:99px;margin-top:6px}
+.drt{display:inline-block;padding:12px 26px;border-radius:999px;background:var(--soft);border:3px solid rgba(58,199,255,.55);color:var(--neon);font-family:Orbitron;font-weight:700;font-size:28px;letter-spacing:5px;box-shadow:0 0 30px rgba(58,199,255,.35)}
+.ex{font-size:24px;color:var(--muted);letter-spacing:1px}
+.sau{background:var(--card);border:3px solid var(--border);border-radius:36px;padding:30px 36px}
+.sau .tp{display:flex;justify-content:space-between;align-items:baseline}.sau .tp b{font-size:40px}.sau .tp span{font-size:28px;color:var(--muted)}
+.sau .lb{font-family:Orbitron;font-weight:700;font-size:24px;letter-spacing:4px;color:var(--neon);margin:16px 0 6px}
+.it7{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-top:2px solid var(--border);font-size:34px;font-weight:600}
+.p7{white-space:nowrap;font-size:27px;font-weight:700;padding:9px 18px;border-radius:999px;display:flex;align-items:center;gap:10px}
+.p7 i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.p7.v{background:rgba(18,163,90,.12);color:#0c7a43}.p7.v i{background:#12a35a}
+.p7.a{background:rgba(201,138,0,.14);color:#7a5200}.p7.a i{background:#c98a00}
+.p7.r{background:rgba(224,52,55,.12);color:#b4232a}.p7.r i{background:#e03437}
+.sg{background:var(--card);border:3px solid var(--border);border-radius:36px;padding:16px 36px}
+.sg div{display:flex;gap:22px;align-items:center;font-size:38px;line-height:1.3;padding:20px 0;border-bottom:2px solid var(--border)}
+.sg div:last-child{border-bottom:0}
+.sg em{flex:none;font-style:normal;font-size:50px}
+.tyr{position:relative;width:100%;height:460px;border-radius:40px;overflow:hidden;background:radial-gradient(circle at 50% 160%,#2b3440 0 46%,#151b23 47% 100%);border:3px solid #2a3542}
+.tyr .tx{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:Inter;font-weight:800;font-size:74px;letter-spacing:8px;color:#8b97a5}
+.tyr .tx b{color:#ffffff;background:rgba(58,199,255,.22);border:4px solid #3ac7ff;border-radius:18px;padding:0 14px;box-shadow:0 0 34px rgba(58,199,255,.6)}
+.tyr .rb{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:space-around}
+.tyr .rb i{width:34px;height:14px;border-radius:7px;background:#232c36}
+.dg{display:flex;gap:26px;justify-content:center}
+.dg .bx{flex:1;background:var(--card);border:3px solid var(--border);border-radius:36px;padding:28px 10px;text-align:center}
+.dg .bx .n{font-family:Inter;font-weight:800;font-size:150px;line-height:1;color:var(--neon);letter-spacing:-2px}
+.dg .bx .l{font-size:36px;font-weight:700;margin-top:10px}
+.dg .bx .s{font-size:28px;color:var(--muted);margin-top:4px}
+.res{margin-top:28px;text-align:center;font-size:44px;font-weight:800}
+.tl5{display:flex;gap:14px}
+.tl5 .c{flex:1;border-radius:28px;padding:24px 14px;text-align:center;border:3px solid var(--border);background:var(--card)}
+.tl5 .c b{display:block;font-size:40px}.tl5 .c span{font-size:28px;line-height:1.3;color:var(--muted)}
+.tl5 .c.v{border-color:#12a35a}.tl5 .c.v b{color:#0c7a43}
+.tl5 .c.a{border-color:#c98a00}.tl5 .c.a b{color:#7a5200}
+.tl5 .c.r{border-color:#e03437}.tl5 .c.r b{color:#b4232a}
+</style>
+<div class="fd" id="cd25-1">
+ <div class="dots"></div><div class="g" style="left:-400px;top:200px;width:1700px;height:1400px"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">SALVE ESTE POST</div></div>
+ <div class="z h" style="margin-top:56px;font-size:104px">Pneu tem<br><span class="neon">validade?</span></div>
+ <div class="z t3" style="margin-top:26px">A data tá gravada nele. Aprende a ler em 10 segundos.</div>
+ <div class="z tyr" style="margin-top:50px"><div class="tx">DOT XXXX <b>1722</b></div><div class="rb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="z ex" style="margin-top:12px;text-align:right">desenho de exemplo</div>
+ <div class="z swipe" style="margin-top:auto">Arrasta pro lado →</div>
+</div>
+<div class="fd" id="cd25-2">
+ <div class="dots"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">1/5</div></div>
+ <div class="z sh" style="margin-top:50px"><div class="qn">01</div><div class="ico">🔎</div></div>
+ <div class="z stt" style="margin-top:44px">Onde fica a data</div>
+ <div class="z sx" style="margin-top:26px">Na lateral do pneu, procura as letras <b style="color:var(--fg)">DOT</b>. Os <b style="color:var(--fg)">4 últimos números</b> do código são a data de fabricação.</div>
+ <div class="z tip" style="margin-top:50px"><em>✅</em><span>Olha os 4 pneus e o estepe. Cada um pode ter uma data.</span></div>
+ <div class="z" style="margin-top:auto;display:flex;justify-content:space-between;font-size:30px;color:var(--muted)"><span>jarvys.com.br</span><span class="neon" style="font-weight:600">arrasta →</span></div>
+</div>
+<div class="fd" id="cd25-3">
+ <div class="dots"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">2/5</div></div>
+ <div class="z sh" style="margin-top:50px"><div class="qn">02</div><div class="ico">🔢</div></div>
+ <div class="z stt" style="margin-top:44px">Como ler</div>
+ <div class="z sx" style="margin-top:20px">Os 2 primeiros números são a semana. Os 2 últimos, o ano.</div>
+ <div class="z dg" style="margin-top:40px">
+  <div class="bx"><div class="n">17</div><div class="l">semana</div><div class="s">17ª do ano</div></div>
+  <div class="bx"><div class="n">22</div><div class="l">ano</div><div class="s">2022</div></div>
+ </div>
+ <div class="z res">= feito na 17ª semana de 2022</div>
+ <div class="z" style="margin-top:auto;display:flex;justify-content:space-between;font-size:30px;color:var(--muted)"><span>jarvys.com.br</span><span class="neon" style="font-weight:600">arrasta →</span></div>
+</div>
+<div class="fd" id="cd25-4">
+ <div class="dots"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">3/5</div></div>
+ <div class="z sh" style="margin-top:50px"><div class="qn">03</div><div class="ico">⏳</div></div>
+ <div class="z stt" style="margin-top:44px">Quanto tempo dura</div>
+ <div class="z sx" style="margin-top:22px">Pela conta do AutoPapo, contando da data de fabricação:</div>
+ <div class="z tl5" style="margin-top:34px">
+  <div class="c v"><b>até 5 ou 6 anos</b><span>mantém as características</span></div>
+  <div class="c a"><b>até 10 anos</b><span>com moderação, confere mais</span></div>
+  <div class="c r"><b>passou de 10</b><span>não usa mais</span></div>
+ </div>
+ <div class="z tip w" style="margin-top:40px"><em>⚠️</em><span>Não é lei: a Anip diz que pneu não tem validade, tem garantia. Na dúvida, pede pra avaliar.</span></div>
+ <div class="z" style="margin-top:auto;display:flex;justify-content:space-between;font-size:30px;color:var(--muted)"><span>jarvys.com.br</span><span class="neon" style="font-weight:600">arrasta →</span></div>
+</div>
+<div class="fd" id="cd25-5">
+ <div class="dots"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">4/5</div></div>
+ <div class="z sh" style="margin-top:50px"><div class="qn">04</div><div class="ico">🅿️</div></div>
+ <div class="z stt" style="margin-top:44px">Envelhece mesmo parado</div>
+ <div class="z sx" style="margin-top:26px">A borracha resseca com o tempo, rodando ou não. Vale pro pneu que ficou anos na loja e pro estepe que nunca tocou o chão.</div>
+ <div class="z tip" style="margin-top:50px"><em>✅</em><span>Comprando pneu novo? Confere a data antes de fechar.</span></div>
+ <div class="z" style="margin-top:auto;display:flex;justify-content:space-between;font-size:30px;color:var(--muted)"><span>jarvys.com.br</span><span class="neon" style="font-weight:600">arrasta →</span></div>
+</div>
+<div class="fd" id="cd25-6">
+ <div class="dots"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">5/5</div></div>
+ <div class="z sh" style="margin-top:50px"><div class="qn">05</div><div class="ico">🔍</div></div>
+ <div class="z stt" style="margin-top:44px">Rachadinhas na borracha</div>
+ <div class="z sx" style="margin-top:26px">Fissuras no fundo do sulco ou na lateral são sinal de pneu velho. Em velocidade alta, podem fazer o pneu estourar.</div>
+ <div class="z tip w" style="margin-top:50px"><em>⚠️</em><span>Viu rachadura? Leva no borracheiro antes de pegar estrada.</span></div>
+ <div class="z" style="margin-top:auto;display:flex;justify-content:space-between;font-size:30px;color:var(--muted)"><span>jarvys.com.br</span><span class="neon" style="font-weight:600">arrasta →</span></div>
+</div>
+<div class="fd" id="cd25-7">
+ <div class="dots"></div><div class="g" style="left:-300px;top:300px;width:1700px;height:1300px"></div>
+ <div class="z top"><div class="wm s"><img src="icon.png">JARVYS</div><div class="pg">E A NOTA?</div></div>
+ <div class="z h" style="margin-top:44px;font-size:76px">Trocou os pneus?<br><span class="neon">Guarda a nota no app.</span></div>
+ <div class="z sg" style="margin-top:34px">
+  <div><em>📸</em><span>Tira <b>foto da nota</b> no app</span></div>
+  <div><em>📄</em><span>Ele lê <b>valor, data e itens</b></span></div>
+  <div><em>🗂️</em><span>Fica guardada no <b>histórico do carro</b></span></div>
+ </div>
+ <div class="z sx" style="margin-top:28px;font-size:36px">Na hora da garantia, a nota tá ali.</div>
+ <div class="z" style="margin-top:auto;font-size:32px;font-weight:600;color:var(--neon)">No app é 100% grátis: jarvys.com.br</div>
+</div>

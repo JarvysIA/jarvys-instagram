@@ -1,0 +1,12 @@
+/* ===== reel 55 Seu [modelo]: dono de Creta, arrefecimento ===== */
+.e55rad{position:absolute;left:130px;opacity:0}
+.e55rad svg{width:820px;height:520px}
+.e55flow{animation:belt54 1.1s linear infinite}
+.e55rust{animation:rust55 .6s ease-out both}
+@keyframes rust55{from{opacity:0;transform:scale(.3)}to{opacity:.9;transform:none}}
+.e55rust{transform-box:fill-box;transform-origin:center}
+.e55big{position:absolute;left:0;right:0;text-align:center;font-family:Inter;font-weight:900;font-size:110px;letter-spacing:2px;color:#ff8fc0;text-shadow:0 0 40px rgba(255,95,162,.55);opacity:0;white-space:nowrap}
+.e55frio{position:absolute;text-align:center;font-size:150px;line-height:1;opacity:0}
+.e55frio span{display:block;margin-top:14px;font-size:46px;font-weight:800;color:#bfe9ff;line-height:1.1}
+.e55steam{position:absolute;font-size:120px;opacity:0;animation:steam55 1.4s ease-out infinite}
+@keyframes steam55{0%{opacity:0;transform:translateY(40px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-140px) scale(1.3)}}
