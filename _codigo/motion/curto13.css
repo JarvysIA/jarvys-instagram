@@ -1,0 +1,13 @@
+/* ===== reel curto Qual você faz? 13: saiu da água e o freio tá fraco ===== */
+.c13car{position:absolute;left:-40px;top:110px;animation:out13 2.6s cubic-bezier(.3,.6,.4,1) 0s both}
+@keyframes out13{0%{transform:translate(-60px,40px)}60%{transform:translate(230px,0)}100%{transform:translate(300px,0)}}
+.c13wh{animation:spin13 .6s linear infinite}
+@keyframes spin13{to{transform:rotate(360deg)}}
+.c13wt{top:350px}
+.c13wv{top:332px}
+.c13spl{position:absolute;left:160px;top:250px;width:200px;height:120px;background:radial-gradient(circle at 20% 70%,rgba(150,210,255,.8) 0 10px,transparent 11px),radial-gradient(circle at 50% 40%,rgba(150,210,255,.7) 0 8px,transparent 9px),radial-gradient(circle at 80% 60%,rgba(150,210,255,.75) 0 12px,transparent 13px),radial-gradient(circle at 35% 15%,rgba(150,210,255,.6) 0 7px,transparent 8px);animation:spl13 .5s linear infinite}
+@keyframes spl13{0%{opacity:0;transform:translateY(20px)}40%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+.c13disc{position:relative;width:300px;height:330px}
+.c13disc svg{animation:spin13 2s linear infinite}
+.c13disc i{position:absolute;top:255px;width:16px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7cc8ff;box-shadow:0 0 12px rgba(124,200,255,.7);animation:drip13 1.05s ease-in infinite}
+@keyframes drip13{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(70px)}}
