@@ -1,0 +1,18 @@
+/* ===== reel curto Qual você faz? 14: o pneu estourou na estrada ===== */
+.c14sc{position:relative;width:900px;height:460px;border-radius:40px;overflow:hidden;background:linear-gradient(#17324d,#1d4466 55%,#2c3440 55%);border:5px solid #2a3d52}
+.c14sun{position:absolute;right:90px;top:50px;width:90px;height:90px;border-radius:50%;background:#ffd23f;box-shadow:0 0 60px rgba(255,210,63,.7)}
+.c14dash{position:absolute;left:0;right:0;top:395px;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 90px,transparent 90px 170px);animation:dash14 .5s linear infinite}
+@keyframes dash14{from{background-position:0 0}to{background-position:-170px 0}}
+.c14car{position:absolute;left:150px;top:150px;animation:sway14 .35s ease-in-out 1.0s infinite alternate}
+@keyframes sway14{from{transform:translateX(-14px) rotate(-1.8deg)}to{transform:translateX(14px) rotate(1.8deg)}}
+.c14wh{animation:spin14 .5s linear infinite}
+@keyframes spin14{to{transform:rotate(360deg)}}
+.c14flat{animation:flat14 .2s ease-out .85s both}
+@keyframes flat14{from{transform:scaleY(1)}to{transform:scaleY(.72)}}
+.c14bum{position:absolute;left:105px;top:215px;font-family:Inter;font-weight:900;font-size:64px;color:#ffd23f;text-shadow:0 0 24px rgba(255,90,90,.9),0 4px 0 #b3261e;transform:rotate(-12deg);animation:bum14 .45s cubic-bezier(.34,1.56,.64,1) .8s both}
+@keyframes bum14{from{opacity:0;transform:rotate(-12deg) scale(.2)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+.c14bits{position:absolute;left:150px;top:300px;width:120px;height:90px;background:radial-gradient(circle at 20% 60%,#1b2633 0 9px,transparent 10px),radial-gradient(circle at 70% 30%,#1b2633 0 7px,transparent 8px),radial-gradient(circle at 50% 85%,#1b2633 0 6px,transparent 7px);animation:bits14 .6s ease-out .85s both}
+@keyframes bits14{from{opacity:0;transform:translate(40px,0)}30%{opacity:1}to{opacity:0;transform:translate(-90px,-30px)}}
+.c14wheel{display:flex;justify-content:center}
+.c14wheel>div{animation:grip14 .9s ease-in-out 6.8s infinite alternate}
+@keyframes grip14{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
