@@ -61,6 +61,27 @@ const K = (() => {
     return g;
   }
 
+  // ---------- Dr. Jarvys de blocos: mascote dos reels "Por dentro do carro" (jaleco branco, boné azul, óculos). Olha para +z.
+  // Braços com pivô no ombro (d.bd, d.be), cabeça d.cab, boca d.boca (d.fala(k): 0 fechada, 1 aberta de susto), sobrancelhas d.sob.
+  function drj(p = s) {
+    const azul = 0x0a84d6, navy = 0x0b1b2e, branco = 0xf7fafc, pele = 0xf2c9a0, g = grp(0, 0, 0, p);
+    box(.5, 1.3, .5, navy, -.32, .85, 0, g); box(.5, 1.3, .5, navy, .32, .85, 0, g);
+    box(.58, .26, .86, 0x20262e, -.32, .13, .14, g); box(.58, .26, .86, 0x20262e, .32, .13, .14, g);
+    box(1.36, 1.7, .74, branco, 0, 2.3, 0, g); box(1.46, .55, .8, branco, 0, 1.5, 0, g);
+    box(.4, .95, .06, azul, 0, 2.62, .38, g); box(.14, .95, .07, navy, 0, 2.62, .39, g);         // camisa azul e gravata
+    box(.34, .24, .06, 0xffd21f, .43, 2.45, .38, g); box(.5, .09, .06, 0xd6dde5, -.36, 1.62, .41, g);   // crachá e bolso
+    const braco = x => { const b = grp(x, 3.0, 0, g); box(.42, 1.3, .42, branco, 0, -.6, 0, b); box(.38, .36, .38, pele, 0, -1.4, 0, b); return b; };
+    g.be = braco(-.9); g.bd = braco(.9);
+    const c = g.cab = grp(0, 3.78, 0, g); box(1.06, 1.0, 1.0, pele, 0, 0, 0, c);
+    [-.25, .25].forEach(x => { box(.36, .32, .05, navy, x, .1, .5, c); box(.27, .23, .05, 0xf2f8ff, x, .1, .52, c); box(.11, .13, .05, navy, x, .09, .54, c); });
+    box(.2, .06, .05, navy, 0, .13, .5, c);
+    g.sob = [-.25, .25].map(x => box(.3, .07, .05, 0x3a2a1c, x, .34, .52, c));
+    g.boca = box(.36, .09, .05, 0x7a2f22, 0, -.27, .51, c);
+    box(1.14, .36, 1.08, azul, 0, .64, 0, c); box(1.14, .1, .52, azul, 0, .5, .74, c); box(.44, .24, .05, 0xffffff, 0, .66, .55, c); box(.13, .13, .05, 0xffd21f, 0, .66, .57, c);
+    g.fala = k => { g.boca.scale.set(1 - .35 * k, 1 + 3.2 * k, 1); g.sob.forEach((m, i) => { m.position.y = .34 + .09 * k; m.rotation.z = (i ? -1 : 1) * .25 * k; }); };
+    return g;
+  }
+
   // ---------- galão com alça e tampa
   function galao(p, cor, tampa = 0x0b1b2e) {
     const g = grp(0, 0, 0, p);
@@ -166,5 +187,5 @@ const K = (() => {
   }
   const fundo = css => { if (sky.dataset.c !== css) { sky.dataset.c = css; sky.style.background = css; } };
   const render = () => r.render(s, cam);
-  return { T, W, H, s, cam, zone, cl, seg, io, out, back, mix, col, M, grp, box, cyl, ground, carro, pessoa, galao, circuito, camKeys, camAt, proj, pin, wp, ui, setCaps, caps, fundo, render };
+  return { T, W, H, s, cam, zone, cl, seg, io, out, back, mix, col, M, grp, box, cyl, ground, carro, pessoa, drj, galao, circuito, camKeys, camAt, proj, pin, wp, ui, setCaps, caps, fundo, render };
 })();

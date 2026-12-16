@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.tt.h{font-size:108px}
+.lb{position:absolute;opacity:0}
+.pips{position:absolute;opacity:0;display:flex;gap:14px;align-items:center;background:#0b1b2e;border:4px solid #fff;border-radius:44px;padding:12px 24px;font-size:34px;white-space:nowrap}
+.pips i{display:block;width:46px;height:46px;border-radius:50%;background:#2ee27a;box-shadow:0 0 20px #2ee27a}
+.pips i.off{background:#3a4654;box-shadow:none}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D P01 (série "Por dentro do carro", com o Dr. Jarvys de blocos): Pedal de freio virou pedra? (28,2 s) -->
+<div id="ui">
+  <div class="ov tt h" data-a="-1" data-b="2.94" data-fx="fade" style="top:262px">Pedal de freio<br><b>virou pedra?</b></div>
+  <div class="ov row" data-a="-1" data-b="2.94" data-fx="fade" style="top:516px"><span class="chip y s">🔧 POR DENTRO DO CARRO</span></div>
+
+  <div class="ov tt m" data-a="2.96" data-b="5.5" style="top:215px">Entre o pedal<br>e o freio...</div>
+  <div class="ov tt m" data-a="5.52" data-b="6.9" style="top:215px">A peça redonda:<br><b>servo-freio</b></div>
+
+  <div class="ov tt m" data-a="6.92" data-b="10.42" style="top:215px">Usa o <b>vácuo</b><br><b>do motor</b></div>
+  <div class="ov row" data-a="8.4" data-b="10.42" style="top:412px"><span class="chip ok">💪 MULTIPLICA A FORÇA DO PÉ</span></div>
+
+  <div class="ov tt m" data-a="10.44" data-b="14.02" style="top:215px">Motor <b>apagou</b><br>andando?</div>
+  <div class="ov row" data-a="11.8" data-b="14.02" style="top:412px"><span class="chip y">SOBRAM UMAS 3 PISADAS COM AJUDA</span></div>
+
+  <div class="ov tt" data-a="14.04" data-b="16.92" style="top:215px"><b>Não bombeia!</b></div>
+  <div class="ov row" data-a="14.2" data-b="15.36" style="top:345px"><span class="chip bad">❌ PISA E SOLTA: GASTA A AJUDA</span></div>
+  <div class="ov row" data-a="15.4" data-b="16.92" style="top:345px"><span class="chip ok">✅ PISA FIRME, DE UMA VEZ</span></div>
+
+  <div class="ov tt m" data-a="16.94" data-b="19.88" style="top:215px">O freio<br><b>ainda funciona</b></div>
+  <div class="ov row" data-a="18.28" data-b="19.88" style="top:412px"><span class="chip y">🦵 SÓ PEDE MUITA FORÇA</span></div>
+
+  <div class="ov tt m" data-a="19.9" data-b="22.78" style="top:215px">Pedal duro com<br><b>motor ligado?</b></div>
+  <div class="ov row" data-a="20.6" data-b="22.78" style="top:412px"><span class="chip bad s">💨 SERVO OU MANGUEIRA DE VÁCUO</span></div>
+  <div class="ov stamp" data-a="21.72" data-b="22.78" data-fx="stamp" data-rot="-6" style="top:520px"><span>OFICINA!</span></div>
+
+  <div class="ov end g" data-a="22.8" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="23.05" data-fx="up" style="top:552px">Seu carro por dentro,<br>toda semana.</div>
+  <div class="ov end" data-a="23.4" style="top:690px"><span class="btn">Segue @jarvys.ia</span></div>
+  <div class="ov end url" data-a="23.9" data-fx="up" style="top:845px;font-size:48px">App 100% grátis · jarvys.com.br</div>
+
+  <span class="lb chip s" id="lPed">PEDAL</span><span class="lb chip s" id="lFre">FREIO</span><span class="lb chip y s" id="lSer">SERVO-FREIO</span>
+  <span class="lb chip s" id="lVac">VÁCUO</span><span class="lb chip s" id="lMot">MOTOR</span><span class="lb chip bad s" id="lOff">MOTOR APAGADO</span>
+  <div class="pips" id="pips"><span>AJUDA</span><i></i><i></i><i></i></div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 28.2;
+const W0 = [0.08,0.36,0.6,0.8,1.08,1.36,1.68,2.56,2.84,3.0,3.24,3.32,3.44,3.8,3.92,4.12,4.48,5.2,5.36,6.56,6.72,6.96,7.093,7.4,7.64,7.96,8.24,8.72,8.88,9.12,9.2,9.44,10.08,10.28,10.68,11.4,11.84,12.08,12.32,12.76,12.88,13.68,13.973,14.16,15.0,15.28,15.653,15.76,15.92,16.6,16.72,16.96,17.32,17.88,18.08,18.36,18.84,19.547,19.84,20.12,20.187,20.24,20.6,21.32,22.44,22.6,22.76,23.08,23.2,23.56,23.76,24.08,24.28];
+const TXT = "Seu pedal de freio pode virar pedra! Entre o pedal e o freio tem uma peça redonda: o servo-freio. Ele usa o vácuo do motor pra multiplicar a força do seu pé. Motor apagou andando? Sobram umas três pisadas com ajuda. Então não bombeia: pisa firme, de uma vez. O freio ainda funciona, só pede muita força. Pedal duro com o motor ligado? Oficina! Segue o Jarvys pra entender seu carro por dentro.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 25.25);
+const $ = id => document.getElementById(id);
+const pul = (t, a, d, r = .14, f = .18) => Math.max(0, Math.min(seg(t, a, a + r), 1 - seg(t, a + d, a + d + f)));
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+const OURO = 0xf2b632;
+
+// ---------- pedal com sapato. set(ângulo, pedra 0..1, distância do sapato, tremor)
+function pedalSet(p, x, y, sc = 1) {
+  const g = grp(x, y, 0, p); g.scale.setScalar(sc);
+  box(.9, .5, 1.0, 0x6b7684, 0, .15, 0, g);
+  const piv = grp(0, 0, 0, g), mA = M(0x55626f), mP = M(0x161b22);
+  box(.42, 4.2, .5, mA, 0, -2.1, 0, piv);
+  const pad = grp(-.1, -4.3, 0, piv); pad.rotation.z = .9;
+  const plate = grp(0, 0, 0, pad); box(1.7, .4, 1.5, mP, 0, 0, 0, plate); [-.5, 0, .5].forEach(q => box(.16, .08, 1.4, 0x8f9aa6, q, .22, 0, plate));
+  const rock = grp(0, 0, 0, pad);
+  [[0, 0, 0, 1.9, 1.1, 1.7, .1], [-.6, .25, .3, 1.0, .9, 1.0, .5], [.65, .2, -.25, .9, .8, 1.1, -.4], [.1, .5, -.1, 1.1, .6, 1.0, .3], [-.2, -.35, .5, .9, .5, .8, -.6]].forEach((q, i) => { const m = box(q[3], q[4], q[5], [0xa3aab2, 0x858d96, 0xbac0c7][i % 3], q[0], q[1], q[2], rock); m.rotation.set(q[6], q[6] * 1.7, q[6] * .6); });
+  const sh = grp(0, 0, 0, g);
+  box(1.9, .22, 1.1, 0xffffff, .25, .11, 0, sh); box(1.9, .62, 1.05, 0xe0473c, .25, .52, 0, sh); box(.7, .5, 1.0, 0xe0473c, -.35, 1.0, 0, sh); box(.75, 3.8, .85, 0x2f5f9e, -.35, 3.0, 0, sh);
+  return { g, piv, pad, rock, sh,
+    set(th, k, off, tr = 0) {
+      piv.rotation.z = th; rock.scale.setScalar(Math.max(.001, k)); rock.visible = k > .02; plate.visible = k < .98;
+      mA.color.copy(K.col(0x55626f, 0x9aa1a9, k));
+      const px = -.1 * Math.cos(th) + 4.3 * Math.sin(th), py = -.1 * Math.sin(th) - 4.3 * Math.cos(th), nx = -Math.sin(.9 + th), ny = Math.cos(.9 + th), d = .24 + k * .42 + off;
+      sh.rotation.z = .9 + th; sh.position.set(px + nx * d + tr, py + ny * d, 0);
+    } };
+}
+
+// ================= ZONA A (origem): capa, gancho e fecho
+K.ground(0, 0, 90, 0xe9eef3);
+const PA = pedalSet(s, -.7, 8.3, 1.2);
+const poeira = [...Array(7)].map((_, i) => box(.3, .3, .3, [0xa3aab2, 0xd5dae0][i % 2], 0, 0, 0, s));
+const dr = K.drj(s);
+
+// ================= ZONA B (x = 200): o sistema em corte, visto de frente
+K.ground(200, 0, 70, 0x0f2440);
+const E = grp(200, 0, 0);
+box(.3, 4.6, 3.2, 0x2c3a4b, -3.55, 5.4, 0, E);                                  // parede corta-fogo
+const PB = pedalSet(E, -6.0, 6.6, 1);
+const rod = box(2.7, .22, .22, 0xcfd8e2, -4.55, 5.4, 0, E);
+const sv = grp(-2.2, 5.4, 0, E);
+const rz = m => { m.rotation.z = Math.PI / 2; return m; }, rx = m => { m.rotation.x = Math.PI / 2; return m; };
+rz(cyl(2.0, 2.0, 1.3, 0x2b3642, 0, 0, 0, sv, 28));
+const aro = rz(cyl(2.1, 2.1, .26, M(0x7d8996, { emissive: 0xffd21f, emissiveIntensity: 0 }), 0, 0, 0, sv, 28));
+rz(cyl(.75, .75, .3, 0x9aa6b2, .7, 0, 0, sv, 14)); rz(cyl(1.45, 1.45, .1, 0x3b4856, .66, 0, 0, sv, 24));
+box(2.0, .85, .85, 0x9aa6b2, -.5, 5.4, 0, E); box(1.0, .8, .8, 0xf2f6fa, -.5, 6.25, 0, E); box(.86, .34, .06, OURO, -.5, 6.1, .41, E); cyl(.3, .3, .2, 0xffd21f, -.5, 6.75, 0, E, 8);
+// linha de freio (fluido âmbar) até a pinça
+const LP = [[.5, 5.4], [2.6, 5.4], [2.6, 2.6], [3.3, 2.6]];
+for (let i = 0; i < 3; i++) { const a = LP[i], b = LP[i + 1]; box(Math.abs(b[0] - a[0]) + .24, Math.abs(b[1] - a[1]) + .24, .24, 0xb9862a, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, E); }
+const path = P => { const L = []; let tot = 0; for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); L.push(d); tot += d; } return u => { let d = ((u % 1) + 1) % 1 * tot; for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const k = d / L[i]; return [mix(P[i][0], P[i + 1][0], k), mix(P[i][1], P[i + 1][1], k)]; } d -= L[i]; } return P[P.length - 1]; }; };
+const lAt = path(LP);
+const gotas = [...Array(8)].map(() => { const m = box(.2, .2, .2, M(0xffe08a, { emissive: 0xffc400, emissiveIntensity: 1 }), 0, 0, .2, E); m.castShadow = false; return m; });
+// roda com disco e pinça
+const wg = grp(5.4, 2.6, 0, E);
+rx(cyl(2.5, 2.5, 1.0, 0x1a1f26, 0, 0, -.75, wg, 22));
+const dg = grp(0, 0, 0, wg); rx(cyl(1.95, 1.95, .24, 0xc9d2dc, 0, 0, 0, dg, 22)); rx(cyl(.62, .62, .4, 0x55626f, 0, 0, .05, dg, 12));
+for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; box(.5, .22, .08, 0x55626f, Math.cos(a) * 1.3, Math.sin(a) * 1.3, .13, dg).rotation.z = a; }
+const calM = M(0xe03437, { emissive: 0xff7a1f, emissiveIntensity: 0 }); const cal = box(1.05, 1.8, 1.0, calM, 3.8, 2.6, .1, E);
+// motor com três pistões e a mangueira de vácuo
+const eg = grp(3.5, 8.9, 0, E); const mEng = M(0x8f9aa6);
+box(4.6, 2.4, 1.6, mEng, 0, 0, 0, eg); box(4.8, .4, 1.7, 0x4a5563, 0, 1.4, 0, eg);
+const pist = [-1.45, 0, 1.45].map(x => { box(1.05, 1.8, .1, 0x1c2733, x, 0, .82, eg); return box(.9, .5, .2, 0xe3e9f0, x, 0, .9, eg); });
+const HP = [[-2.2, 7.45], [-2.2, 8.9], [1.2, 8.9]];
+box(.34, 1.8, .34, 0x6b7684, -2.2, 8.2, 0, E); box(3.74, .34, .34, 0x6b7684, -.5, 8.9, 0, E);
+const hAt = path(HP);
+const ar = [...Array(9)].map(() => { const m = box(.2, .2, .2, M(0xbfe8ff, { emissive: 0x58c4ff, emissiveIntensity: 1 }), 0, 0, .3, E); m.castShadow = false; return m; });
+const furo = box(.44, .4, .44, M(0xff3b30, { emissive: 0xff3b30, emissiveIntensity: 1 }), -2.2, 8.2, 0, E);
+const sopro = [...Array(6)].map(() => { const m = box(.4, .4, .4, M(0xffffff, { transparent: true, opacity: .8 }), 0, 0, .3, E); m.castShadow = false; return m; });
+// setas da força: pequena no pé, grande depois do servo
+const seta = (x, y, sc) => { const g = grp(x, y, .7, E), m = M(0xffd21f, { emissive: 0xffb800, emissiveIntensity: .6 }); box(1.2, .36, .36, m, 0, 0, 0, g); const h = cyl(0, .55, .8, m, .95, 0, 0, g, 4); h.rotation.z = -Math.PI / 2; g.userData.sc = sc; return g; };
+const s1 = seta(-4.7, 6.35, .55), s2 = seta(-.35, 7.65, 1.45);
+
+// ---------- o que o pé, o motor e a roda fazem em cada instante
+function press(t) {
+  if (t < 2.94) return 0;
+  if (t < 6.9) return io(pul(t, 3.5, 1.3, .25, .3));
+  if (t < 10.42) return io(pul(t, 8.45, 1.5, .25, .3));
+  if (t < 14.02) return Math.max(pul(t, 11.85, .3), pul(t, 12.45, .3), pul(t, 13.05, .35));
+  if (t < 16.92) return Math.max(pul(t, 14.2, .12, .1, .12), pul(t, 14.56, .12, .1, .12), pul(t, 14.92, .12, .1, .12), io(seg(t, 15.55, 15.8)));
+  if (t < 19.88) return .5 * io(seg(t, 17.3, 18.7));
+  if (t < 22.78) return .3 * Math.max(pul(t, 20.3, .3), pul(t, 20.95, .4));
+  return 0;
+}
+const brake = t => t >= 16.92 && t < 19.88 ? io(seg(t, 17.5, 19.0)) : t >= 19.88 ? press(t) : press(t);
+const eng = t => t < 10.6 ? 1 : t < 19.88 ? 1 - seg(t, 10.6, 11.0) : 1;
+const pedra = t => t < 13.5 ? 0 : t < 14.02 ? back(seg(t, 13.5, 13.8)) : t < 16.92 ? 0 : Math.min(1, back(seg(t, 16.92, 17.25)));
+const NT = Math.ceil(DUR * 60) + 2, aW = new Float32Array(NT), aE = new Float32Array(NT); { let b = 0; for (let i = 1; i < NT; i++) { const t = i / 60; b += (brake(t) - b) * Math.min(1, (1 / 60) / .22); aW[i] = aW[i - 1] + 6 * (1 - .96 * b) / 60; aE[i] = aE[i - 1] + 10 * eng(t) / 60; } }
+const tab = (a, t) => { const x = Math.max(0, Math.min(NT - 2, t * 60)), i = Math.floor(x); return mix(a[i], a[i + 1], x - i); };
+const npips = t => t < 14.02 ? 3 - (t >= 11.9) - (t >= 12.5) - (t >= 13.1) : t < 15.38 ? 3 - (t >= 14.25) - (t >= 14.61) - (t >= 14.97) : t < 16.92 ? 3 - (t >= 15.6) : 0;
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [4.2, 6.6, 31], l: [.6, 3.9, 0] }, { t: 2.94, p: [3.4, 6.3, 28.5], l: [.6, 3.9, 0], e: 'lin' },
+  { t: 2.94, p: [202.4, 7.6, 60], l: [199.8, 5.6, 0] }, { t: 5.5, p: [201.8, 7.3, 57], l: [199.8, 5.6, 0], e: 'lin' },
+  { t: 5.5, p: [206.5, 6.6, 36], l: [197.0, 4.3, 0] }, { t: 6.9, p: [205.6, 6.4, 33.5], l: [197.0, 4.3, 0], e: 'lin' },
+  { t: 6.9, p: [200, 8.0, 52], l: [198.9, 5.8, 0] }, { t: 10.42, p: [199.6, 7.8, 49.5], l: [198.9, 5.8, 0], e: 'lin' },
+  { t: 10.42, p: [201.4, 7.6, 60], l: [199.8, 5.6, 0] }, { t: 14.02, p: [200.9, 7.4, 57], l: [199.8, 5.6, 0], e: 'lin' },
+  { t: 14.02, p: [198, 7.6, 59.5], l: [199.8, 5.6, 0] }, { t: 16.92, p: [198.6, 7.4, 57], l: [199.8, 5.6, 0], e: 'lin' },
+  { t: 16.92, p: [200.8, 6.6, 57], l: [199.8, 5.1, 0] }, { t: 19.88, p: [200.5, 6.4, 53.5], l: [199.8, 5.1, 0], e: 'lin' },
+  { t: 19.88, p: [199.8, 8.0, 52], l: [198.9, 5.8, 0] }, { t: 22.78, p: [199.4, 7.8, 50], l: [198.9, 5.8, 0], e: 'lin' },
+  { t: 22.78, p: [0, 5.6, 36], l: [0, 4.3, 0] }, { t: 28.4, p: [0, 5.4, 33.5], l: [0, 4.2, 0], e: 'lin' },
+]);
+const lbs = [[$('lPed'), 3.0, 5.5, () => [200 - 6.2, 7.3, 0]], [$('lFre'), 3.44, 5.5, () => [200 + 5.4, 5.5, 0]], [$('lSer'), 5.6, 6.9, () => [200 - 2.2, 7.7, 0]],
+  [$('lVac'), 7.1, 10.42, () => [200 - .4, 9.4, 0]], [$('lMot'), 7.64, 10.42, () => [200 + 3.5, 10.6, 0]], [$('lOff'), 10.95, 14.02, () => [200 + 3.5, 10.6, 0]]];
+
+window.setT = t => {
+  const zb = t >= 2.94 && t < 22.78;
+  K.fundo(zb ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(zb ? 200 : 0, 0);
+  K.camAt(t, t < 2.94 ? .07 * Math.max(pul(t, 1.03, .05, .02, .2), pul(t, 1.68, .05, .02, .2), pul(t, 2.33, .05, .02, .2)) : t >= 17.3 && t < 19.2 ? .03 : 0); K.cam.updateMatrixWorld();
+  // ---- zona A: gancho (pedal de pedra, pisadas que não entram) e fecho
+  const fim = t >= 22.78;
+  PA.g.visible = !fim; poeira.forEach(m => m.visible = false);
+  if (!zb && !fim) {
+    const c = Math.max(1 - seg(t, .62, .78), pul(t, .95, .14, .1, .22), pul(t, 1.6, .14, .1, .22), pul(t, 2.25, .7, .1, .2));
+    PA.set(0, 1, .85 * (1 - c), c > .9 ? Math.sin(t * 70) * .03 : 0);
+    [1.05, 1.7, 2.35].forEach(t0 => { const a = t - t0; if (a >= 0 && a < .45) poeira.forEach((m, i) => { const an = i / 7 * Math.PI * 2; m.visible = true; m.position.set(-.8 + Math.cos(an) * a * 5, 3.1 + Math.sin(an) * a * 4 + a * 1.5, .9 + rnd(i) * .6); m.scale.setScalar(1.2 * (1 - a / .45)); m.rotation.set(a * 9 + i, a * 7, i); }); });
+    dr.position.set(2.95, 0, 1.4); dr.rotation.y = -.4; dr.scale.setScalar(1.12);
+    const sus = .75 + .25 * Math.sin(t * 9); dr.fala(sus); dr.be.rotation.set(0, 0, -2.55 + Math.sin(t * 11) * .12); dr.bd.rotation.set(0, 0, 2.55 - Math.sin(t * 11 + 1) * .12);
+    dr.cab.rotation.set(0, -.25, 0); dr.position.y = .12 * Math.abs(Math.sin(t * 9));
+  }
+  if (fim) {
+    dr.position.set(0, 0, 0); dr.rotation.y = 0; dr.scale.setScalar(Math.max(.001, .9 * back(seg(t, 22.78, 23.25))));
+    dr.fala(.12); dr.be.rotation.set(0, 0, 0); dr.bd.rotation.set(0, 0, 2.5 + Math.sin(t * 7) * .32); dr.cab.rotation.set(0, 0, Math.sin(t * 3.5) * .08); dr.position.y = .1 * Math.abs(Math.sin(t * 5));
+  }
+  // ---- zona B
+  if (zb) {
+    const pr = press(t), th = .3 * pr, k = pedra(t), duro = t >= 16.92, br = brake(t), en = eng(t), np = npips(t);
+    PB.set(th, k, t >= 16.92 && t < 17.3 ? .5 * (1 - seg(t, 17.0, 17.3)) : pr > .02 || duro ? 0 : .35, duro && pr > .05 ? Math.sin(t * 60) * .03 : 0);
+    rod.position.x = -4.55 + 1.2 * Math.sin(th);
+    gotas.forEach((m, i) => { const q = lAt(i / 8 + pr * .12); m.position.x = q[0]; m.position.y = q[1]; m.material.emissiveIntensity = .5 + 1.5 * br; });
+    dg.rotation.z = -tab(aW, t);
+    calM.emissiveIntensity = br * 1.6; cal.scale.setScalar(1 + .06 * br);
+    const ae = tab(aE, t);
+    pist.forEach((p, i) => p.position.y = Math.sin(ae + i * 2.09) * .55);
+    mEng.color.copy(K.col(0x4a5563, 0x8f9aa6, en));
+    const vaza = t >= 19.88;
+    ar.forEach((m, i) => { const q = hAt(i / 9 + ae * .035); m.position.x = q[0]; m.position.y = q[1]; m.visible = en > .15 && !(vaza && q[1] > 8.3 && q[0] > -2.1) && !(vaza && i % 2); });
+    furo.visible = vaza && Math.floor(t * 5) % 2 == 0;
+    sopro.forEach((m, i) => { const u = (t * 1.3 + i / 6) % 1; m.visible = vaza; m.position.set(-2.5 - u * 2.4, 8.2 + Math.sin(i * 2.2) * .5 * u, .3); m.scale.setScalar(.4 + u * 1.1); m.material.opacity = .8 * (1 - u); });
+    aro.material.emissiveIntensity = t >= 5.5 && t < 6.9 ? .5 + .4 * Math.sin(t * 9) : t >= 8.3 && t < 10.42 ? .35 * pr : 0;
+    const k1 = t >= 6.9 && t < 10.42 ? back(seg(t, 8.9, 9.2)) : 0, k2 = t >= 6.9 && t < 10.42 ? back(seg(t, 8.36, 8.7)) : 0;
+    s1.scale.setScalar(Math.max(.001, k1 * s1.userData.sc)); s1.visible = k1 > .01; s1.position.x = -4.7 + .18 * Math.sin(t * 8);
+    s2.scale.setScalar(Math.max(.001, k2 * s2.userData.sc)); s2.visible = k2 > .01; s2.position.x = -.35 + .3 * Math.sin(t * 8);
+    // mascote ao lado, apontando
+    dr.position.set(t >= 5.5 && t < 6.9 ? 199.9 : 200.95, 0, 2.2); dr.rotation.y = 0; dr.scale.setScalar(1.0); dr.position.y = 0;
+    let be = -2.3, bd = 0, boca = .1, cy = .25;
+    if (t >= 5.5 && t < 6.9) { be = -2.5; boca = .35; }
+    else if (t >= 6.9 && t < 10.42) { be = -2.75; bd = t >= 8.36 ? 2.2 : 0; boca = .2; cy = .1; }
+    else if (t >= 10.42 && t < 14.02) { be = t < 11.6 ? -2.55 : -.2; bd = t < 11.6 ? 2.55 : .2; boca = t < 11.6 || t >= 13.5 ? .8 : .25; cy = .3; }
+    else if (t >= 14.02 && t < 15.38) { be = -1.0; bd = 1.0; boca = .5; cy = Math.sin(t * 13) * .45; }
+    else if (t >= 15.38 && t < 16.92) { be = -2.6; bd = 2.6; boca = .2; cy = .3; }
+    else if (t >= 16.92 && t < 19.88) { be = -.5; bd = .5; boca = .45; cy = .35; }
+    else if (t >= 19.88) { be = t >= 21.72 ? -2.6 : -2.3; bd = t >= 21.72 ? 2.6 : 0; boca = t >= 21.72 ? .6 : .3; cy = .15; }
+    dr.be.rotation.set(0, 0, be + Math.sin(t * 6) * .06); dr.bd.rotation.set(0, 0, bd); dr.fala(boca); dr.cab.rotation.set(0, cy, 0);
+    dr.position.y = .06 * Math.abs(Math.sin(t * 5));
+    // AJUDA: três luzes embaixo do servo
+    const pv = t >= 11.75 && t < 19.88, pe = $('pips'); pe.style.opacity = pv ? Math.min(1, seg(t, 11.75, 11.95)) : 0;
+    if (pv) { [...pe.querySelectorAll('i')].forEach((e, i) => e.className = i < np ? '' : 'off'); K.pin(pe, 200 - 3.0, 2.2, 0); }
+  } else $('pips').style.opacity = 0;
+  lbs.forEach(([e, a, b, f]) => { const v = zb && t >= a && t < b; e.style.opacity = v ? Math.min(1, seg(t, a, a + .15)) : 0; if (v) { const q = f(); K.pin(e, q[0], q[1], q[2]); e.style.transform = `scale(${mix(.6, 1, back(seg(t, a, a + .35)))})`; } });
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>

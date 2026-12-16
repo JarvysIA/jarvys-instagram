@@ -126,3 +126,15 @@ Terceiro reel do formato B híbrido. Mesmo tema do F02 do avatar (que o Instagra
 - Som: `python3 audio_b04.py audb4`, `trilha-02.mp3 -ss 3 -t 23.9`, voz com `adelay=150` e -16 LUFS, `AUD=audb4 ../motion/mix2.sh frb4 saida.mp4 audb4/voz.wav`. Final 23,9 s, -14,2 LUFS. Mídia `2026-12/dia-12/reel-b04.mp4`.
 - No Buffer: `isAiGenerated: true` e "Cena ilustrativa, feita com IA. Orçamento de exemplo." na legenda.
 - Fonte: CDC, arts. 39, VI, e 40 (link do Procon-SP em `claude/teste-de-formatos.md`).
+
+## P01 "Pedal de freio virou pedra?" (16/12/2026, sai em 19/12 19h30): série "Por dentro do carro", com mascote
+
+Piloto no modelo do perfil de referência @bentoexaminador (13,2 mil seguidores com 51 posts): o mesmo 3D de blocos da série A, mais três coisas. Mascote fixo em todas as cenas, capa em estilo de miniatura (pergunta em letra grande, duas cores) e fecho pedindo para seguir. Motivo: em 16/12 os reels de 3D chegavam a 1.200 visualizações e não traziam seguidor nem visita ao perfil.
+
+- Mascote: `K.drj(pai)` no `kit3d.js`. É o Dr. Jarvys de blocos: jaleco branco, gravata e boné azuis, crachá amarelo, óculos. Braços `d.be` e `d.bd` (girar em `rotation.z`: -2,5 e +2,5 levantam os dois), cabeça `d.cab`, `d.fala(k)` abre a boca e levanta a sobrancelha (0 a 1). Desenho próprio: não copiar roupa, barba nem cores do mascote da referência.
+- Narração: `../motion/audio/reel3d-p01-voz.mp3` (Jhony Tygas, eleven_v4, 1 take, 24,6 s, 73 palavras, 201 créditos; flow X3SxuCWccWZP0qdWoMsz, nó k0T3WmZLgsy0th8eqZGy, geração JtJZ7EoFc7qwfaAyO7HM). Conferida com o whisper do ambiente.
+- Cena `p01.html` (`node cap3d.mjs p01.html frp1 28.2`, em duas metades ao mesmo tempo; 846 quadros). Zona A (origem, céu claro): capa e gancho com o pedal de pedra, o sapato pisando e o mascote de braços para cima; fecho com a logo de 320 px, "Segue @jarvys.ia", "App 100% grátis · jarvys.com.br" e o mascote acenando. Zona B (x = 200, raio-x): pedal, haste, servo-freio, cilindro mestre, linha de freio, roda com disco e pinça, motor com a mangueira de vácuo.
+- Peças que dá para reaproveitar: `pedalSet(pai, x, y, escala)` com `set(ângulo, pedra, distância do sapato, tremor)`; `path(pontos)` para partículas num caminho; as tabelas `aW` e `aE` (ângulo da roda e do motor somados quadro a quadro, para a roda frear e o motor parar sem depender de relógio); as três luzes de "AJUDA" (`#pips`) presas com `K.pin`.
+- Enquadramento: o sistema inteiro tem 16 unidades de largura e pede a câmera a uns 58 de distância; com o olhar em y 5,6 o chão fica em 1.330 px e o mascote (escala 1, z 2,2) não cobre a legenda.
+- Som: `python3 audio_p01.py audp1`, `trilha-02.mp3 -ss 2 -t 28.2`, voz com `adelay=400` e -16 LUFS, `AUD=audp1 ../motion/mix2.sh frp1 saida.mp4 audp1/voz.wav`. Final 28,2 s, -14,4 LUFS. Mídia `2026-12/dia-19/reel3d-p01.mp4`, capa em 0,5 s.
+- Fontes: O Mecânico (servo-freio usa o vácuo do motor; a válvula de retenção guarda vácuo para cerca de três acionamentos com o motor desligado) e AutoPapo, Boris Feldman (pedal duro: hidrovácuo ou mangueira de vácuo). Links em `claude/teste-de-formatos.md`.
