@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.pn{left:220px;right:220px;height:210px;background:#0b1118;border:8px solid #0b1b2e;border-radius:40px;box-shadow:0 16px 0 #0b1b2e,inset 0 0 40px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:space-around;padding:0 24px}
+.gg{width:150px;height:150px;border-radius:50%;border:7px solid #2a3646;position:relative}
+.gg i{position:absolute;left:50%;top:50%;width:62px;height:6px;background:#e24b3b;border-radius:4px;transform-origin:0 50%}
+.gg b{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#7d8b99;font-size:22px}
+.tmp{width:150px;height:110px;filter:drop-shadow(0 0 24px rgba(255,59,48,.95))}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A10: O que acontece se você ignora a luz da temperatura? (31 s) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="3.74" data-fx="fade" style="top:215px;font-size:72px">O que acontece<br>se você ignora a<br><b>luz da temperatura?</b></div>
+  <div class="ov pn" data-a="-1" data-b="3.74" data-fx="fade" style="top:575px">
+    <div class="gg"><i id="pt1" style="transform:rotate(250deg)"></i><b>km/h</b></div>
+    <svg class="tmp luz" viewBox="0 0 150 110"><rect x="62" y="6" width="26" height="66" rx="13" fill="#ff3b30"/><circle cx="75" cy="80" r="22" fill="#ff3b30"/><rect x="92" y="18" width="22" height="7" rx="3" fill="#ff3b30"/><rect x="92" y="34" width="22" height="7" rx="3" fill="#ff3b30"/><rect x="92" y="50" width="22" height="7" rx="3" fill="#ff3b30"/><path d="M14 102 q12 -10 24 0 q12 10 24 0 M88 102 q12 -10 24 0 q12 10 24 0" stroke="#ff3b30" stroke-width="7" fill="none"/></svg>
+    <div class="gg"><i id="pt2" style="transform:rotate(200deg)"></i><b>°C</b></div>
+  </div>
+
+  <div class="ov tt m" data-a="3.76" data-b="11.05" style="top:215px">Ela avisa:<br><b>motor quente demais</b></div>
+  <div class="ov row" data-a="6.81" data-b="11.05" style="top:410px"><span class="chip y">💧 LÍQUIDO BAIXO</span></div>
+  <div class="ov row" data-a="7.72" data-b="11.05" style="top:510px"><span class="chip y">🌀 VENTOINHA NÃO LIGA</span></div>
+  <div class="ov row" data-a="9.15" data-b="11.05" style="top:610px"><span class="chip y">🌡️ VÁLVULA TERMOSTÁTICA</span></div>
+
+  <div class="ov tt m" data-a="11.07" data-b="13.7" style="top:215px">Continua rodando?</div>
+  <div class="ov stamp" data-a="13.0" data-b="13.7" data-fx="stamp" data-rot="-6" style="top:400px"><span>FERVEU!</span></div>
+
+  <div class="ov tt m" data-a="13.72" data-b="17.7" style="top:215px">O calor <b>estraga</b></div>
+  <div class="ov row" data-a="14.36" data-b="17.7" style="top:350px"><span class="chip bad">🔥 CABEÇOTE EMPENA</span></div>
+  <div class="ov row" data-a="15.57" data-b="17.7" style="top:455px"><span class="chip bad">💥 JUNTA QUEIMA</span></div>
+  <div class="ov row" data-a="16.63" data-b="17.7" style="top:560px"><span class="chip rust">🛢️ ÓLEO ESTRAGA</span></div>
+
+  <div class="ov tt" data-a="17.72" data-b="23.55" style="top:215px">O certo:</div>
+  <div class="ov row" data-a="18.7" data-b="23.55" style="top:345px"><span class="chip ok">🛑 PARA EM LUGAR SEGURO</span></div>
+  <div class="ov row" data-a="20.02" data-b="23.55" style="top:450px"><span class="chip ok">🔑 DESLIGA</span><span class="chip ok">⏳ ESPERA ESFRIAR</span></div>
+  <div class="ov row" data-a="21.83" data-b="23.55" style="top:555px"><span class="chip bad">⛔ NÃO ABRE O RESERVATÓRIO</span></div>
+
+  <div class="ov tt m" data-a="23.57" data-b="25.6" style="top:225px">Manda pra quem<br>ignora <b>luz no painel</b></div>
+  <div class="ov row" data-a="23.9" data-b="25.6" style="top:430px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="25.62" data-b="27.85" style="top:225px">A sua já<br><b>acendeu?</b></div>
+  <div class="ov row" data-a="26.1" data-b="27.85" style="top:430px"><span class="chip ok">✅ NUNCA</span><span class="chip bad">🌡️ JÁ ACENDEU</span></div>
+  <div class="ov row" data-a="26.9" data-b="27.85" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="27.87" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="28.12" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="28.55" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="29.0" data-fx="up" style="top:852px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, AT = 1.06, DUR = 31;
+const W0 = [0,0.2,0.56,0.907,0.96,1.2,1.36,2.32,2.48,2.533,2.68,3.6,3.88,4.32,4.507,4.56,4.88,5,5.56,6.4,6.64,6.8,7.16,7.76,8.2,8.32,8.68,9.04,9.28,9.68,10.4,10.6,11.36,11.48,11.84,12.28,12.92,13.12,13.44,14.16,14.24,14.56,14.8,15.16,15.24,16.08,16.44,16.56,17.04,17.2,17.64,17.76,18.4,18.56,19.4,19.6,19.76,20,20.8,21.44,21.52,21.947,22.72,23.04,23.253,23.36,23.92,24.6,24.96,25.08,25.36,25.76,25.96,26.08,26.76,26.88,27.16,27.307,28.08,28.44];
+const TXT = "Se você ignora a luz da temperatura, olha o que acontece. Ela acende quando o motor tá esquentando demais. Pode ser líquido baixo, ventoinha que não liga ou válvula termostática com defeito. Se você continua rodando, o motor ferve. O calor pode empenar o cabeçote, queimar a junta e estragar o óleo. O certo: para num lugar seguro, desliga e espera esfriar. Não abre o reservatório quente. Manda pra quem ignora luz no painel. A sua já acendeu? Comenta aí.".split(' ');
+K.setCaps(TXT, W0.map(w => w / AT + VO), 27.7);
+const OURO = 0xf2b632;
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+
+// ================= RUA (origem)
+K.ground(0, 0, 160, 0x56606c);
+const faixas = [...Array(16)].map((_, i) => box(2.2, .03, .25, 0xffffff, (i - 8) * 5, .02, 0, s));
+box(160, .03, .3, 0xffd21f, 0, .02, -5.5); box(160, .03, .3, 0xffd21f, 0, .02, 5.5);
+box(160, .04, 5, 0x6b747e, 0, .02, 8.1);                       // acostamento
+const cg = grp(0, 0, 0); const car = K.carro(cg);
+const vap = [...Array(12)].map(() => box(.7, .7, .7, M(0xffffff, { transparent: true, opacity: .8 }), 0, 0, 0, car));
+const pisca = [box(.3, .32, .3, M(0xffb020, { emissive: 0xffb020, emissiveIntensity: 1.2 }), 3.16, 1.45, 1.3, car), box(.3, .32, .3, M(0xffb020, { emissive: 0xffb020, emissiveIntensity: 1.2 }), -3.16, 1.45, 1.3, car)];
+const mot = K.pessoa(s, { camisa: 0xe0473c, calca: 0x14365c }); mot.position.set(-4.5, 0, 12.5); mot.rotation.y = .7;
+
+// ================= MOTOR EM CORTE + RADIADOR (x = 200), visto de frente
+K.ground(200, 0, 60, 0x0f2440);
+const E = grp(200, .4, 0);
+const oilC = M(OURO, { emissive: OURO, emissiveIntensity: .35, roughness: .3 });
+const metal = M(0x8f9aa6, { emissive: 0xff2a00, emissiveIntensity: 0 });
+box(8.4, 1.7, 2, 0x4a5563, 0, .85, 0, E);                 // cárter
+const poca = box(7.9, 1.0, .3, oilC, 0, .65, 1.05, E); poca.castShadow = false;
+const bloco = box(8.4, 5.4, 2, metal, 0, 4.4, 0, E);
+const junta = box(8.6, .14, 2.15, M(0x2a2f36, { emissive: 0xff7a00, emissiveIntensity: 0 }), 0, 7.16, 0, E);
+const cabG = grp(0, 7.45, 0, E); const cabM = M(0x6b7684, { emissive: 0xff2a00, emissiveIntensity: 0 }); box(8.8, .5, 2.2, cabM, 0, 0, 0, cabG);   // cabeçote
+const XS = [-2.5, 0, 2.5];
+XS.forEach(x => box(1.9, 4.2, .1, 0x1c2733, x, 4.9, 1.02, E));
+const pist = XS.map(x => box(1.6, 1.1, .3, 0xd9e1ea, x, 5, 1.15, E));
+const biela = XS.map(x => box(.32, 2, .2, 0xaab4bf, x, 3.4, 1.22, E));
+const vira = cyl(.35, .35, 8, 0x6b7684, 0, 2.2, 1.22, E, 10); vira.rotation.z = Math.PI / 2;
+// radiador com aletas e ventoinha
+box(1.3, 5.6, 1.6, 0x9aa6b2, -6.4, 3.9, 0, E);
+for (let i = 0; i < 9; i++) box(1.34, .08, 1.64, 0x5d6875, -6.4, 1.5 + i * .6, 0, E);
+const fan = grp(-6.4, 3.9, 1.0, E); box(.3, 2.6, .12, 0x20262e, 0, 0, 0, fan); box(2.6, .3, .12, 0x20262e, 0, 0, 0, fan);
+cyl(.35, .35, .3, 0x38bdf8, -6.4, 3.9, 1.05, E, 12).rotation.x = Math.PI / 2;
+box(1.6, .45, .5, 0xdfe7ef, -4.95, 6.6, .5, E); box(1.6, .45, .5, 0xdfe7ef, -4.95, 1.6, .5, E);   // mangueiras
+const valv = box(.6, .6, .7, M(0xffd21f, { emissive: 0xff3b30, emissiveIntensity: 0 }), -4.95, 6.6, .55, E);
+const NP = 26;
+const agua = [...Array(NP)].map(() => { const m = box(.26, .26, .26, M(0x38bdf8, { emissive: 0x38bdf8, emissiveIntensity: .6 }), 0, 0, 1.35, E); m.castShadow = false; return m; });
+// caminho: sobe no radiador, vai pela mangueira de cima, corre o motor e volta por baixo
+const P = [[-6.4, 1.6], [-6.4, 6.6], [3.9, 6.6], [3.9, 1.6], [-6.4, 1.6]];
+const L = []; let tot = 0; for (let i = 0; i < 4; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); L.push(d); tot += d; }
+const at = u => { let d = u * tot; for (let i = 0; i < 4; i++) { if (d <= L[i]) { const k = d / L[i]; return [mix(P[i][0], P[i + 1][0], k), mix(P[i][1], P[i + 1][1], k)]; } d -= L[i]; } return P[0]; };
+const fais = [...Array(14)].map(() => { const m = box(.16, .16, .16, M(0xffe066, { emissive: 0xffc400, emissiveIntensity: 1.4 }), 0, 0, 1.4, E); m.castShadow = false; return m; });
+const fumo = [...Array(10)].map(() => { const m = box(.7, .7, .7, M(0xf2f6fa, { transparent: true, opacity: .6 }), 0, 0, 1.0, E); m.castShadow = false; return m; });
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [17, 8, 30], l: [0, 2.6, 1] }, { t: 3.74, p: [16, 7.6, 28], l: [0, 2.6, 1], e: 'lin' },
+  { t: 3.74, p: [198.1, 5.4, 48], l: [198.3, 4.4, 0] }, { t: 11.05, p: [198.0, 5.4, 45], l: [198.3, 4.4, 0], e: 'lin' },
+  { t: 11.05, p: [-14, 7.5, 27], l: [0, 2.2, 1] }, { t: 13.7, p: [-12, 7, 24.5], l: [0, 2.2, 1], e: 'lin' },
+  { t: 13.7, p: [200.6, 6.2, 38], l: [200, 5.2, 0] }, { t: 17.7, p: [200.2, 6.2, 34], l: [200, 5.2, 0], e: 'lin' },
+  { t: 17.7, p: [18, 9.5, 38], l: [-.5, 1.8, 7] }, { t: 23.55, p: [15, 8.5, 35], l: [-.5, 1.8, 7], e: 'lin' },
+  { t: 23.55, p: [12, 8.5, 36], l: [-1, 1.8, 7] }, { t: 25.6, p: [11, 8.2, 34], l: [-1, 1.8, 7], e: 'lin' },
+  { t: 25.6, p: [-10, 8.5, 35], l: [0, 1.8, 7] }, { t: 27.85, p: [-9, 8.2, 33], l: [0, 1.8, 7], e: 'lin' },
+  { t: 27.85, p: [12.5, 9.5, 38], l: [.9, 3.3, 7] }, { t: 31.2, p: [11.2, 9, 35.5], l: [.9, 3.3, 7], e: 'lin' },
+]);
+
+window.setT = t => {
+  const z = (t >= 3.74 && t < 11.05) || (t >= 13.7 && t < 17.7) ? 1 : 0;
+  K.fundo(z ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(z == 1 ? 200 : 0, 0);
+  // ---- rua: anda; depois de 17,7 encosta no acostamento e para
+  const enc = t >= 17.7 ? io(seg(t, 17.9, 19.6)) : 0;
+  const v = 6 * (1 - enc);
+  const dist = t < 17.9 ? t * 6 : 17.9 * 6 + 6 * (Math.min(t, 19.6) - 17.9) * .5 + (t > 19.6 ? 0 : 0);
+  faixas.forEach((m, i) => { m.position.x = (((i * 5 - dist) % 80) + 80) % 80 - 40; });
+  cg.position.z = mix(0, 7.4, enc); cg.rotation.y = -Math.sin(enc * Math.PI) * .2;
+  car.position.y = v > .5 ? .03 * Math.abs(Math.sin(t * 9)) : 0;
+  // vapor do capô: aparece forte quando ferve, some devagar depois de parado e desligado
+  const kv = t < 3.74 ? .25 * seg(t, 1, 3.5) : t < 17.7 ? seg(t, 11.05, 13.0) * .8 + .2 : Math.max(0, 1 - seg(t, 20.0, 26.5));
+  vap.forEach((m, i) => { const u = (t * .5 + i / vap.length) % 1; m.visible = kv > .01; m.position.set(2.2 + Math.sin(i * 2.3) * .5, 2.3 + u * 3.4, Math.cos(i * 1.7) * .6); m.scale.setScalar(Math.max(.001, kv * (.5 + u * 1.3))); m.material.opacity = kv * (1 - u) * .85; m.rotation.y = i + t; });
+  pisca.forEach(m => m.visible = t > 18.6 && t < 27.85 && Math.floor(t * 2.5) % 2 == 0);
+  mot.visible = t >= 20.7 && t < 25.6;
+  if (mot.visible) { mot.scale.setScalar(Math.max(.001, back(seg(t, 20.7, 21.2)))); mot.cab.rotation.set(0, Math.sin(t * 1.5) * .2, 0); }
+  // ---- painel: luz piscando e depois acesa; ponteiro da temperatura subindo
+  document.querySelector('.luz').style.opacity = t < 1.4 ? (Math.floor(t * 6) % 2 ? .15 : 1) : 1;
+  $('pt1').style.transform = `rotate(${250 + Math.sin(t * 3) * 3}deg)`;
+  $('pt2').style.transform = `rotate(${200 + 125 * io(seg(t, 0, 2.6))}deg)`;
+  // ---- motor
+  const quente = t < 11.05 ? .55 * seg(t, 4.5, 11) : t >= 13.7 ? .75 + .25 * Math.sin(t * 9) : 0;
+  const rpm = t >= 13.7 ? 7 : 9;
+  const ang = t * rpm;
+  pist.forEach((p, i) => { const y = 5.25 + Math.sin(ang + i * 2.09) * .75; p.position.y = y; const top = y - .55, bot = 2.2 + Math.cos(ang + i * 2.09) * .3; biela[i].position.y = (top + bot) / 2; biela[i].scale.y = Math.max(.2, (top - bot) / 2); });
+  vira.rotation.x = ang;
+  bloco.material.color.copy(K.col(0x8f9aa6, 0xe0402a, quente)); bloco.material.emissiveIntensity = quente * .25;
+  // cabeçote empena (14,36), junta queima (15,57), óleo estraga (16,63)
+  const emp = t >= 13.7 ? out(seg(t, 14.36, 15.0)) : 0;
+  cabG.rotation.z = .07 * emp; cabG.position.y = 7.45 + .18 * emp; cabM.emissiveIntensity = emp * (.5 + .2 * Math.sin(t * 8));
+  const jq = t >= 13.7 ? seg(t, 15.57, 15.9) : 0; junta.material.emissiveIntensity = jq * (1.2 + .6 * Math.sin(t * 20));
+  poca.material.color.copy(K.col(OURO, 0x3b2412, t >= 13.7 ? seg(t, 16.63, 17.3) : 0)); poca.material.emissive.copy(poca.material.color); poca.material.emissiveIntensity = t >= 13.7 ? .35 * (1 - seg(t, 16.63, 17.3)) + .05 : .35;
+  fais.forEach((m, i) => { m.visible = z == 1 && jq > 0 && ((Math.floor(t * 12) + i) % 2 == 0); m.position.set((rnd(i + Math.floor(t * 12)) - .5) * 8, 7.16 + (rnd(i * 3 + Math.floor(t * 12)) - .5) * .5, 1.3); });
+  fumo.forEach((m, i) => { const u = ((t * .5 + i / fumo.length) % 1); m.visible = t >= 13.7 && t < 17.7; m.position.set(-3.6 + i * .8, 8.0 + u * 3, .8); m.scale.setScalar(.6 + u * 1.2); m.material.opacity = .6 * (1 - u); });
+  // água: pouca depois de 6,81; ventoinha para em 7,72; válvula pisca em 9,15
+  const baixo = t >= 6.81 || t >= 13.7, parada = t >= 7.72;
+  fan.rotation.z = parada ? 7.72 * 14 + (1 - Math.exp(-(t - 7.72) * 3)) * 4 : t * 14;
+  const vf = t >= 13.7 ? 1 : seg(t, 9.15, 9.3);
+  valv.material.emissiveIntensity = vf * (Math.floor(t * 4) % 2 ? .2 : 1.4);
+  agua.forEach((m, i) => { const u = ((t * .12 + i / NP) % 1 + 1) % 1; const [x, y] = at(u); m.position.set(x, y, 1.35); m.visible = !(baixo && i % 2 == 1);
+    const noMotor = x > -4.2 ? seg(x, -4.2, 3.9) : (parada ? 1 : 0);
+    const k = t >= 13.7 ? 1 : Math.min(1, noMotor * (.4 + quente));
+    m.material.color.copy(K.col(0x38bdf8, 0xff3b30, k)); m.material.emissive.copy(m.material.color); });
+  // ---- câmera, textos, legenda
+  K.camAt(t, z == 1 && t > 15.57 && t < 16.2 ? .06 : 0); K.cam.updateMatrixWorld();
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
