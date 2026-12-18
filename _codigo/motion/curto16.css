@@ -1,0 +1,8 @@
+/* ===== reel curto Qual você faz? 16: a chave não gira e o volante travou ===== */
+.c16wh{animation:shake16 .18s linear .3s 8 alternate}
+@keyframes shake16{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.c16key{transform-box:view-box;transform-origin:70px 100px;animation:key16 .25s ease-in-out .4s 7 alternate}
+@keyframes key16{from{transform:rotate(0)}to{transform:rotate(-9deg)}}
+.c16lock{position:absolute;left:400px;top:780px;font-size:110px;opacity:0;animation:popb .45s cubic-bezier(.34,1.56,.64,1) .8s both;filter:drop-shadow(0 0 20px rgba(249,65,68,.7))}
+.c16wig{transform-origin:50% 50%;animation:wig16 .9s ease-in-out 7.0s 3 alternate}
+@keyframes wig16{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
