@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.lb{position:absolute;opacity:0;transform-origin:50% 100%}
+.gap{position:absolute;left:0;right:0;text-align:center}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A11: O que acontece se você roda com o amortecedor gasto? (29,6 s) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="4.02" data-fx="fade" style="top:215px;font-size:76px">O que acontece<br>se você roda com o<br><b>amortecedor gasto?</b></div>
+
+  <div class="ov tt m" data-a="4.04" data-b="8.36" style="top:215px">Quem faz<br><b>o quê</b></div>
+  <div class="ov row" data-a="4.24" data-b="8.36" style="top:375px"><span class="chip">🌀 MOLA: SEGURA O PESO</span></div>
+  <div class="ov row" data-a="6.36" data-b="8.36" style="top:468px"><span class="chip y">AMORTECEDOR: SEGURA A MOLA</span></div>
+
+  <div class="ov tt m" data-a="8.38" data-b="12.92" style="top:215px">Amortecedor<br><b>gasto</b></div>
+  <div class="ov row" data-a="9.6" data-b="12.92" style="top:375px"><span class="chip bad">🏀 A RODA PULA</span></div>
+  <div class="ov row" data-a="11.44" data-b="12.92" style="top:468px"><span class="chip bad">❌ PNEU SEM CONTATO COM O CHÃO</span></div>
+
+  <div class="ov tt m" data-a="12.94" data-b="18.3" style="top:215px">E aí o carro...</div>
+  <div class="ov row" data-a="13.36" data-b="18.3" style="top:350px"><span class="chip bad">🛑 DEMORA MAIS PRA PARAR</span></div>
+  <div class="ov row" data-a="14.68" data-b="18.3" style="top:455px"><span class="chip bad">↪️ FICA INSTÁVEL NA CURVA</span></div>
+  <div class="ov row" data-a="16.24" data-b="18.3" style="top:560px"><span class="chip bad">🌧️ AQUAPLANA MAIS FÁCIL</span></div>
+
+  <div class="ov tt m" data-a="18.32" data-b="22.86" style="top:215px">O sinal:</div>
+  <div class="ov row" data-a="19.44" data-b="22.86" style="top:350px"><span class="chip y">BALANÇA DEPOIS DA LOMBADA</span></div>
+  <div class="ov row" data-a="21.36" data-b="22.86" style="top:455px"><span class="chip ok">🔧 PEDE PRA OLHAR NA REVISÃO</span></div>
+
+  <div class="ov tt m" data-a="22.88" data-b="24.62" style="top:225px">Manda pra quem<br>tem <b>carro pulando</b></div>
+  <div class="ov row" data-a="23.2" data-b="24.62" style="top:430px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="24.64" data-b="26.44" style="top:225px">O seu<br><b>balança?</b></div>
+  <div class="ov row" data-a="25.04" data-b="26.44" style="top:430px"><span class="chip ok">✅ NÃO</span><span class="chip bad">🚗 BALANÇA</span></div>
+  <div class="ov row" data-a="25.76" data-b="26.44" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="26.46" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="26.7" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="27.1" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="27.5" data-fx="up" style="top:852px">jarvys.com.br</div>
+
+  <div class="lb" id="lM"><span class="chip s">MOLA</span></div>
+  <div class="lb" id="lA"><span class="chip y s">AMORTECEDOR</span></div>
+  <div class="lb" id="lG"><span class="chip bad s">GASTO</span></div>
+  <div class="lb" id="lS"><span class="chip bad s">SEM CONTATO</span></div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 29.6;
+const W0 = [0,0.24,0.48,0.8,0.92,1,1.6,2.36,2.5,2.54,2.64,3.68,3.84,4.24,4.56,4.76,4.96,5.12,5.84,5.96,6.72,7.08,7.16,8,8.76,8.88,9.2,9.52,9.64,9.92,10.48,10.56,10.64,11.04,11.4,11.72,11.84,11.92,12.56,12.72,12.96,13.28,13.52,13.68,14.28,14.64,15.04,15.2,15.68,15.84,16.4,16.64,17.04,17.2,17.92,18.72,19.04,19.68,20,20.12,20.96,21.24,21.36,21.56,21.68,22.48,22.76,22.88,23.12,23.28,23.48,24.24,24.4,24.64,25.36,25.72];
+const TXT = "Se você roda com o amortecedor gasto, olha o que acontece. A mola segura o peso do carro. O amortecedor segura a mola. Gasto, a roda pula em cada buraco e o pneu perde contato com o chão. O carro demora mais pra parar, fica instável na curva e aquaplana mais fácil na chuva. Sinal: carro balançando depois da lombada. Pede pra olhar na revisão. Manda pra quem tem carro pulando. O seu balança? Comenta aí.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 26.3);
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---------- velocidade do carro na rua e distância somada quadro a quadro
+const vel = t => {
+  if (t < 13.36) return 6;
+  if (t < 18.3) { if (t < 14.5) return 6 * (1 - io(seg(t, 13.36, 14.5))); if (t < 14.9) return 0; return 6 * io(seg(t, 14.9, 15.8)); }
+  if (t < 22.86) return 4.5 * (1 - io(seg(t, 20.5, 21.3)));
+  return 0;
+};
+const DT = 1 / 30, DS = [0]; for (let i = 1; i <= Math.ceil(DUR * 30) + 2; i++) DS.push(DS[i - 1] + vel((i - 1) * DT) * DT);
+const dist = t => { const i = Math.max(0, Math.min(DS.length - 2, Math.floor(t * 30))), k = t * 30 - i; return mix(DS[i], DS[i + 1], k); };
+
+// ================= RUA (origem)
+K.ground(0, 0, 160, 0x56606c);
+const faixas = [...Array(16)].map((_, i) => box(2.2, .03, .25, 0xffffff, (i - 8) * 5, .02, 0, s));
+box(160, .03, .3, 0xffd21f, 0, .02, -5.5); box(160, .03, .3, 0xffd21f, 0, .02, 5.5);
+const agua = box(160, .03, 10.6, M(0x5aa9e6, { transparent: true, opacity: .0, roughness: .1, metalness: .2 }), 0, .045, 0); agua.castShadow = false;
+// lombadas (amarelo e preto) que passam pelo carro
+const lomb = () => { const g = grp(0, 0, 0); box(1.3, .32, 10, 0xffd21f, 0, .16, 0, g); for (let i = -4; i < 5; i += 2) box(1.32, .33, .9, 0x1b1f24, 0, .165, i, g); return g; };
+const L1 = lomb(), L2 = lomb();
+const X1 = 2 + dist(1.4), X2 = 2 + dist(19.1);        // a roda da frente sobe na lombada em 1,4 s e em 19,1 s
+const cg = grp(0, 0, 0); const car = K.carro(cg);
+const marcas = [1.5, -1.5].map(z => { const m = box(1, .02, .45, 0x15181c, 0, .05, z); m.castShadow = false; return m; });
+const chuva = [...Array(70)].map(() => { const m = box(.05, .9, .05, M(0xcfe8ff, { transparent: true, opacity: .7 }), 0, 0, 0); m.castShadow = false; return m; });
+const spray = [...Array(14)].map(() => { const m = box(.4, .4, .4, M(0xffffff, { transparent: true, opacity: .6 }), 0, 0, 0); m.castShadow = false; return m; });
+const mec = K.pessoa(s, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec.position.set(4.6, 0, 4.2); mec.rotation.y = -.5;
+// balanço depois de cada lombada (amortecedor gasto: demora a parar)
+const bal = (t, tb, amp, dec, w) => t > tb ? amp * Math.exp(-(t - tb) * dec) * Math.sin(w * (t - tb)) : 0;
+
+// ================= RAIO-X DA SUSPENSÃO (x = 200), vista de lado
+K.ground(200, 0, 60, 0x0f2440);
+const E = grp(200, 0, 0);
+box(40, .6, 3, 0x3a4552, 0, .3, 0, E);                                  // asfalto em corte
+const tracos = [...Array(10)].map(() => box(1.2, .08, .05, 0xffffff, 0, .44, 1.53, E));
+const buracos = [...Array(4)].map(() => box(1.9, .62, 3.1, 0x0a0f15, 0, .3, 0, E));
+const R = 1.5;
+const roda = grp(0, 0, .2, E);
+{ const p = cyl(R, R, 1.1, 0x20262e, 0, 0, 0, roda, 18); p.rotation.x = Math.PI / 2; const a = cyl(.8, .8, 1.14, 0xcfd8e2, 0, 0, 0, roda, 10); a.rotation.x = Math.PI / 2;
+  for (let i = 0; i < 5; i++) { const g = grp(0, 0, 0, roda); g.rotation.z = i * 1.2566; box(.18, .62, .08, 0x8a96a3, 0, .35, .6, g); } }
+const XS = -2.6;                                                         // amortecedor e mola ao lado da roda
+const braco = box(2.8, .32, .5, 0x55626f, 0, 0, -.2, E);
+const tubo = cyl(.36, .36, 2.3, M(0xffd21f, { emissive: 0xffd21f, emissiveIntensity: 0 }), XS, 0, 0, E, 12);
+const haste = cyl(.13, .13, 2.6, 0xdfe7ef, XS, 0, 0, E, 8);
+const molaM = M(0x2e7de0, { emissive: 0x38bdf8, emissiveIntensity: 0, roughness: .4 });
+const espiras = [...Array(8)].map(() => { const m = new T.Mesh(new T.TorusGeometry(.78, .13, 6, 18), molaM); m.rotation.x = Math.PI / 2; m.castShadow = true; E.add(m); m.position.x = XS; return m; });
+const corpo = grp(0, 0, 0, E);
+box(8.4, 1.9, 2.6, 0xf4f7fa, -1.2, 0, 0, corpo); box(8.45, .2, 2.65, 0x0a84d6, -1.2, -.85, 0, corpo);
+box(3.6, .9, 2.66, 0x1d3550, -2.4, .25, 0, corpo); box(.5, .5, .5, 0x8a96a3, XS, -1.1, 0, corpo);
+const pocas = [...Array(5)].map(() => { const m = box(.16, .22, .16, M(0xf2b632, { emissive: 0xf2b632, emissiveIntensity: .5 }), 0, 0, .4, E); m.castShadow = false; return m; });
+const brilho = box(2.4, .06, 2.2, M(0xff3b30, { emissive: 0xff3b30, emissiveIntensity: 1.6, transparent: true, opacity: .9 }), 0, .63, .2, E); brilho.castShadow = false;
+// buracos: momento em que cada buraco passa embaixo da roda
+const BOM = [5.4, 7.3], GASTO = [9.5, 10.95, 12.2], VR = 5;
+const lista = t => t < 8.38 ? BOM : GASTO;
+const fundo = (t, x) => { let g = 0; lista(t).forEach(tb => { const d = x - (tb - t) * VR; if (Math.abs(d) < .9) g = Math.min(g, -.42 * Math.cos(d / .9 * Math.PI / 2)); }); return g; };
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [15, 6.5, 24], l: [0, 2.4, 0] }, { t: 4.02, p: [13.5, 6, 21], l: [0, 2.4, 0], e: 'lin' },
+  { t: 4.02, p: [199.4, 5.0, 35], l: [199.0, 3.5, 0] }, { t: 8.36, p: [199.2, 5.0, 33], l: [199.0, 3.5, 0], e: 'lin' },
+  { t: 8.36, p: [198.8, 4.8, 33], l: [199.0, 3.5, 0] }, { t: 12.92, p: [198.6, 4.6, 31], l: [199.0, 3.5, 0], e: 'lin' },
+  { t: 12.92, p: [-17, 7.5, 25], l: [-1, 1.8, 0] }, { t: 16.2, p: [-14, 7, 22], l: [-1, 1.8, 0], e: 'lin' },
+  { t: 16.2, p: [16, 6.5, 22], l: [0, 1.8, 0] }, { t: 18.3, p: [14.5, 6.2, 20.5], l: [0, 1.8, 0], e: 'lin' },
+  { t: 18.3, p: [6, 5.2, 25], l: [0, 1.6, 0] }, { t: 22.86, p: [9, 6.5, 26], l: [.8, 2, 1] },
+  { t: 22.86, p: [12, 8.5, 30], l: [0, 1.8, 0] }, { t: 24.62, p: [11, 8.2, 28], l: [0, 1.8, 0], e: 'lin' },
+  { t: 24.62, p: [-10, 8.5, 29], l: [0, 1.8, 0] }, { t: 26.44, p: [-9, 8.2, 27], l: [0, 1.8, 0], e: 'lin' },
+  { t: 26.44, p: [12.5, 9.5, 33], l: [.9, 3.3, 0] }, { t: 29.8, p: [11.2, 9, 30.5], l: [.9, 3.3, 0], e: 'lin' },
+]);
+
+const lbl = (el, v, q, a) => { el.style.opacity = v ? Math.min(1, seg(TT, a, a + .15)) : 0; if (v) { K.pin(el, q[0], q[1], q[2]); el.style.transform = `scale(${mix(.6, 1, back(seg(TT, a, a + .35)))})`; } };
+let TT = 0;
+window.setT = t => {
+  TT = t;
+  const z = (t >= 4.02 && t < 12.92) ? 1 : 0;
+  K.fundo(z ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(z ? 200 : 0, 0);
+  // ---------------- rua
+  const d = dist(t);
+  faixas.forEach((m, i) => { m.position.x = (((i * 5 - d) % 80) + 80) % 80 - 40; });
+  L1.position.x = X1 - d; L2.position.x = X2 - d;
+  // balanço: frente e trás em cada lombada; no gancho e no sinal o amortecedor está gasto
+  const tf1 = 1.4, tr1 = 1.4 + 4 / 6, tf2 = 19.1, tr2 = 19.1 + 4 / 4.5;
+  let yb = 0, pz = 0;
+  [[tf1, 1], [tr1, -1], [tf2, 1], [tr2, -1]].forEach(([tb, sg]) => { const b = bal(t, tb, .32, .75, 6.2); yb += Math.abs(b) * .6; pz += sg * b * .16; });
+  // freada (nariz afunda), curva (rola) e chuva (escorrega)
+  const fre = t >= 13.36 && t < 18.3 ? io(seg(t, 13.36, 13.75)) * (1 - io(seg(t, 14.45, 14.95))) : 0;
+  pz += -.075 * fre + (t > 14.45 && t < 18.3 ? bal(t, 14.45, .05, 1.4, 7) : 0);
+  const cv = t >= 14.9 && t < 18.3 ? Math.sin((t - 14.9) * 2.4) * seg(t, 14.9, 15.4) * (1 - seg(t, 16.2, 16.8)) : 0;
+  cg.position.z = 1.3 * cv * (t < 16.5 ? 1 : 0); cg.rotation.y = .16 * Math.cos((t - 14.9) * 2.4) * Math.abs(cv) * Math.sign(cv || 1);
+  const rola = t >= 14.9 && t < 18.3 ? .07 * Math.sin((t - 15.2) * 2.4) * seg(t, 14.9, 15.4) * (1 - seg(t, 16.2, 16.8)) : 0;
+  const escorrega = t >= 16.24 && t < 18.3 ? .09 * Math.sin((t - 16.24) * 4.5) * seg(t, 16.24, 16.7) : 0;
+  car.position.y = yb + (vel(t) > .5 ? .02 * Math.abs(Math.sin(t * 9)) : 0); car.rotation.z = pz; car.rotation.x = rola; cg.rotation.y += escorrega;
+  // marcas da freada
+  const dA = dist(13.45), dB = dist(14.5), on = t >= 13.45 && t < 18.3;
+  marcas.forEach(m => { m.visible = on; if (on) { const a = 2 - (Math.min(d, dB) - dA) + (d - Math.min(d, dB)) * -1; const xb = 2 - (d - Math.min(d, dB)); const xa = 2 - (d - dA); m.scale.x = Math.max(.01, xb - xa); m.position.x = (xa + xb) / 2; } });
+  // chuva
+  const ch = t >= 16.24 && t < 18.3 ? seg(t, 16.24, 16.6) : 0;
+  agua.material.opacity = .45 * ch;
+  chuva.forEach((m, i) => { m.visible = ch > 0; const u = (t * 1.6 + rnd(i)) % 1; m.position.set((rnd(i + 7) - .5) * 26, 9 - u * 9, (rnd(i + 3) - .5) * 16); m.material.opacity = .7 * ch; });
+  spray.forEach((m, i) => { m.visible = ch > 0; const u = (t * 1.8 + i / spray.length) % 1; m.position.set(-2.4 - u * 3.2, .3 + u * 1.4, (i % 2 ? 1.5 : -1.5) + cg.position.z); m.scale.setScalar(.5 + u * 1.5); m.material.opacity = .55 * (1 - u) * ch; });
+  mec.visible = t >= 21.36 && t < 24.62;
+  if (mec.visible) { mec.scale.setScalar(Math.max(.001, back(seg(t, 21.36, 21.8)))); mec.bd.rotation.x = -1.35; mec.bd.rotation.z = .5; mec.cab.rotation.y = -.4 + Math.sin(t * 1.5) * .15; }
+  // ---------------- raio-x
+  const gasto = t >= 8.38;
+  tracos.forEach((m, i) => { m.position.x = ((((i * 4) - t * VR) % 40) + 40) % 40 - 20; });
+  const tbs = lista(t);
+  buracos.forEach((m, i) => { const tb = tbs[i]; m.visible = tb !== undefined; if (tb !== undefined) m.position.x = (tb - t) * VR; });
+  const chao = .6 + R + fundo(t, 0);
+  let pulo = 0, osc = 0;
+  tbs.forEach(tb => { if (gasto) { pulo += t > tb ? 1.15 * Math.exp(-(t - tb) * 1.25) * Math.abs(Math.sin(5.2 * (t - tb))) : 0; osc += bal(t, tb, .4, .9, 4.6); } else { pulo += t > tb ? .06 * Math.exp(-(t - tb) * 9) * Math.abs(Math.sin(8 * (t - tb))) : 0; osc += bal(t, tb, .06, 6, 9); } });
+  const hubY = chao + pulo, bodyY = 6.15 + osc;
+  roda.position.y = hubY; roda.rotation.z = -t * VR / R;
+  braco.position.set(XS / 2, hubY - .15, -.2); braco.rotation.z = 0;
+  const baixo = hubY + .1, topo = bodyY - 1.05, h = topo - baixo;
+  espiras.forEach((m, i) => { m.position.y = baixo + .25 + (h - .5) * i / (espiras.length - 1); });
+  tubo.position.y = baixo + 1.15; haste.position.y = topo - 1.3 + .0;
+  corpo.position.y = bodyY;
+  const kM = t >= 4.64 && t < 6.36 ? .8 + .3 * Math.sin(t * 8) : 0; molaM.emissiveIntensity = kM;
+  const kA = !gasto && t >= 6.36 ? .5 + .25 * Math.sin(t * 8) : 0;
+  tubo.material.color.copy(K.col(0xffd21f, 0x6b4a2a, gasto ? io(seg(t, 8.4, 9.0)) : 0)); tubo.material.emissive.copy(tubo.material.color); tubo.material.emissiveIntensity = kA + (gasto ? .1 : 0);
+  pocas.forEach((m, i) => { m.visible = gasto && z == 1; const u = (t * .9 + i / pocas.length) % 1; m.position.set(XS + (i % 2 ? .12 : -.12), baixo + .1 - u * (baixo - .7), .45); });
+  const solto = hubY - chao;
+  brilho.visible = z == 1 && gasto && solto > .18; brilho.material.opacity = .5 + .4 * Math.sin(t * 18);
+  K.camAt(t, z == 1 && gasto && solto > .5 ? .05 : 0); K.cam.updateMatrixWorld();
+  // rótulos presos
+  lbl($('lM'), z == 1 && t >= 4.24 && t < 8.36, [200 + XS - 1.5, baixo + h * .55, .5], 4.24);
+  lbl($('lA'), z == 1 && t >= 6.36 && t < 8.36, [200 + XS + 1.9, baixo + 2.3, .5], 6.36);
+  lbl($('lG'), z == 1 && t >= 8.4 && t < 12.92, [200 + XS - 1.6, baixo + 1.3, .5], 8.4);
+  // ---------------- câmera, textos, legenda
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
