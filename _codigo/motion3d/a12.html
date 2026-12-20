@@ -1,0 +1,184 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.lb{position:absolute;opacity:0;transform-origin:50% 100%}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A12: O que acontece se você roda com a pastilha de freio no fim? (28,6 s) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="4.3" data-fx="fade" style="top:215px;font-size:76px">O que acontece<br>se você roda com a<br><b>pastilha no fim?</b></div>
+
+  <div class="ov tt m" data-a="4.32" data-b="7.6" style="top:215px">Como o carro<br><b>para</b></div>
+  <div class="ov row" data-a="4.56" data-b="7.6" style="top:375px"><span class="chip">🟫 PASTILHA APERTA O DISCO</span></div>
+  <div class="ov row" data-a="6.6" data-b="7.6" style="top:468px"><span class="chip ok">🛑 E O CARRO PARA</span></div>
+
+  <div class="ov tt m" data-a="7.62" data-b="9.45" style="top:215px">Com o uso,<br><b>ela gasta</b></div>
+  <div class="ov row" data-a="8.0" data-b="9.45" style="top:375px"><span class="chip y">📉 O MATERIAL VAI SUMINDO</span></div>
+
+  <div class="ov tt m" data-a="9.47" data-b="13.62" style="top:215px">No fim,<br><b>sobra o aço</b></div>
+  <div class="ov row" data-a="10.56" data-b="13.62" style="top:375px"><span class="chip bad">⚙️ AÇO CONTRA O DISCO</span></div>
+  <div class="ov row" data-a="11.76" data-b="13.62" style="top:468px"><span class="chip bad">❌ RASPA E ESTRAGA O DISCO</span></div>
+
+  <div class="ov tt m" data-a="13.64" data-b="17.66" style="top:215px">E aí...</div>
+  <div class="ov row" data-a="14.16" data-b="17.66" style="top:350px"><span class="chip bad">🔊 BARULHO METÁLICO</span></div>
+  <div class="ov row" data-a="15.44" data-b="17.66" style="top:455px"><span class="chip bad">🛑 FREIO PERDE EFICIÊNCIA</span></div>
+
+  <div class="ov tt m" data-a="17.68" data-b="20.2" style="top:215px">Troca o disco<br><b>junto</b></div>
+  <div class="ov row" data-a="18.48" data-b="20.2" style="top:375px"><span class="chip y">💸 CUSTA BEM MAIS</span></div>
+
+  <div class="ov tt m" data-a="20.22" data-b="21.74" style="top:215px">Pede pra olhar<br><b>na revisão</b></div>
+  <div class="ov row" data-a="20.5" data-b="21.74" style="top:375px"><span class="chip ok">📏 PASTILHA: MÍNIMO 2 MM</span></div>
+
+  <div class="ov tt m" data-a="21.76" data-b="23.54" style="top:225px">Manda pra quem tem<br><b>freio rangendo</b></div>
+  <div class="ov row" data-a="22.1" data-b="23.54" style="top:430px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="23.56" data-b="25.38" style="top:225px">O seu<br><b>tá chiando?</b></div>
+  <div class="ov row" data-a="23.9" data-b="25.38" style="top:430px"><span class="chip ok">✅ NÃO</span><span class="chip bad">🔊 TÁ CHIANDO</span></div>
+  <div class="ov row" data-a="24.72" data-b="25.38" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="25.4" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="25.64" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="26.0" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="26.4" data-fx="up" style="top:852px">jarvys.com.br</div>
+
+  <div class="lb" id="lP"><span class="chip s">PASTILHA</span></div>
+  <div class="lb" id="lD"><span class="chip y s">DISCO</span></div>
+  <div class="lb" id="lA"><span class="chip bad s">AÇO</span></div>
+  <div class="lb" id="lV"><span class="chip rust s">DISCO VELHO</span></div>
+  <div class="lb" id="lN"><span class="chip ok s">DISCO NOVO</span></div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 28.6;
+const W0 = [0,0.2,0.48,0.8,0.907,0.96,1.4,1.52,1.84,2,2.64,2.82,2.86,2.96,4,4.16,4.8,5.24,5.4,5.76,5.92,6.12,6.24,6.48,7.28,7.52,7.6,8.16,8.32,9.12,9.32,9.8,10.04,10.16,10.48,10.64,11.12,11.36,11.76,11.96,12.293,12.4,13.28,13.52,13.64,13.76,14.16,14.88,15.04,15.36,15.6,16.48,16.6,16.96,17.16,17.28,17.6,18.08,18.28,18.72,18.92,19.84,20.04,20.12,20.36,20.44,21.36,21.6,21.733,21.92,22.04,22.24,23.16,23.28,23.48,23.6,24.32,24.68];
+const TXT = "Se você roda com a pastilha de freio no fim, olha o que acontece. A pastilha aperta o disco e faz o carro parar. Com o uso, ela gasta. No fim, sobra a base de aço, que raspa e estraga o disco. Aí vem o barulho metálico, o freio perde eficiência e você troca o disco junto, que custa bem mais. Pede pra olhar na revisão. Manda pra quem tem freio rangendo. O seu tá chiando? Comenta aí.".split(' ');
+if (TXT.length !== W0.length) throw new Error('palavras ' + TXT.length + ' x ' + W0.length);
+K.setCaps(TXT, W0.map(w => w + VO), 25.3);
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---------- velocidade do carro na rua e distância somada quadro a quadro
+const vel = t => {
+  if (t < 4.3) return t < 2.2 ? 7 : 7 * (1 - io(seg(t, 2.2, 3.6)));                 // gancho: freia com faísca
+  if (t < 13.62) return 0;
+  if (t < 17.66) { if (t < 14.5) return 7; return 7 * (1 - io(seg(t, 14.5, 16.6))); } // freada longa, passa do cone
+  if (t < 21.74) return 0;
+  if (t < 23.54) return 6 * (1 - io(seg(t, 22.4, 23.4)));
+  return 0;
+};
+const DT = 1 / 30, DS = [0]; for (let i = 1; i <= Math.ceil(DUR * 30) + 2; i++) DS.push(DS[i - 1] + vel((i - 1) * DT) * DT);
+const dist = t => { const i = Math.max(0, Math.min(DS.length - 2, Math.floor(t * 30))), k = t * 30 - i; return mix(DS[i], DS[i + 1], k); };
+const freando = t => (t >= 2.2 && t < 3.8) || (t >= 14.5 && t < 16.7) || (t >= 22.4 && t < 23.4);
+
+// ================= RUA (origem)
+K.ground(0, 0, 160, 0x56606c);
+const faixas = [...Array(16)].map((_, i) => box(2.2, .03, .25, 0xffffff, (i - 8) * 5, .02, 0, s));
+box(160, .03, .3, 0xffd21f, 0, .02, -5.5); box(160, .03, .3, 0xffd21f, 0, .02, 5.5);
+const cg = grp(0, 0, 0); const car = K.carro(cg);
+// cone onde o carro deveria parar
+const cone = grp(0, 0, 3.2); cyl(.05, .55, 1.3, 0xff7a1a, 0, .65, 0, cone, 12); cyl(.36, .42, .22, 0xffffff, 0, .62, 0, cone, 12); box(1.3, .1, 1.3, 0xff7a1a, 0, .05, 0, cone);
+const XC = 2 + dist(16.2) - 3.2;     // o carro passa do cone uns 3 m
+const fais = [...Array(26)].map(() => { const m = box(.09, .09, .09, M(0xffc83a, { emissive: 0xffa21a, emissiveIntensity: 2 }), 0, 0, 0); m.castShadow = false; return m; });
+const ondas = [...Array(3)].map(() => { const m = new T.Mesh(new T.TorusGeometry(1, .06, 6, 28), M(0xffd21f, { emissive: 0xffd21f, emissiveIntensity: 1, transparent: true, opacity: .8 })); s.add(m); return m; });
+const mec = K.pessoa(s, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec.position.set(2.2, 0, 3.4); mec.rotation.y = -.2;
+
+// ================= FREIO DE PERTO (x = 200): disco, pinça e as duas pastilhas
+K.ground(200, 0, 180, 0x0f2440);
+const F = grp(200, 3.2, 0);
+const giro = grp(0, 0, 0, F);
+const discoM = M(0xb9c4cf, { metalness: .55, roughness: .35, emissive: 0xff3b1a, emissiveIntensity: 0 });
+const disco = cyl(3, 3, .5, discoM, 0, 0, 0, giro, 40); disco.rotation.x = Math.PI / 2;
+cyl(1.2, 1.2, .62, 0x7c8792, 0, 0, 0, giro, 20).rotation.x = Math.PI / 2;
+for (let i = 0; i < 5; i++) { const a = i * 1.2566; const p = cyl(.16, .16, .66, 0x2a323b, Math.cos(a) * .75, Math.sin(a) * .75, 0, giro, 8); p.rotation.x = Math.PI / 2; }
+for (let i = 0; i < 10; i++) { const a = i * .628; [1, -1].forEach(sd => { const m = box(.5, .12, .02, 0x8a96a3, Math.cos(a) * 2.1, Math.sin(a) * 2.1, sd * .26, giro); m.rotation.z = a; }); }
+// riscos do disco (aparecem quando o aço encosta)
+const riscoM = M(0x5b3a26, { emissive: 0xff4d1a, emissiveIntensity: 0, transparent: true, opacity: 0 });
+const riscos = [2.05, 2.35, 2.65].flatMap(r => [1, -1].map(sd => { const m = new T.Mesh(new T.TorusGeometry(r, .05, 4, 48), riscoM); m.position.z = sd * .26; giro.add(m); return m; }));
+// pinça por cima e pastilhas (aço + material) dos dois lados, na parte de cima do disco
+const pin = grp(0, 2.25, 0, F);
+const pinM = M(0xd8343a, { transparent: true, opacity: .35, depthWrite: false });
+[box(2.4, 1.0, .3, pinM, 0, .35, 1.45, pin), box(2.4, 1.0, .3, pinM, 0, .35, -1.45, pin), box(2.4, .4, 3.2, pinM, 0, 1.0, 0, pin)].forEach(m => { m.castShadow = false; m.renderOrder = 2; });
+const lado = sd => { const g = grp(0, 0, 0, pin); const aco = box(2.0, 1.1, .16, M(0x8a96a3, { metalness: .6, roughness: .4 }), 0, 0, 0, g); const mat = box(1.9, 1.0, 1, M(0x6b4a2a, { roughness: 1 }), 0, 0, 0, g); return { g, aco, mat, sd }; };
+const PAD = [lado(1), lado(-1)];
+const fai2 = [...Array(30)].map(() => { const m = box(.08, .08, .08, M(0xffc83a, { emissive: 0xffa21a, emissiveIntensity: 2.4 }), 0, 0, 0, F); m.castShadow = false; return m; });
+// espessura do material (0,6 nova, 0 no fim) e aperto (0 solto, 1 apertando)
+const esp = t => t < 7.6 ? .6 : t < 9.4 ? mix(.6, .12, io(seg(t, 7.8, 9.3))) : mix(.12, 0, io(seg(t, 9.5, 10.6)));
+const aperto = t => {
+  if (t < 4.3 || t >= 13.62) return 0;
+  if (t < 7.6) return io(seg(t, 4.8, 5.2)) * (1 - io(seg(t, 7.0, 7.4)));
+  if (t < 9.45) return .5 + .5 * Math.sin(t * 5);
+  return io(seg(t, 9.6, 10.2));
+};
+const vdisco = t => t < 4.3 ? 0 : t < 7.6 ? (t < 5.2 ? 6 : 6 * (1 - io(seg(t, 5.2, 6.9)))) + (t > 7.2 ? 6 * seg(t, 7.2, 7.6) : 0) : 4.5;
+
+// ================= BANCADA (x = 400): disco velho riscado x disco novo
+K.ground(400, 0, 60, 0xe9eef3);
+const B = grp(400, 0, 0);
+box(11, .5, 4, 0x8a5a36, 0, 2.2, 0, B); box(.5, 2.2, .5, 0x5c3b22, -5, 1.1, 1.5, B); box(.5, 2.2, .5, 0x5c3b22, 5, 1.1, 1.5, B); box(.5, 2.2, .5, 0x5c3b22, -5, 1.1, -1.5, B); box(.5, 2.2, .5, 0x5c3b22, 5, 1.1, -1.5, B);
+const disc2 = (x, velho) => { const g = grp(x, 4.55, 0, B); g.rotation.x = -.25; const d = cyl(2, 2, .4, M(velho ? 0x6d5544 : 0xdfe7ef, { metalness: velho ? .1 : .7, roughness: velho ? .9 : .25 }), 0, 0, 0, g, 36); d.rotation.x = Math.PI / 2;
+  cyl(.8, .8, .5, velho ? 0x4a3a2f : 0x9aa6b2, 0, 0, 0, g, 18).rotation.x = Math.PI / 2;
+  if (velho) [1.2, 1.45, 1.7].forEach(r => { const m = new T.Mesh(new T.TorusGeometry(r, .06, 4, 40), M(0x2b1a10)); m.position.z = .21; g.add(m); });
+  box(.2, 4.2, .2, 0x5c3b22, 0, -2.2, -.3, g); return g; };
+const DV = disc2(-2.6, true), DN = disc2(2.6, false);
+const nota = grp(0, 2.5, 1.2, B); box(1.4, .06, 1.8, 0xffffff, 0, 0, 0, nota); [-.5, -.2, .1, .4].forEach(z => box(1.0, .07, .08, 0x9aa6b2, 0, .01, z, nota)); box(.5, .08, .25, 0xd8343a, .2, .02, .7, nota);
+const mec2 = K.pessoa(B, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec2.position.set(6.4, 0, 1.2); mec2.rotation.y = -.7;
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [14, 5.5, 20], l: [0, 1.8, 0] }, { t: 4.3, p: [12, 4.8, 17], l: [1.5, 1.2, 1] , e: 'lin' },
+  { t: 4.3, p: [214, 10, 24], l: [200, 3.6, 0] }, { t: 7.6, p: [213, 9.6, 22], l: [200, 3.6, 0], e: 'lin' },
+  { t: 7.6, p: [214.5, 9.5, 3.8], l: [200, 5.1, 0] }, { t: 11.7, p: [213, 9.2, 3.4], l: [200, 5.1, 0], e: 'lin' },
+  { t: 11.7, p: [208, 11, 18], l: [200, 3.8, 0] }, { t: 13.62, p: [207, 10.5, 16.5], l: [200, 3.8, 0], e: 'lin' },
+  { t: 13.62, p: [-4, 6.5, 31], l: [.5, 1.4, 1] }, { t: 17.66, p: [-3, 6.2, 29], l: [1, 1.3, 1], e: 'lin' },
+  { t: 17.66, p: [400, 9.5, 34], l: [400, 4.2, 0] }, { t: 20.2, p: [400, 9, 31], l: [400, 4.2, 0], e: 'lin' },
+  { t: 20.2, p: [12, 5, 19], l: [1.5, 1.8, 1.5] }, { t: 21.74, p: [11, 4.8, 17.5], l: [1.5, 1.8, 1.5], e: 'lin' },
+  { t: 21.74, p: [12, 7, 24], l: [0, 1.8, 0] }, { t: 23.54, p: [10.5, 6.6, 21.5], l: [0, 1.8, 0], e: 'lin' },
+  { t: 23.54, p: [-11, 8, 26], l: [0, 1.8, 0] }, { t: 25.38, p: [-10, 7.6, 24], l: [0, 1.8, 0], e: 'lin' },
+  { t: 25.38, p: [12.5, 9.5, 33], l: [.9, 3.3, 0] }, { t: 28.8, p: [11.2, 9, 30.5], l: [.9, 3.3, 0], e: 'lin' },
+]);
+
+const lbl = (el, v, q, a) => { el.style.opacity = v ? Math.min(1, seg(TT, a, a + .15)) : 0; if (v) { K.pin(el, q[0], q[1], q[2]); el.style.transform = `scale(${mix(.6, 1, back(seg(TT, a, a + .35)))})`; } };
+let TT = 0, ANG = [0]; { let a = 0; for (let i = 1; i <= Math.ceil(DUR * 30) + 2; i++) { a += vdisco((i - 1) / 30) / 30; ANG.push(a); } }
+const angD = t => { const i = Math.max(0, Math.min(ANG.length - 2, Math.floor(t * 30))); return mix(ANG[i], ANG[i + 1], t * 30 - i); };
+window.setT = t => {
+  TT = t;
+  const zx = (t >= 4.3 && t < 13.62) ? 200 : (t >= 17.66 && t < 20.2) ? 400 : 0;
+  K.fundo(zx == 200 ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(zx, 0);
+  // ---------------- rua
+  const d = dist(t);
+  faixas.forEach((m, i) => { m.position.x = (((i * 5 - d) % 80) + 80) % 80 - 40; });
+  cone.visible = t >= 13.62 && t < 20.2; cone.position.x = XC - d + (t >= 17.66 ? 0 : 0);
+  if (t >= 20.2) cone.position.x = XC - dist(17.6);
+  const fr = freando(t) && vel(t) > .3;
+  car.rotation.z = fr ? -.035 : 0; car.position.y = vel(t) > .5 ? .02 * Math.abs(Math.sin(t * 9)) : 0;
+  // faíscas na roda da frente (x 2, lado da câmera z 1.5)
+  fais.forEach((m, i) => { m.visible = fr && zx == 0; if (!m.visible) return; const u = (t * 2.6 + rnd(i)) % 1; m.position.set(1.6 - u * 2.6, .35 + u * (1.4 - u * 1.8) + rnd(i + 3) * .2, 1.85 + rnd(i + 9) * .4); m.scale.setScalar(1.3 - u); });
+  const som = zx == 0 && ((t >= 14.16 && t < 17) || fr);
+  ondas.forEach((m, i) => { m.visible = som; const u = (t * 1.5 + i / 3) % 1; m.position.set(2, .72, 2.2); m.scale.setScalar(.6 + u * 1.6); m.material.opacity = .8 * (1 - u); });
+  mec.visible = t >= 20.2 && t < 21.74;
+  if (mec.visible) { mec.scale.setScalar(Math.max(.001, back(seg(t, 20.2, 20.6)))); mec.bd.rotation.x = -1.2; mec.bd.rotation.z = .3; mec.cab.rotation.y = .5 + Math.sin(t * 1.5) * .1; }
+  // ---------------- freio de perto
+  giro.rotation.z = -angD(t);
+  const e = esp(t), ap = aperto(t), gap = .35 * (1 - ap);
+  PAD.forEach(P => { const zMat = P.sd * (.25 + gap + e / 2), zAco = P.sd * (.25 + gap + e + .08);
+    P.mat.visible = e > .005; P.mat.scale.z = Math.max(.001, e); P.mat.position.z = zMat; P.aco.position.z = zAco; });
+  const acoNoDisco = t >= 10.4 && t < 13.62 && zx == 200;
+  riscoM.opacity = acoNoDisco ? io(seg(t, 11.5, 12.6)) : 0; riscoM.emissiveIntensity = acoNoDisco ? .6 + .4 * Math.sin(t * 20) : 0;
+  discoM.emissiveIntensity = acoNoDisco ? .25 * seg(t, 11, 12.5) : 0;
+  fai2.forEach((m, i) => { m.visible = acoNoDisco; if (!m.visible) return; const u = (t * 2.2 + rnd(i)) % 1; const sd = i % 2 ? 1 : -1; m.position.set(1.1 + u * 2.4, 2.2 - u * 2.2 - u * u * 1.5, sd * (.4 + u * .9)); m.scale.setScalar(1.4 - u); });
+  // ---------------- bancada
+  mec2.visible = zx == 400; if (mec2.visible) { mec2.bd.rotation.x = -1.3; mec2.bd.rotation.z = .4; mec2.cab.rotation.y = -.3 + Math.sin(t * 1.4) * .12; }
+  K.camAt(t, acoNoDisco ? .03 : 0); K.cam.updateMatrixWorld();
+  // rótulos presos
+  lbl($('lP'), zx == 200 && t >= 4.56 && t < 9.45, t < 7.6 ? [200 - 1.4, 3.2 + 2.25 + .7, 1.6] : [200, 3.2 + 2.25 + .8, 1.0], t < 7.6 ? 4.56 : 7.62);
+  lbl($('lD'), zx == 200 && t >= 5.0 && t < 7.6, [200 + 1.2, 3.2 - 1.6, .4], 5.0);
+  lbl($('lA'), zx == 200 && t >= 10.56 && t < 11.7, [200, 3.2 + 2.25 + .8, .9], 10.56);
+  lbl($('lV'), zx == 400, [400 - 2.6, 7.0, 0], 17.9);
+  lbl($('lN'), zx == 400, [400 + 2.6, 7.0, 0], 18.1);
+  // ---------------- câmera, textos, legenda
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>

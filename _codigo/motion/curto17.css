@@ -1,0 +1,8 @@
+/* ===== reel curto Qual você faz? 17: saiu fumaça do capô ===== */
+.c17road{position:absolute;left:0;right:0;top:1060px;height:110px;background:#26303b;border-top:6px solid #3b4756;overflow:hidden}
+.c17dash{position:absolute;left:0;top:48px;width:3000px;height:14px;background:repeating-linear-gradient(90deg,#e9eef3 0 110px,transparent 110px 220px);animation:dash17 .5s linear 0s 6}
+@keyframes dash17{from{transform:translateX(0)}to{transform:translateX(-220px)}}
+.c17car{animation:bob17 .3s ease-in-out 0s 8 alternate}
+@keyframes bob17{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.c17puff{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(220,228,236,.85) 0,rgba(180,192,204,.55) 45%,rgba(160,172,186,0) 70%);opacity:0;animation-name:puff17;animation-duration:1.4s;animation-timing-function:ease-out;animation-iteration-count:3;animation-fill-mode:both}
+@keyframes puff17{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translate(-50px,-70px) scale(2.0)}}
