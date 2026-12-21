@@ -1,0 +1,17 @@
+/* ===== reel curto Qual você faz? 18: bateu de leve no trânsito (usa .c17road do curto17) ===== */
+.c17road{position:absolute;left:0;right:0;top:1060px;height:110px;background:#26303b;border-top:6px solid #3b4756;overflow:hidden}
+.c17dash{position:absolute;left:0;top:48px;width:3000px;height:14px;background:repeating-linear-gradient(90deg,#e9eef3 0 110px,transparent 110px 220px);animation:dash17 .5s linear 0s 6}
+@keyframes dash17{from{transform:translateX(0)}to{transform:translateX(-220px)}}
+.c17car{animation:bob17 .3s ease-in-out 0s 8 alternate}
+@keyframes bob17{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.c17puff{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(220,228,236,.85) 0,rgba(180,192,204,.55) 45%,rgba(160,172,186,0) 70%);opacity:0;animation-name:puff17;animation-duration:1.4s;animation-timing-function:ease-out;animation-iteration-count:3;animation-fill-mode:both}
+@keyframes puff17{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translate(-50px,-70px) scale(2.0)}}
+
+.c18back{animation:back18 .9s cubic-bezier(.3,.6,.4,1) 0s both, shake18 .08s linear .9s 4 alternate}
+@keyframes back18{from{transform:translateX(-260px)}to{transform:translateX(0)}}
+@keyframes shake18{from{transform:translateX(0)}to{transform:translateX(-10px)}}
+.c18hit{animation:hit18 .35s ease-out .9s both}
+@keyframes hit18{0%{transform:translateX(0) rotate(0)}40%{transform:translateX(18px) rotate(-1.2deg)}100%{transform:translateX(0) rotate(0)}}
+.c18toc{left:0;right:0;top:700px;text-align:center;font-size:110px;font-weight:900;color:#ffd166;text-shadow:0 0 30px rgba(255,209,102,.6);animation:popb .45s cubic-bezier(.34,1.56,.64,1) .9s both}
+.c18st{font-size:70px;opacity:0;animation-name:star18;animation-duration:.9s;animation-fill-mode:both}
+@keyframes star18{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.9)}}
