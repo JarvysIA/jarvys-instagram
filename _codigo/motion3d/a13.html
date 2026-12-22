@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.lz{left:0;right:0;text-align:center}
+.lz .pn{display:inline-block;width:330px;height:250px;border-radius:44px;background:#0b1626;border:8px solid #fff;box-shadow:0 16px 0 #0b1b2e;position:relative}
+.lz svg{position:absolute;left:35px;top:35px;width:260px;height:180px}
+.gg{left:0;right:0;text-align:center}
+.gg .bx{display:inline-block;width:420px;height:260px;border-radius:40px;background:#fff;border:7px solid #0b1b2e;box-shadow:0 14px 0 #0b1b2e;position:relative}
+.gg svg{position:absolute;left:0;top:0;width:406px;height:246px}
+.gg small{position:absolute;left:0;right:0;bottom:18px;color:#0b1b2e;font-size:36px;letter-spacing:3px}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A13: O que acontece se você ignora a luz do óleo? (30,5 s) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="3.5" data-fx="fade" style="top:215px">O que acontece se<br>você ignora a<br><b>luz do óleo?</b></div>
+  <div class="ov lz" data-a="-1" data-b="3.5" data-fx="fade" style="top:580px"><div class="pn" style="transform:scale(1.15)"><svg viewBox="0 0 260 180" id="oil1"></svg></div></div>
+
+  <div class="ov tt" data-a="3.55" data-b="5.25" style="top:215px">Não mostra<br>o <b>nível</b></div>
+  <div class="ov chip pin ok" id="pN" data-a="4.48" data-b="8.1" data-fx="pop">🛢️ NÍVEL</div>
+  <div class="ov tt" data-a="5.28" data-b="8.1" style="top:215px">Mostra a<br><b>pressão</b></div>
+  <div class="ov gg" data-a="5.4" data-b="8.1" data-fx="pop" style="top:440px"><div class="bx"><svg viewBox="0 0 406 246"><path d="M63 196 A140 140 0 0 1 343 196" fill="none" stroke="#dfe7ef" stroke-width="30"/><path d="M63 196 A140 140 0 0 1 120 85" fill="none" stroke="#e03437" stroke-width="30"/><path d="M120 85 A140 140 0 0 1 343 196" fill="none" stroke="#12a35a" stroke-width="30"/><g id="ndl"><rect x="198" y="80" width="10" height="122" rx="5" fill="#0b1b2e"/></g><circle cx="203" cy="196" r="20" fill="#0b1b2e"/></svg><small>PRESSÃO DO ÓLEO</small></div></div>
+  <div class="ov chip pin bad" id="pP" data-a="6.6" data-b="8.1" data-fx="pop">⬇️ SEM PRESSÃO</div>
+
+  <div class="ov tt m" data-a="8.16" data-b="15.95" style="top:215px"><b>Metal</b> raspa<br>em metal</div>
+  <div class="ov row" data-a="9.48" data-b="15.2" style="top:420px"><span class="chip bad">🔥 ATRITO</span></div>
+  <div class="ov row" data-a="11.04" data-b="15.2" style="top:520px"><span class="chip bad">↔️ A FOLGA AUMENTA</span></div>
+  <div class="ov stamp" data-a="12.96" data-b="14.0" data-fx="stamp" data-rot="-6" style="top:640px"><span style="font-size:96px">TOC TOC!</span></div>
+  <div class="ov stamp" data-a="14.0" data-b="15.95" data-fx="stamp" data-rot="5" style="top:640px"><span style="font-size:88px">Pode fundir!</span></div>
+  <div class="ov row" data-a="15.24" data-b="15.95" data-fx="pop" style="top:440px"><span class="chip y">🔧 RETÍFICA 💸</span></div>
+
+  <div class="ov tt" data-a="16.16" data-b="23.15" style="top:215px">Acendeu?</div>
+  <div class="ov row" data-a="17.04" data-b="23.15" style="top:345px"><span class="chip">1️⃣ PARA E DESLIGA</span></div>
+  <div class="ov row" data-a="19.04" data-b="23.15" style="top:450px"><span class="chip y">2️⃣ OLHA A VARETA</span></div>
+  <div class="ov row" data-a="20.08" data-b="23.15" style="top:555px"><span class="chip s">3️⃣ NÍVEL CERTO E A LUZ ACESA?</span></div>
+  <div class="ov row" data-a="21.84" data-b="23.15" data-fx="pop" style="top:650px"><span class="chip bad">🚚 GUINCHO PRA OFICINA</span></div>
+
+  <div class="ov tt m" data-a="23.2" data-b="25.1" style="top:225px">Manda pra quem<br>ignora luz<br>no <b>painel</b></div>
+  <div class="ov row" data-a="23.6" data-b="25.1" style="top:520px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="25.12" data-b="27.2" style="top:225px">A sua já<br><b>acendeu?</b></div>
+  <div class="ov row" data-a="25.6" data-b="27.2" style="top:430px"><span class="chip bad">🔴 JÁ ACENDEU</span><span class="chip ok">✅ NUNCA</span></div>
+  <div class="ov row" data-a="26.4" data-b="27.2" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="27.25" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="27.5" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="27.95" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="28.4" data-fx="up" style="top:852px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 30.5;
+const W0 = [0,.24,.52,.827,.88,1.08,1.2,1.84,2,2.053,2.16,3.12,3.44,3.68,4.027,4.08,4.88,5.2,5.44,5.76,6.24,6.373,6.84,7.08,7.76,7.96,8.2,9.08,9.36,9.72,9.96,10.48,10.64,10.92,11.68,11.76,12.16,12.44,12.56,13.04,13.28,13.6,14.4,14.68,14.84,15.76,16.64,16.96,17.2,17.32,17.64,17.8,18.64,18.773,18.84,19.68,20,20.36,20.427,20.48,20.64,21.44,21.88,22,22.8,23.08,23.2,23.36,23.76,23.92,24.12,24.72,24.88,25.12,25.28,26,26.36];
+const TXT = "Se você ignora a luz do óleo, olha o que acontece. Ela não mostra o nível: mostra que falta pressão pra lubrificar o motor. Sem óleo chegando, metal raspa em metal, a folga aumenta, o motor começa a bater e pode fundir. Aí é retífica. Acendeu? Para assim que puder e desliga. Olha a vareta. Nível certo e a luz acesa? Guincho pra oficina. Manda pra quem ignora luz no painel. A sua já acendeu? Comenta aí.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 27.1);
+const OURO = 0xf2b632;
+const $ = id => document.getElementById(id);
+// luz do óleo (almotolia com gota) desenhada em SVG
+$('oil1').innerHTML = '<g id="lzg"><path d="M40 70 L120 70 L150 50 L250 92 L240 104 L170 82 L160 140 L40 140 Z" fill="#ff3b30"/><rect x="62" y="50" width="34" height="22" rx="4" fill="#ff3b30"/><rect x="52" y="44" width="54" height="12" rx="5" fill="#ff3b30"/><path d="M246 118 q10 16 0 26 q-10 -10 0 -26" fill="#ff3b30"/><path d="M18 82 L40 92 L40 110 L18 100 Z" fill="#ff3b30"/></g>';
+
+// ================= RUA (origem)
+K.ground(0, 0, 160);
+const faixa = [...Array(14)].map((_, i) => box(2.2, .02, .25, 0xffd21f, -30 + i * 5, .02, 4.4));
+const car = K.carro(); car.position.set(-5, 0, 0);
+const pisca = [box(.3, .32, .3, M(0xffb020, { emissive: 0xffb020, emissiveIntensity: 1.2 }), 3.16, 1.45, 1.3, car), box(.3, .32, .3, M(0xffb020, { emissive: 0xffb020, emissiveIntensity: 1.2 }), -3.16, 1.45, 1.3, car)];
+const mot = K.pessoa(s, { camisa: 0xff8a3d }); mot.position.set(4.3, 0, 1.9);
+const vareta = grp(0, -1.45, 0, mot.bd);
+box(.08, .08, 1.9, 0xd9e1ea, 0, 0, 0, vareta); box(.1, .1, .5, M(OURO, { emissive: OURO, emissiveIntensity: .4 }), 0, 0, -.75, vareta); box(.3, .14, .22, 0xffd21f, 0, 0, 1, vareta);
+const mec = K.pessoa(s, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec.position.set(4.8, 0, 3.0); mec.rotation.y = .5;
+box(.5, .5, .06, 0xffffff, .3, 2.55, .36, mec);
+
+// ================= MOTOR EM CORTE (x = 200), visto de frente
+K.ground(200, 0, 60, 0x0f2440);
+const E = grp(200, .4, 0);
+const oilF = M(OURO, { emissive: OURO, emissiveIntensity: .45, roughness: .3 });
+const oilC = M(OURO, { emissive: OURO, emissiveIntensity: .35, roughness: .3 });
+const oilG = M(OURO, { emissive: OURO, emissiveIntensity: .35, roughness: .3 });
+const metal = M(0x8f9aa6);
+box(8.4, 1.7, 2, 0x4a5563, 0, .85, 0, E);
+const poca = box(7.9, 1.0, .3, oilC, 0, .65, 1.05, E); poca.castShadow = false;
+const bloco = box(8.4, 5.4, 2, metal, 0, 4.4, 0, E);
+box(8.8, .5, 2.2, 0x6b7684, 0, 7.35, 0, E);
+const XS = [-2.5, 0, 2.5];
+XS.forEach(x => box(1.9, 4.2, .1, 0x1c2733, x, 4.9, 1.02, E));
+const pist = XS.map(x => box(1.6, 1.1, .3, 0xd9e1ea, x, 5, 1.15, E));
+const film = XS.map(x => [-1, 1].map(sd => { const m = box(.12, 1.3, .32, oilF, x + sd * .86, 5, 1.12, E); m.castShadow = false; return m; }));
+const biela = XS.map(x => box(.32, 2, .2, 0xaab4bf, x, 3.4, 1.22, E));
+const vira = cyl(.35, .35, 8, 0x6b7684, 0, 2.2, 1.22, E, 10); vira.rotation.z = Math.PI / 2;
+const mancal = XS.map(x => cyl(.6, .6, .5, 0x9aa6b2, x, 2.2, 1.22, E, 10)); mancal.forEach(m => m.rotation.z = Math.PI / 2);
+// bomba de óleo no cárter
+const bomba = grp(-3.6, 1.0, 1.3, E); box(1.1, .9, .4, 0x2f6fb0, 0, 0, 0, bomba); const rot = cyl(.32, .32, .45, 0xdfe7ef, 0, 0, .05, bomba, 6); rot.rotation.x = Math.PI / 2;
+// galeria do óleo
+box(.6, 6.4, .34, 0xdfe7ef, -4.55, 4.0, 1.05, E).castShadow = false; box(9.3, .6, .34, 0xdfe7ef, 0, 7.0, 1.05, E).castShadow = false;
+const gal1 = box(.34, 6.2, .36, oilG, -4.55, 4.0, 1.1, E), gal2 = box(9.1, .34, .36, oilG, 0, 7.0, 1.1, E); gal1.castShadow = gal2.castShadow = false;
+const part = [...Array(22)].map(() => { const m = box(.22, .22, .22, M(0xfff1c4, { emissive: 0xfff1c4, emissiveIntensity: .5 }), 0, 0, 1.3, E); m.castShadow = false; return m; });
+const pathP = u => { const L1 = 6.1, L2 = 8.9, d = u * (L1 + L2); return d < L1 ? [-4.55, .95 + d, 1.3] : [-4.55 + (d - L1), 7.0, 1.3]; };
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+const fais = [...Array(18)].map(() => { const m = box(.14, .14, .14, M(0xffe066, { emissive: 0xffc400, emissiveIntensity: 1.4 }), 0, 0, 1.4, E); m.castShadow = false; return m; });
+const fumo = [...Array(8)].map(() => { const m = box(.6, .6, .6, M(0x5d6670, { transparent: true, opacity: .5 }), 0, 0, 1.4, E); m.castShadow = false; return m; });
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [5, 7.5, 30], l: [0, 3.4, 0] }, { t: 3.5, p: [6, 7.2, 27.5], l: [.8, 3.4, 0], e: 'lin' },
+  { t: 3.5, p: [201.2, 5.2, 47], l: [200, 5.9, 0] }, { t: 8.12, p: [200.5, 5.2, 44], l: [200, 5.9, 0], e: 'lin' },
+  { t: 8.12, p: [199.2, 5.6, 39], l: [200, 4.6, 0] }, { t: 15.95, p: [199.9, 5.6, 33.5], l: [200, 4.6, 0], e: 'lin' },
+  { t: 15.95, p: [9.5, 7.2, 25], l: [2.4, 3.2, 1] }, { t: 23.15, p: [8.6, 6.8, 22.5], l: [2.4, 3.0, 1], e: 'lin' },
+  { t: 23.15, p: [-2.5, 6.8, 23], l: [1.6, 2.8, 1] }, { t: 25.1, p: [-2, 6.5, 21], l: [1.6, 2.8, 1], e: 'lin' },
+  { t: 25.1, p: [7, 6.6, 25], l: [1.6, 2.6, 1.2] }, { t: 27.25, p: [6.4, 6.3, 23.5], l: [1.8, 2.4, 1.4], e: 'lin' },
+  { t: 27.25, p: [12.5, 9, 29], l: [.9, 3.3, 0] }, { t: 30.6, p: [11.2, 8.5, 26.5], l: [.9, 3.3, 0], e: 'lin' },
+]);
+
+// fluxo do óleo: velocidade cai com a pressão
+const vel = t => t < 6.2 ? 1 : mix(1, 0, seg(t, 6.2, 7.8));
+const FA = [0]; for (let i = 1; i <= DUR * 60 + 60; i++) FA.push(FA[i - 1] + vel(i / 60) / 60 * .22);
+const ROT = [0]; const rpmF = t => t < 13.4 ? 9 : mix(9, 0, seg(t, 13.4, 14.5)); for (let i = 1; i <= DUR * 60 + 60; i++) ROT.push(ROT[i - 1] + rpmF(i / 60) / 60);
+const lut = (a, t) => { const x = Math.max(0, t) * 60, i = Math.min(a.length - 2, Math.floor(x)); return mix(a[i], a[i + 1], x - i); };
+
+window.setT = t => {
+  const z = t < 3.5 ? 0 : t < 15.95 ? 1 : 0;
+  K.fundo(z == 1 ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(z == 1 ? 200 : 0, 0);
+  // ---- rua
+  const fim = t >= 27.25, parado = t >= 15.95;
+  if (!parado) { car.position.set(mix(-2.5, 1.2, out(seg(t, 0, 3.5))), 0, 0); car.rotation.y = 0; car.hood(0); }
+  else { car.position.set(-.4, 0, -.4); car.rotation.y = -.25; car.hood(t > 18.4 ? 1 : 0); }
+  pisca.forEach(m => m.visible = (t < 3.5 && Math.floor(t * 2.5) % 2 == 0) ? false : parado && Math.floor(t * 2.5) % 2 == 0);
+  mot.visible = parado && !fim; mec.visible = fim;
+  vareta.visible = t > 18.6 && t < 23.15;
+  mot.rotation.y = t < 23.15 ? -1.1 : -.4;
+  if (t < 18.6) { mot.bd.rotation.set(-.3, 0, .1); mot.be.rotation.set(-.2, 0, -.1); mot.cab.rotation.set(0, Math.sin(t * 2) * .15, 0); }
+  else if (t < 23.15) { mot.bd.rotation.set(-1.6 + Math.sin(t * 2.2) * .08, 0, 0); mot.be.rotation.set(-.3, 0, -.1); mot.cab.rotation.set(.25, 0, 0); }
+  else { mot.bd.rotation.set(-2.6, 0, .15 + Math.sin(t * 6) * .25); mot.be.rotation.set(-.2, 0, 0); mot.cab.rotation.set(0, 0, Math.sin(t * 3) * .06); }
+  if (fim) { const k = back(seg(t, 27.25, 27.75)); mec.scale.setScalar(Math.max(.001, k)); mec.bd.rotation.x = -2.7; mec.bd.rotation.z = .25 + Math.sin(t * 7) * .28; mec.cab.rotation.z = Math.sin(t * 3.5) * .06; }
+  faixa.forEach((m, i) => m.position.x = -30 + i * 5);
+  // luz do óleo piscando forte no começo
+  const lg = $('lzg'); if (lg) { const on = t < .6 ? Math.floor(t * 8) % 2 == 0 : true; lg.style.opacity = on ? 1 : .25; lg.style.filter = 'drop-shadow(0 0 ' + (14 + 8 * Math.sin(t * 8)) + 'px #ff3b30)'; }
+  // ponteiro da pressão
+  $('ndl').setAttribute('transform', 'rotate(' + mix(55, -78, io(seg(t, 6.2, 7.6))) + ' 203 196)');
+  // ---- motor
+  const seco = seg(t, 8.2, 9.4), ext = seg(t, 11.0, 13.0);
+  const cg = K.col(OURO, 0x55606c, seg(t, 6.2, 7.8)); oilG.color.copy(cg); oilG.emissive.copy(cg); oilG.emissiveIntensity = mix(.35, 0, seg(t, 6.2, 7.8));
+  film.forEach(p => p.forEach(m => { m.scale.x = Math.max(.01, 1 - seco); m.visible = seco < .99; }));
+  const ang = lut(ROT, t) + (t > 12.96 && t < 14.6 ? Math.sin(t * 40) * .12 : 0);
+  pist.forEach((p, i) => { const y = 5.25 + Math.sin(ang + i * 2.09) * .75; p.position.y = y; film[i].forEach(m => m.position.y = y); const top = y - .55, bot = 2.2 + Math.cos(ang + i * 2.09) * .3; biela[i].position.y = (top + bot) / 2; biela[i].scale.y = Math.max(.2, (top - bot) / 2); });
+  vira.rotation.x = ang; rot.rotation.y = lut(FA, t) * 30;
+  bloco.material.color.copy(K.col(0x8f9aa6, 0xe0402a, ext * (.75 + .25 * Math.sin(t * 9))));
+  mancal.forEach(m => m.material.color.copy(K.col(0x9aa6b2, 0xff5a2a, ext)));
+  const fa = lut(FA, t), pv = 1 - seg(t, 7.0, 8.0);
+  part.forEach((m, i) => { const u = ((fa + i / part.length) % 1 + 1) % 1; m.position.set(...pathP(u)); m.visible = pv > .02; m.scale.setScalar(Math.max(.01, pv)); });
+  fais.forEach((m, i) => { const on = t > 9.48 && t < 14.6 && ((Math.floor(t * 12) + i) % 3 == 0); m.visible = on; const j = i % 6, x = j < 3 ? XS[j] + (i % 2 ? .9 : -.9) : XS[j - 3] + (rnd(i) - .5) * .6, y = j < 3 ? pist[j].position.y + (rnd(i + Math.floor(t * 12)) - .5) * 1.2 : 2.2 + (rnd(i * 5 + Math.floor(t * 12)) - .5) * 1.0; m.position.set(x + (rnd(i * 3 + Math.floor(t * 12)) - .5) * .5, y, 1.5); });
+  fumo.forEach((m, i) => { const u = ((t * .6 + i / fumo.length) % 1); m.visible = t > 13.3 && t < 15.95; m.position.set(-3 + i * .85, 7.7 + u * 2.2, 1.2); m.scale.setScalar(.6 + u * 1.2); m.material.opacity = .55 * (1 - u) * ext; });
+  // ---- câmera, rótulos, textos, legenda
+  K.camAt(t, z == 1 && t > 12.96 && t < 14.6 ? .1 : 0); K.cam.updateMatrixWorld();
+  K.ui(t); K.caps(t);
+  if (z == 1) { K.pin($('pN'), 201.5, .4 + 1.0, 1.3, 120, 10); K.pin($('pP'), 200 - 4.55, .4 + 4.6, 1.3, 230, -10); }
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
