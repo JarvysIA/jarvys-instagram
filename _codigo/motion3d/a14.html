@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.gg{left:0;right:0;text-align:center}
+.gg .bx{display:inline-block;width:420px;height:260px;border-radius:40px;background:#fff;border:7px solid #0b1b2e;box-shadow:0 14px 0 #0b1b2e;position:relative}
+.gg svg{position:absolute;left:0;top:0;width:406px;height:246px}
+.gg small{position:absolute;left:0;right:0;bottom:18px;color:#0b1b2e;font-size:34px;letter-spacing:3px}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A14: O que acontece se você roda com o pneu murcho? (31 s) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="3.62" data-fx="fade" style="top:215px">O que acontece se<br>você roda com o<br><b>pneu murcho?</b></div>
+  <div class="ov chip pin bad" id="pCar" data-a="-1" data-b="3.62" data-fx="fade">⬇️ MURCHO</div>
+
+  <div class="ov tt" data-a="3.65" data-b="5.8" style="top:215px">Pouca<br><b>pressão</b></div>
+  <div class="ov gg" data-a="3.9" data-b="5.8" data-fx="pop" style="top:470px"><div class="bx"><svg viewBox="0 0 406 246"><path d="M63 196 A140 140 0 0 1 343 196" fill="none" stroke="#dfe7ef" stroke-width="30"/><path d="M63 196 A140 140 0 0 1 120 85" fill="none" stroke="#e03437" stroke-width="30"/><path d="M120 85 A140 140 0 0 1 343 196" fill="none" stroke="#12a35a" stroke-width="30"/><g id="ndl"><path d="M199 196 L203 80 L207 196 Z" fill="#0b1b2e"/></g><circle cx="203" cy="196" r="16" fill="#0b1b2e"/></svg><small>PRESSÃO</small></div></div>
+  <div class="ov tt" data-a="5.82" data-b="8.1" style="top:215px">Amassa mais<br>no <b>chão</b></div>
+  <div class="ov row" data-a="6.96" data-b="8.1" data-fx="pop" style="top:440px"><span class="chip bad">🔥 MAIS ATRITO</span></div>
+  <div class="ov tt" data-a="8.12" data-b="9.78" style="top:215px">Gasta mais<br><b>combustível</b></div>
+  <div class="ov row" data-a="8.8" data-b="9.78" data-fx="pop" style="top:440px"><span class="chip y">⛽ MAIS GASTO</span></div>
+
+  <div class="ov tt" data-a="9.82" data-b="12.45" style="top:215px">As <b>bordas</b><br>gastam mais</div>
+  <div class="ov chip pin bad" id="pBo" data-a="10.6" data-b="13.45" data-fx="pop">🔴 BORDA</div>
+  <div class="ov chip pin ok" id="pCe" data-a="11.44" data-b="13.45" data-fx="pop">CENTRO</div>
+  <div class="ov tt" data-a="12.47" data-b="13.45" style="top:215px">O pneu<br><b>dura menos</b></div>
+
+  <div class="ov tt" data-a="13.48" data-b="15.4" style="top:215px">Perde<br><b>estabilidade</b></div>
+  <div class="ov row" data-a="14.4" data-b="15.4" data-fx="pop" style="top:440px"><span class="chip bad">⚠️ CARRO INSTÁVEL</span></div>
+
+  <div class="ov tt" data-a="15.43" data-b="19.45" style="top:215px">Num <b>buraco</b>...</div>
+  <div class="ov row" data-a="16.96" data-b="19.45" data-fx="pop" style="top:370px"><span class="chip bad">🛞 A RODA ENTORTA</span></div>
+  <div class="ov stamp" data-a="18.2" data-b="19.45" data-fx="stamp" data-rot="-6" style="top:500px"><span style="font-size:84px">Rasgou a lateral!</span></div>
+
+  <div class="ov tt" data-a="19.48" data-b="23.78" style="top:215px"><b>Calibra</b></div>
+  <div class="ov row" data-a="20.48" data-b="23.78" style="top:345px"><span class="chip">📅 A CADA 15 DIAS</span></div>
+  <div class="ov row" data-a="21.92" data-b="23.78" style="top:450px"><span class="chip y">❄️ COM O PNEU FRIO</span></div>
+  <div class="ov row" data-a="23.0" data-b="23.78" style="top:555px"><span class="chip ok">📘 PRESSÃO DO MANUAL</span></div>
+
+  <div class="ov tt m" data-a="23.8" data-b="25.45" style="top:225px">Manda pra quem<br><b>nunca calibra</b></div>
+  <div class="ov row" data-a="24.2" data-b="25.45" style="top:440px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="25.48" data-b="27.65" style="top:225px">O seu tá<br><b>calibrado?</b></div>
+  <div class="ov row" data-a="26.0" data-b="27.65" style="top:430px"><span class="chip ok">✅ TÁ SIM</span><span class="chip bad">😬 NEM SEI</span></div>
+  <div class="ov row" data-a="26.8" data-b="27.65" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="27.7" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="27.95" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="28.4" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="28.85" data-fx="up" style="top:852px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 31;
+const W0 = [0,.2,.48,.76,.84,.92,1.2,2,2.133,2.2,2.36,3.28,3.44,3.92,4.4,4.56,4.96,5.32,5.44,5.84,5.96,6.4,6.56,7.32,7.44,7.72,8.16,8.4,9.44,9.68,10.12,10.56,10.8,10.88,11.04,11.64,11.707,11.76,12.12,12.44,13.12,13.28,13.68,14,15.04,15.2,15.36,15.96,16.08,16.373,16.56,17.28,17.333,17.44,17.8,18.2,18.32,19.12,19.6,19.76,20.08,20.48,21.04,21.147,21.2,21.52,22.04,22.16,22.56,22.84,23.44,23.72,23.84,24.027,24.32,25.12,25.28,25.52,25.68,26.48,26.84];
+const TXT = "Se você roda com o pneu murcho, olha o que acontece. Com pouca pressão, ele amassa mais no chão e aumenta o atrito: o carro gasta mais combustível. As bordas gastam mais que o centro, e o pneu dura menos. O carro perde estabilidade. E num buraco, a roda pode entortar e o pneu rasgar na lateral. Calibra a cada 15 dias, com o pneu frio, na pressão do manual. Manda pra quem nunca calibra. O seu tá calibrado? Comenta aí.";
+K.setCaps(TXT.split(" "), W0.map(w => w + VO), 27.6);
+const $ = id => document.getElementById(id);
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+const RED = 0xe03437;
+
+// ================= RUA (origem)
+K.ground(0, 0, 160);
+const faixa = [...Array(16)].map((_, i) => box(2.2, .02, .25, 0xffd21f, -40 + i * 5, .02, 4.4));
+const car = K.carro(); car.position.set(-5, 0, 0);
+// pneu dianteiro do lado da câmera (x 2, z 1.5): acha a roda e a calota do kit
+const fr = car.children.filter(m => Math.abs(m.position.x - 2) < .01 && Math.abs(m.position.z - 1.5) < .01 && Math.abs(m.position.y - .72) < .01);
+const ptFR = grp(2, .1, 1.8, car);
+const murcha = k => fr.forEach(m => { m.scale.set(mix(1, 1.14, k), 1, mix(1, .66, k)); m.position.y = mix(.72, .5, k); });
+// calibrador do posto e motorista
+const mot = K.pessoa(s, { camisa: 0xff8a3d }); mot.position.set(1.0, 0, 3.4);
+const calib = grp(0, -1.45, .1, mot.bd); box(.36, .5, .2, 0x2f6fb0, 0, 0, 0, calib); box(.28, .2, .05, 0xbfe8ff, 0, .08, .11, calib);
+const mang = [...Array(7)].map(() => box(.09, .09, .09, 0x20262e, 0, 0, 0, s));
+const posto = grp(-1.5, 0, 5.6); box(.9, 2.6, .7, 0xe8eef4, 0, 1.3, 0, posto); box(.95, .5, .75, 0x0a84d6, 0, 2.4, 0, posto); box(.5, .4, .05, 0x0b1b2e, 0, 1.8, .38, posto);
+const mec = K.pessoa(s, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec.position.set(4.8, 0, 3.0); mec.rotation.y = .5;
+
+// ================= PNEU DE LADO (x = 200): pouca pressão amassa e aumenta o contato
+K.ground(200, 0, 60, 0x0f2440);
+box(30, .3, 6, 0x3b4654, 200, .15, 0);
+const R = 2.3, RW = grp(200, R + .3, 0), rodaG = grp(0, 0, 0, RW);
+const pneu = cyl(R, R, 2.0, 0x20262e, 0, 0, 0, rodaG, 28); pneu.rotation.x = Math.PI / 2;
+const aro = cyl(1.35, 1.35, 2.06, 0xcfd8e2, 0, 0, 0, rodaG, 16); aro.rotation.x = Math.PI / 2;
+const cubo = cyl(.45, .45, 2.12, 0x6b7684, 0, 0, 0, rodaG, 10); cubo.rotation.x = Math.PI / 2;
+for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const r = box(.3, 1.0, .1, 0x8f9aa6, Math.cos(a) * .85, Math.sin(a) * .85, 1.06, rodaG); r.rotation.z = a - Math.PI / 2; }
+const NB = 22, blocos = [...Array(NB)].map((_, i) => { const a = i / NB * Math.PI * 2; const b = box(.5, .3, 2.0, 0x2c333c, Math.cos(a) * 2.38, Math.sin(a) * 2.38, 0, rodaG); b.rotation.z = a + Math.PI / 2; return b; });
+const mancha = box(1, .06, 2.1, M(0xff5a2a, { emissive: 0xff3b00, emissiveIntensity: .8 }), 200, .33, 0); mancha.castShadow = false;
+const calor = [...Array(12)].map(() => { const m = box(.16, .16, .16, M(0xffb020, { emissive: 0xff7a00, emissiveIntensity: 1.2 }), 200, .5, 1.2); m.castShadow = false; return m; });
+
+// ================= BANDA EM CORTE (x = -200): bordas gastam mais que o centro
+K.ground(-200, 0, 60, 0x0f2440);
+box(14, .3, 4, 0x3b4654, -200, .15, 0);
+const B = grp(-200, .3, 0);
+const NBX = 7, BX = [...Array(NBX)].map((_, i) => -3.3 + i * 1.1);
+const tb = BX.map(x => box(.9, 1, 3, 0x2c333c, x, 0, 0, B));
+box(8.2, .9, 3, 0x20262e, 0, 1.5, 0, B);           // carcaça
+const lat = [-1, 1].map(sd => box(.6, 3.2, 3, 0x20262e, sd * 4.1, 3.0, 0, B));
+box(5.6, .4, 3.1, 0xcfd8e2, 0, 4.4, 0, B);         // aro em cima
+const EDGE = [0, 1, 5, 6];
+
+// ================= BURACO (z = 200)
+K.ground(0, 200, 80);
+box(40, .02, .3, 0xffd21f, 0, .02, 203);
+const hole = box(2.6, .05, 3.2, 0x2a2f36, 3, .01, 200); const holeIn = box(2.2, .04, 2.8, 0x15191e, 3, .03, 200);
+const RB = 1.7, HW = grp(-6, RB, 200), hwG = grp(0, 0, 0, HW);
+const hp = cyl(RB, RB, 1.4, 0x20262e, 0, 0, 0, hwG, 26); hp.rotation.x = Math.PI / 2;
+const ha = cyl(1.0, 1.0, 1.46, 0xcfd8e2, 0, 0, 0, hwG, 16); ha.rotation.x = Math.PI / 2;
+for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const r = box(.22, .7, .08, 0x8f9aa6, Math.cos(a) * .6, Math.sin(a) * .6, .76, hwG); r.rotation.z = a - Math.PI / 2; }
+const rasgo = [...Array(6)].map((_, i) => { const m = box(.12, .42, .06, M(0xff3b30, { emissive: 0xff2a1a, emissiveIntensity: 1 }), -.25 + i * .1 + (i % 2) * .06, 1.3 - i * .02, .73, HW); m.rotation.z = (i % 2 ? .6 : -.6); m.castShadow = false; return m; });
+const torto = box(.5, .5, .09, M(0xff3b30, { emissive: 0xff2a1a, emissiveIntensity: .8 }), 0, -.9, .74, HW);
+const pedras = [...Array(10)].map(() => box(.18, .18, .18, 0x5d6670, 0, 0, 200, s));
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [7, 6.2, 29], l: [-.6, 1.9, 0] }, { t: 3.62, p: [7.5, 5.6, 25], l: [.4, 1.6, .5], e: 'lin' },
+  { t: 3.62, p: [201, 4.5, 21], l: [200, 3.2, 0] }, { t: 9.8, p: [200.4, 3.6, 17.5], l: [200, 2.6, 0], e: 'lin' },
+  { t: 9.8, p: [-200, 6.8, 31], l: [-200, 2.2, 0] }, { t: 13.45, p: [-199.6, 6.2, 28], l: [-200, 2.0, 0], e: 'lin' },
+  { t: 13.45, p: [-4, 7, 27], l: [-.5, 1.6, 0] }, { t: 15.4, p: [1, 6.6, 26], l: [3.5, 1.6, 0], e: 'lin' },
+  { t: 15.4, p: [1.2, 4.6, 224], l: [1.2, 2.0, 200] }, { t: 19.45, p: [3.0, 4.2, 220.5], l: [3.2, 1.8, 200], e: 'lin' },
+  { t: 19.45, p: [8.5, 4.8, 17], l: [2.7, 1.3, 1.6] }, { t: 23.78, p: [7.6, 4.3, 15], l: [2.7, 1.1, 1.6], e: 'lin' },
+  { t: 23.78, p: [-4, 6.8, 27], l: [.8, 2.3, 1.2] }, { t: 25.45, p: [-3.4, 6.4, 25], l: [.8, 2.3, 1.2], e: 'lin' },
+  { t: 25.45, p: [9, 6.6, 26], l: [1.2, 2.3, 1.2] }, { t: 27.7, p: [8.4, 6.3, 24.5], l: [1.4, 2.2, 1.3], e: 'lin' },
+  { t: 27.7, p: [12.5, 9, 29], l: [.9, 3.3, 0] }, { t: 31.1, p: [11.2, 8.5, 26.5], l: [.9, 3.3, 0], e: 'lin' },
+]);
+
+window.setT = t => {
+  const z = t < 3.62 ? 0 : t < 9.8 ? 1 : t < 13.45 ? 2 : t < 15.4 ? 0 : t < 19.45 ? 3 : 0;
+  K.fundo(z == 1 || z == 2 ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(z == 1 ? 200 : z == 2 ? -200 : 0, z == 3 ? 200 : 0);
+  // ---- rua
+  const fim = t >= 27.7, calibra = t >= 19.45 && t < 23.78;
+  if (t < 3.62) { car.position.set(mix(-1.2, .6, out(seg(t, 0, 3.6))), 0, 0); car.rotation.set(.035, 0, 0); murcha(1); }
+  else if (t < 15.4) { // instável: o carro vai de um lado pro outro
+    const u = seg(t, 13.45, 15.4); car.position.set(mix(-3, 4, u), 0, Math.sin(t * 5) * .45); car.rotation.set(.035 + Math.sin(t * 5 + 1) * .04, Math.cos(t * 5) * .14, 0); murcha(1);
+  } else { car.position.set(0, 0, 0); car.rotation.set(calibra ? mix(.035, 0, seg(t, 20, 23)) : 0, 0, 0); murcha(calibra ? 1 - io(seg(t, 20.2, 23.0)) : 0); }
+  mot.visible = t >= 19.45 && !fim; car.visible = z != 3;
+  calib.visible = calibra;
+  if (calibra) { mot.position.set(3.7, -.5, 2.3); mot.rotation.y = -Math.PI / 2 - .25; mot.bd.rotation.set(-1.25, 0, 0); mot.be.rotation.set(-.4, 0, .1); mot.cab.rotation.set(.35, 0, 0); }
+  else { mot.position.set(1.0, 0, 3.6); mot.rotation.y = t < 25.45 ? -.5 : -.2; mot.bd.rotation.set(-2.6, 0, .15 + Math.sin(t * 6) * .25); mot.be.rotation.set(-.2, 0, 0); mot.cab.rotation.set(0, 0, Math.sin(t * 3) * .06); }
+  // mangueira do calibrador até o posto
+  mang.forEach((m, i) => { m.visible = calibra; const k = i / (mang.length - 1); m.position.set(mix(-1.5, 2.3, k), mix(1.5, .75, k) - Math.sin(k * Math.PI) * .7, mix(5.25, 2.0, k)); });
+  posto.visible = t >= 19.45 && t < 23.78;
+  if (fim) { const k = back(seg(t, 27.7, 28.2)); mec.visible = true; mec.scale.setScalar(Math.max(.001, k)); mec.bd.rotation.x = -2.7; mec.bd.rotation.z = .25 + Math.sin(t * 7) * .28; mec.cab.rotation.z = Math.sin(t * 3.5) * .06; } else mec.visible = false;
+  faixa.forEach((m, i) => m.position.x = -40 + ((i * 5 - (t >= 13.45 && t < 15.4 ? t * 6 : 0)) % 80 + 80) % 80);
+  // ---- pneu de lado: pressão cai, amassa, mancha de contato cresce
+  const pr = io(seg(t, 4.3, 5.9));
+  rodaG.rotation.z = -t * 2.2;
+  RW.scale.set(mix(1, 1.08, pr), mix(1, .8, pr), 1); RW.position.y = .3 + R * mix(1, .8, pr);
+  mancha.scale.x = mix(1.0, 3.4, pr); mancha.material.emissiveIntensity = t > 6.9 ? .8 + .4 * Math.sin(t * 10) : .5;
+  calor.forEach((m, i) => { const u = ((t * .9 + i / calor.length) % 1); m.visible = t > 6.96 && t < 9.8; m.position.set(200 + (rnd(i) - .5) * 3.2, .45 + u * 1.4, 1.15); m.scale.setScalar(Math.max(.01, 1 - u)); });
+  $('ndl').setAttribute('transform', 'rotate(' + mix(55, -62, io(seg(t, 4.1, 5.4))) + ' 203 196)');
+  // ---- banda em corte: bordas descem, centro fica
+  const gb = seg(t, 10.2, 12.2);
+  tb.forEach((b, i) => { const e = EDGE.includes(i); const k = e ? (i == 0 || i == 6 ? 1 : .55) : 0; const h = mix(1, .3, gb * k); b.scale.y = h; b.position.y = .3 + h / 2 + (1 - h) * 0; b.material.color.copy(K.col(0x2c333c, RED, e ? gb * k * (.75 + .25 * Math.sin(t * 8)) : 0)); });
+  // ---- buraco: a roda cai, entorta e a lateral rasga
+  const rx = t < 16.3 ? mix(-6, 3, seg(t, 15.4, 16.3)) : mix(3, 4.4, out(seg(t, 16.3, 19.4)));
+  const drop = t > 16.0 && t < 16.8 ? Math.sin(seg(t, 16.0, 16.8) * Math.PI) * .55 : 0;
+  HW.position.set(rx, RB - drop + (t > 16.3 && t < 16.9 ? Math.sin(t * 60) * .05 : 0), 200);
+  hwG.rotation.z = -(rx + 6) / RB;
+  const dent = seg(t, 16.5, 17.2); ha.material.color.copy(K.col(0xcfd8e2, 0xff7a6a, dent)); ha.scale.set(1, 1, mix(1, .88, dent));
+  torto.visible = t > 16.96; torto.scale.setScalar(Math.max(.01, back(seg(t, 16.96, 17.3))));
+  rasgo.forEach((m, i) => { m.visible = t > 18.2 + i * .05; m.material.emissiveIntensity = .8 + .4 * Math.sin(t * 9 + i); });
+  pedras.forEach((m, i) => { const u = seg(t, 16.3, 17.1); m.visible = u > 0 && u < 1; m.position.set(3 + (rnd(i) - .5) * 1.6 + (rnd(i + 3) - .5) * u * 3, .2 + Math.sin(u * Math.PI) * (.8 + rnd(i + 7)), 200 + (rnd(i + 9) - .2) * 1.5); });
+  // ---- câmera, rótulos, textos, legenda
+  K.camAt(t, z == 3 && t > 16.3 && t < 16.9 ? .12 : 0); K.cam.updateMatrixWorld();
+  K.ui(t); K.caps(t);
+  if (z == 0 && t < 3.62) K.pin($('pCar'), ...K.wp(ptFR), 0, 95);
+  if (z == 2) { K.pin($('pBo'), -200 + BX[0], 1.0, 1.5, 60, -10); K.pin($('pCe'), -200 + BX[3], 1.6, 1.5, 0, -10); }
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
