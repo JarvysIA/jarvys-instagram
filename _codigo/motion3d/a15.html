@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.lz{left:0;right:0;text-align:center}
+.gg{left:0;right:0;text-align:center}
+.gg .bx{display:inline-block;width:520px;height:380px;border-radius:40px;background:#fff;border:7px solid #0b1b2e;box-shadow:0 14px 0 #0b1b2e;position:relative;overflow:hidden}
+.gg svg{position:absolute;left:0;top:0;width:506px;height:316px}
+.gg small{position:absolute;left:0;right:0;bottom:16px;color:#0b1b2e;font-size:34px;letter-spacing:3px}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D A15: O que acontece se você nunca troca as velas? (31,5 s; AutoPapo 2021, O Mecânico/NGK 2017, Mecânica Online 2016) -->
+<div id="ui">
+  <div class="ov tt" data-a="-1" data-b="3.8" data-fx="fade" style="top:215px">O que acontece se<br>você nunca troca<br>as <b>velas?</b></div>
+  <div class="ov lz" data-a="-1" data-b="3.8" data-fx="fade" style="top:560px;left:auto;right:90px;text-align:right"><svg viewBox="0 0 200 420" width="200" height="420" id="vh"></svg></div>
+
+  <div class="ov tt" data-a="3.85" data-b="6.85" style="top:215px">A vela solta<br>a <b>faísca</b></div>
+  <div class="ov chip pin y" id="pV" data-a="4.3" data-b="6.85" data-fx="pop">⚡ VELA</div>
+  <div class="ov row" data-a="5.5" data-b="6.85" data-fx="pop" style="top:430px"><span class="chip ok">🔥 QUEIMA O COMBUSTÍVEL</span></div>
+
+  <div class="ov tt" data-a="6.88" data-b="11.35" style="top:215px">Com o tempo,<br>a ponta <b>gasta</b></div>
+  <div class="ov gg" data-a="7.2" data-b="11.35" data-fx="pop" style="top:440px"><div class="bx"><svg viewBox="0 0 506 316" id="tip"></svg><small id="gapl">FOLGA NORMAL</small></div></div>
+  <div class="ov row" data-a="8.9" data-b="11.35" data-fx="pop" style="top:830px"><span class="chip bad">⚡ FAÍSCA FRACA</span></div>
+  <div class="ov stamp" data-a="10.6" data-b="11.35" data-fx="stamp" data-rot="-6" style="top:960px"><span style="font-size:92px">FALHOU!</span></div>
+
+  <div class="ov tt m" data-a="11.4" data-b="14.65" style="top:215px">E o carro...</div>
+  <div class="ov row" data-a="11.44" data-b="14.65" style="top:360px"><span class="chip bad">🔑 DEMORA A PEGAR</span></div>
+  <div class="ov row" data-a="12.76" data-b="14.65" style="top:465px"><span class="chip bad">🐢 RENDE MENOS</span></div>
+  <div class="ov row" data-a="13.68" data-b="14.65" style="top:570px"><span class="chip bad">⛽ BEBE MAIS</span></div>
+
+  <div class="ov tt" data-a="14.7" data-b="19.35" style="top:215px">O que sobra vai<br>pro <b>catalisador</b></div>
+  <div class="ov chip pin bad" id="pC" data-a="16.8" data-b="19.35" data-fx="pop">🔥 CATALISADOR</div>
+  <div class="ov stamp" data-a="17.9" data-b="19.35" data-fx="stamp" data-rot="5" style="top:470px"><span style="font-size:80px">Bem mais caro 💸</span></div>
+
+  <div class="ov tt" data-a="19.4" data-b="24.0" style="top:215px">O <b>certo</b></div>
+  <div class="ov row" data-a="20.36" data-b="24.0" style="top:345px"><span class="chip">🔍 CHECAR A CADA 10.000 KM</span></div>
+  <div class="ov row" data-a="22.4" data-b="24.0" style="top:450px"><span class="chip y">📘 TROCAR NO PRAZO DO MANUAL</span></div>
+
+  <div class="ov tt m" data-a="24.05" data-b="25.95" style="top:225px">Manda pra quem<br>esquece das<br><b>velas</b></div>
+  <div class="ov row" data-a="24.4" data-b="25.95" style="top:520px"><span class="chip y">📲 ENVIA ESSE VÍDEO</span></div>
+
+  <div class="ov tt m" data-a="26.0" data-b="28.35" style="top:225px">Quando você<br>trocou as <b>suas?</b></div>
+  <div class="ov row" data-a="26.5" data-b="28.35" style="top:430px"><span class="chip ok">✅ SEI A KM</span><span class="chip bad">❓ NÃO LEMBRO</span></div>
+  <div class="ov row" data-a="27.5" data-b="28.35" style="top:530px"><span class="chip y">💬 COMENTA AÍ 👇</span></div>
+
+  <div class="ov end g" data-a="28.4" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="28.65" data-fx="up" style="top:560px">Dúvida do carro?<br>Pergunta pro Dr. Jarvys.</div>
+  <div class="ov end" data-a="29.1" style="top:705px"><span class="btn">App 100% grátis</span></div>
+  <div class="ov end url" data-a="29.55" data-fx="up" style="top:852px">jarvys.com.br</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 31.5;
+const W0 = [0, 0.2, 0.56, 0.96, 1.24, 1.36, 2.12, 2.267, 2.32, 2.4, 3.44, 3.52, 3.92, 4.2, 4.36, 4.84, 5.04, 5.32, 5.44, 6.48, 6.64, 6.72, 7.28, 7.36, 7.72, 8.44, 8.56, 8.96, 9.28, 9.84, 9.92, 10.133, 10.32, 11.04, 11.467, 11.52, 12.36, 12.68, 13.12, 13.28, 13.6, 14.32, 14.4, 14.48, 15.04, 15.2, 15.68, 15.92, 16.32, 16.4, 17.36, 17.56, 17.92, 18.12, 18.44, 19.04, 19.2, 19.96, 20.36, 20.44, 20.72, 21.92, 22, 22.4, 22.56, 22.84, 22.96, 23.68, 24, 24.12, 24.32, 24.64, 24.88, 25.6, 25.8, 26.08, 26.36, 26.48, 27.12, 27.48];
+const TXT = "Se você nunca troca as velas, olha o que acontece. A vela solta a faísca que queima o combustível. Com o tempo, a ponta gasta, a faísca fica fraca e o motor falha. Demora a pegar, rende menos e bebe mais. E o combustível que sobra pode estragar o catalisador, que custa bem mais caro. O certo: checar a cada 10.000 km e trocar no prazo do manual. Manda pra quem esquece das velas. Quando você trocou as suas? Comenta aí.".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 28.3);
+const $ = id => document.getElementById(id);
+// vela inteira (capa) e ponta da vela em close, em SVG
+$('vh').innerHTML = '<rect x="78" y="10" width="44" height="40" rx="8" fill="#9aa6b2" stroke="#0b1b2e" stroke-width="6"/><rect x="62" y="50" width="76" height="150" rx="22" fill="#ffffff" stroke="#0b1b2e" stroke-width="7"/><rect x="62" y="96" width="76" height="12" fill="#dfe7ef"/><rect x="62" y="124" width="76" height="12" fill="#dfe7ef"/><polygon points="50,200 150,200 162,236 150,272 50,272 38,236" fill="#c2cbd4" stroke="#0b1b2e" stroke-width="7"/><rect x="64" y="272" width="72" height="80" fill="#aab4bf" stroke="#0b1b2e" stroke-width="7"/><path d="M64 290 L136 300 M64 310 L136 320 M64 330 L136 340" stroke="#0b1b2e" stroke-width="5"/><rect x="94" y="352" width="12" height="30" fill="#6b7684"/><path d="M136 352 L136 400 L104 400" fill="none" stroke="#6b7684" stroke-width="12"/><g id="vsp"><path d="M100 382 L90 392 L106 394 L96 404" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round"/></g>';
+$('tip').innerHTML = '<rect x="0" y="0" width="506" height="316" fill="#eef5fb"/><rect x="150" y="-10" width="206" height="96" fill="#aab4bf" stroke="#0b1b2e" stroke-width="6"/><rect x="200" y="86" width="106" height="40" fill="#ffffff" stroke="#0b1b2e" stroke-width="6"/><rect id="ce" x="236" y="126" width="34" height="56" fill="#8f9aa6" stroke="#0b1b2e" stroke-width="5"/><g id="ge"><path d="M330 86 L330 236 L236 236" fill="none" stroke="#0b1b2e" stroke-width="40"/><path d="M330 86 L330 236 L236 236" fill="none" stroke="#8f9aa6" stroke-width="28"/></g><g id="sp"><path d="M253 186 L238 200 L262 204 L246 222" fill="none" stroke="#0a84d6" stroke-width="8" stroke-linejoin="round"/></g><path id="gap" d="M380 182 L380 222" stroke="#e03437" stroke-width="6"/>';
+
+// ================= RUA (origem)
+K.ground(0, 0, 160);
+const faixa = [...Array(14)].map((_, i) => box(2.2, .02, .25, 0xffd21f, -30 + i * 5, .02, 4.4));
+const car = K.carro(); car.position.set(-5, 0, 0);
+const mec = K.pessoa(s, { camisa: 0x0a84d6, calca: 0x14365c, bone: 0x0b1b2e }); mec.position.set(3.4, 0, 2.8); mec.rotation.y = .35;
+const velaM = grp(0, -1.45, 0, mec.bd);
+cyl(.16, .16, .55, 0xffffff, 0, 0, -.1, velaM, 8).rotation.x = Math.PI / 2; cyl(.2, .2, .2, 0xaab4bf, 0, 0, .25, velaM, 6).rotation.x = Math.PI / 2;
+const dono = K.pessoa(s, { camisa: 0xff8a3d }); dono.position.set(6.8, 0, 3.2); dono.rotation.y = -.5;
+
+// ================= MOTOR EM CORTE (x = 200), visto de frente
+K.ground(200, 0, 60, 0x0f2440);
+const E = grp(200, .4, 0);
+const metal = M(0x8f9aa6);
+box(8.4, 1.7, 2, 0x4a5563, 0, .85, 0, E);
+const bloco = box(8.4, 5.4, 2, metal, 0, 4.4, 0, E);
+box(8.8, .5, 2.2, 0x6b7684, 0, 7.35, 0, E);
+const XS = [-2.5, 0, 2.5];
+XS.forEach(x => box(1.9, 4.2, .1, 0x1c2733, x, 4.9, 1.02, E));
+const pist = XS.map(x => box(1.6, 1.1, .3, 0xd9e1ea, x, 5, 1.15, E));
+const biela = XS.map(x => box(.32, 2, .2, 0xaab4bf, x, 3.4, 1.22, E));
+const vira = cyl(.35, .35, 8, 0x6b7684, 0, 2.2, 1.22, E, 10); vira.rotation.z = Math.PI / 2;
+// velas em cima de cada cilindro
+const velas = XS.map(x => { const g = grp(x, 7.6, 1.05, E); cyl(.32, .32, 1.3, 0xffffff, 0, .95, 0, g, 8); cyl(.42, .42, .4, 0xc2cbd4, 0, .2, 0, g, 6); cyl(.16, .16, .5, 0x9aa6b2, 0, 1.8, 0, g, 8); box(.1, .5, .1, 0x6b7684, 0, -.55, 0, g); return g; });
+const fx = XS.map(x => { const m = box(.5, .5, .2, M(0x7fd8ff, { emissive: 0x38bdf8, emissiveIntensity: 2 }), x, 6.75, 1.25, E); m.castShadow = false; return m; });
+const fogo = XS.map(x => { const m = box(1.6, .9, .14, M(0xff8a3d, { emissive: 0xff6a00, emissiveIntensity: 1.4, transparent: true, opacity: .85 }), x, 6.4, 1.2, E); m.castShadow = false; return m; });
+// escapamento e catalisador à direita
+const cano = M(0x6b7684);
+box(4.2, .7, .7, cano, 6.3, 6.4, 1.05, E); box(.7, 3.2, .7, cano, 8.4, 4.8, 1.05, E); box(5, .7, .7, cano, 13.5, 3.2, 1.05, E);
+const catM = M(0x9aa6b2, { emissive: 0x000000 });
+const cat = box(3.2, 1.8, 1.6, catM, 11.6, 3.2, 1.05, E);
+const favo = [...Array(10)].map((_, i) => box(.12, 1.4, .1, 0x5d6670, 10.3 + i * .29, 3.2, 1.87, E));
+const gotas = [...Array(14)].map(() => { const m = box(.3, .3, .3, M(0xffd21f, { emissive: 0xffc400, emissiveIntensity: .8 }), 0, 0, 1.6, E); m.castShadow = false; return m; });
+const pathG = u => { const p = [[0, 6.4], [8.4, 6.4], [8.4, 3.2], [11.6, 3.2]]; const L = [8.4, 3.2, 3.2], tot = 14.8; let d = u * tot; for (let i = 0; i < 3; i++) { if (d <= L[i]) { const a = p[i], b = p[i + 1], k = d / L[i]; return [mix(a[0], b[0], k), mix(a[1], b[1], k)]; } d -= L[i]; } return p[3]; };
+const fumo = [...Array(8)].map(() => { const m = box(.6, .6, .6, M(0x5d6670, { transparent: true, opacity: .5 }), 0, 0, 1.4, E); m.castShadow = false; return m; });
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [6.4, 7.5, 30], l: [2.6, 3.4, 0] }, { t: 3.8, p: [7.4, 7.2, 27.5], l: [3.2, 3.4, 0], e: 'lin' },
+  { t: 3.8, p: [201.2, 6.6, 38], l: [200, 6.4, 0] }, { t: 6.85, p: [200.6, 6.6, 34], l: [200, 6.4, 0], e: 'lin' },
+  { t: 6.85, p: [199.4, 5.4, 52], l: [200, 3.2, 0] }, { t: 11.35, p: [199.8, 5.4, 49], l: [200, 3.2, 0], e: 'lin' },
+  { t: 11.35, p: [199.2, 7.4, 42], l: [200, 7.2, 0] }, { t: 14.65, p: [199.8, 7.4, 38], l: [200, 7.2, 0], e: 'lin' },
+  { t: 14.65, p: [207.5, 6.0, 40], l: [208, 4.2, 0] }, { t: 19.35, p: [209.5, 5.6, 35], l: [210, 4.0, 0], e: 'lin' },
+  { t: 19.35, p: [10.5, 7.0, 24], l: [2.6, 3.0, 1] }, { t: 24.0, p: [9.4, 6.6, 21.5], l: [2.6, 2.9, 1], e: 'lin' },
+  { t: 24.0, p: [-2.5, 6.8, 23], l: [1.6, 2.8, 1] }, { t: 25.95, p: [-2, 6.5, 21], l: [1.6, 2.8, 1], e: 'lin' },
+  { t: 25.95, p: [7, 6.6, 25], l: [1.6, 2.6, 1.2] }, { t: 28.4, p: [6.4, 6.3, 23.5], l: [1.8, 2.4, 1.4], e: 'lin' },
+  { t: 28.4, p: [12.5, 9, 29], l: [.9, 3.3, 0] }, { t: 31.6, p: [11.2, 8.5, 26.5], l: [.9, 3.3, 0], e: 'lin' },
+]);
+
+window.setT = t => {
+  const z = (t >= 3.8 && t < 19.35) ? 1 : 0;
+  K.fundo(z == 1 ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(z == 1 ? 200 : 0, 0);
+  // ---- rua
+  const parado = t >= 19.35, fim = t >= 28.4;
+  if (!parado) { const tr = t < 3.8 && Math.floor(t * 14) % 2 == 0 ? .04 : 0; car.position.set(mix(-2.5, 1.2, out(seg(t, 0, 3.8))), tr, 0); car.rotation.y = 0; car.hood(0); }
+  else { car.position.set(-.6, 0, -.4); car.rotation.y = -.25; car.hood(fim ? 0 : 1); }
+  mec.visible = parado; dono.visible = parado && !fim;
+  velaM.visible = parado && !fim;
+  if (!fim) { mec.scale.setScalar(1); mec.rotation.y = .35; mec.bd.rotation.set(-1.5 + Math.sin(t * 2.4) * .1, 0, 0); mec.be.rotation.set(-.2, 0, -.1); mec.cab.rotation.set(0, Math.sin(t * 1.5) * .15, 0); dono.bd.rotation.set(-.2, 0, .1); dono.cab.rotation.set(0, -.3 + Math.sin(t * 2) * .1, 0); }
+  else { const k = back(seg(t, 28.4, 28.9)); mec.scale.setScalar(Math.max(.001, k)); mec.rotation.y = .3; mec.bd.rotation.x = -2.7; mec.bd.rotation.z = .25 + Math.sin(t * 7) * .28; mec.cab.rotation.z = Math.sin(t * 3.5) * .06; }
+  // ---- capa: faísca piscando
+  const vs = $('vsp'); if (vs) vs.style.opacity = Math.floor(t * 6) % 2 == 0 ? 1 : .15;
+  // ---- close da ponta: folga aumenta e a faísca enfraquece
+  const gk = io(seg(t, 7.7, 8.6));
+  $('ge').setAttribute('transform', 'translate(0 ' + (gk * 34) + ')');
+  $('gap').setAttribute('d', 'M380 182 L380 ' + (222 + gk * 34));
+  $('ce').setAttribute('height', 56 - gk * 14);
+  const spOn = gk < .5 ? Math.floor(t * 6) % 2 == 0 : Math.floor(t * 6) % 5 == 0;
+  $('sp').style.opacity = spOn ? (gk < .5 ? 1 : .35) : 0;
+  $('gapl').textContent = gk < .5 ? 'FOLGA NORMAL' : 'FOLGA MAIOR';
+  $('gapl').style.color = gk < .5 ? '#0b1b2e' : '#e03437';
+  // ---- motor
+  const fraco = seg(t, 8.8, 9.6), treme = t > 9.6 && t < 14.65 ? 1 : 0;
+  const ang = t * 9 + (treme ? Math.sin(t * 23) * .25 : 0);
+  pist.forEach((p, i) => { const ph = ang + i * 2.09, y = 5.25 + Math.sin(ph) * .75; p.position.y = y; const top = y - .55, bot = 2.2 + Math.cos(ph) * .3; biela[i].position.y = (top + bot) / 2; biela[i].scale.y = Math.max(.2, (top - bot) / 2);
+    const noTopo = Math.sin(ph) > .82; const falha = fraco > .5 && (i == 1 || (i == 2 && Math.floor(t * 3) % 2 == 0));
+    fx[i].visible = noTopo && !falha && z == 1; fx[i].scale.setScalar(mix(1, .45, fraco));
+    fogo[i].visible = noTopo && !falha && z == 1; fogo[i].material.opacity = mix(.85, .4, fraco); });
+  vira.rotation.x = ang;
+  E.position.x = 200 + (treme ? Math.sin(t * 31) * .05 : 0);
+  // combustível que sobra indo pro catalisador
+  gotas.forEach((m, i) => { const u = ((t * .35 + i / gotas.length) % 1); const [x, y] = pathG(u); m.position.set(x, y, 1.6); m.visible = t > 14.9 && t < 19.35; });
+  const heat = seg(t, 16.0, 17.6) * (.8 + .2 * Math.sin(t * 9));
+  catM.color.copy(K.col(0x9aa6b2, 0xe0402a, heat)); catM.emissive.copy(K.col(0x000000, 0x7a1400, heat));
+  favo.forEach(m => m.material.color.copy(K.col(0x5d6670, 0xffa040, heat)));
+  fumo.forEach((m, i) => { const u = ((t * .6 + i / fumo.length) % 1); m.visible = t > 17.0 && t < 19.35; m.position.set(16 + u * 2, 3.4 + u * 2.4, 1.2); m.scale.setScalar(.6 + u * 1.2); m.material.opacity = .55 * (1 - u); });
+  faixa.forEach((m, i) => m.position.x = -30 + i * 5);
+  // ---- câmera, rótulos, textos, legenda
+  K.camAt(t, z == 1 && t > 10.6 && t < 11.35 ? .08 : 0); K.cam.updateMatrixWorld();
+  K.ui(t); K.caps(t);
+  if (z == 1) { K.pin($('pV'), 202.5, .4 + 9.0, 1.05, 150, 0); K.pin($('pC'), 211.6, .4 + 4.4, 1.05, 0, -120); }
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
