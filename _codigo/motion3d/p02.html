@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.tt.h{font-size:108px}
+.lb{position:absolute;opacity:0}
+.toc{position:absolute;opacity:0;font-size:92px;color:#ffd21f;-webkit-text-stroke:14px #0b1b2e;paint-order:stroke fill;letter-spacing:-2px}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D P02 (série "Por dentro do carro", com o Dr. Jarvys de blocos): Motor batendo pino? (30,5 s; AutoPapo/Boris Feldman 2019 e 2020, Vrum 20/03/2026, O Mecânico 2025) -->
+<div id="ui">
+  <div class="ov tt h" data-a="-1" data-b="3.95" data-fx="fade" style="top:262px">Motor batendo<br><b>pino?</b></div>
+  <div class="ov row" data-a="-1" data-b="3.95" data-fx="fade" style="top:516px"><span class="chip y s">🔧 POR DENTRO DO CARRO</span></div>
+  <div class="ov row" data-a="2.75" data-b="3.95" style="top:625px"><span class="chip">🔊 É A BATIDA DE PINO</span></div>
+
+  <div class="ov tt m" data-a="4.0" data-b="7.6" style="top:215px">Lá dentro<br>do <b>cilindro</b></div>
+  <div class="ov row" data-a="6.45" data-b="7.6" style="top:412px"><span class="chip ok">✅ QUEIMA COM A FAÍSCA DA VELA</span></div>
+
+  <div class="ov tt m" data-a="7.62" data-b="12.4" style="top:215px">Explode <b>antes</b>,<br>fora de hora</div>
+  <div class="ov row" data-a="9.0" data-b="10.9" style="top:412px"><span class="chip y">🔥 ANTES DA FAÍSCA</span></div>
+  <div class="ov row" data-a="10.95" data-b="12.4" style="top:412px"><span class="chip bad">❌ DUAS QUEIMAS SE CHOCAM</span></div>
+
+  <div class="ov tt m" data-a="12.42" data-b="15.5" style="top:215px">Mais na <b>subida</b><br>e na <b>acelerada</b></div>
+
+  <div class="ov tt" data-a="15.52" data-b="19.2" style="top:215px">Os <b>suspeitos</b></div>
+  <div class="ov row" data-a="16.8" data-b="19.2" style="top:345px"><span class="chip y">⛽ COMBUSTÍVEL RUIM</span></div>
+  <div class="ov row" data-a="18.0" data-b="19.2" style="top:460px"><span class="chip">⚫ CARVÃO ACUMULADO</span></div>
+
+  <div class="ov tt m" data-a="19.22" data-b="21.4" style="top:215px">Alivia<br>o <b>pé</b></div>
+  <div class="ov row" data-a="19.6" data-b="21.4" style="top:412px"><span class="chip ok">✅ TIRA O PÉ DO FUNDO</span></div>
+  <div class="ov row" data-a="20.4" data-b="21.4" style="top:525px"><span class="chip ok">⛽ POSTO DE CONFIANÇA</span></div>
+
+  <div class="ov tt m" data-a="21.42" data-b="24.9" style="top:215px">Não <b>parou</b>?</div>
+  <div class="ov stamp" data-a="22.4" data-b="24.9" data-fx="stamp" data-rot="-6" style="top:350px"><span>OFICINA!</span></div>
+  <div class="ov row" data-a="23.5" data-b="24.9" style="top:540px"><span class="chip bad">⚠️ PODE ESTRAGAR O MOTOR</span></div>
+
+  <div class="ov tt m" data-a="24.92" data-b="26.95" style="top:262px">Já ouviu<br><b>esse barulho?</b></div>
+  <div class="ov row" data-a="25.5" data-b="26.95" style="top:470px"><span class="chip">📲 MANDA PRA QUEM DIRIGE</span></div>
+  <div class="ov row" data-a="26.25" data-b="26.95" style="top:585px"><span class="chip y">💬 COMENTA AÍ: JÁ OU NUNCA</span></div>
+
+  <div class="ov end g" data-a="26.97" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="27.2" data-fx="up" style="top:552px">Seu carro por dentro,<br>toda semana.</div>
+  <div class="ov end" data-a="27.5" style="top:690px"><span class="btn">Segue @jarvys.ia</span></div>
+  <div class="ov end url" data-a="28.0" data-fx="up" style="top:845px;font-size:48px">App 100% grátis · jarvys.com.br</div>
+
+  <span class="lb chip s" id="lVel">VELA</span><span class="lb chip s" id="lPis">PISTÃO</span><span class="lb chip y s" id="lFai">FAÍSCA</span>
+  <span class="lb chip bad s" id="lQue">PONTO QUENTE</span><span class="lb chip s" id="lCar">CARVÃO</span>
+  <div class="toc" id="t1">TOC</div><div class="toc" id="t2">TOC</div><div class="toc" id="t3">TOC!</div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 30.5;
+const W0 = [0,0.32,0.72,1,1.24,1.52,1.76,2.4,2.92,3.08,3.84,4.08,4.6,4.76,5.08,5.28,5.6,5.96,6.04,6.16,6.56,6.72,7.44,7.68,7.84,8.16,8.48,8.92,9.36,9.6,9.8,10.28,10.4,10.56,10.88,11.2,11.36,12.24,12.68,12.96,13.16,13.64,13.72,13.84,14.4,15.28,15.48,16.44,17.04,17.44,17.64,17.92,18.96,19.36,19.6,19.84,20,20.24,20.48,21.12,21.28,22,22.96,23.2,23.28,23.64,23.88,24.56,24.72,24.987,25.12,25.92,26.28,26.613,26.72,26.96,27.16];
+const TXT = "Esse toc toc no motor tem nome: batida de pino! Lá dentro, a mistura só devia queimar com a faísca da vela. Mas às vezes ela explode antes, fora de hora, e as duas queimas se chocam. Aparece mais na subida e na acelerada forte. Os suspeitos: combustível ruim e carvão acumulado. Alivia o pé e troca de posto. Não parou? Oficina, antes de estragar o motor. Já ouviu esse barulho? Comenta aí e segue o Jarvys!".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 28.2);
+const $ = id => document.getElementById(id);
+const pul = (t, a, d, r = .14, f = .18) => Math.max(0, Math.min(seg(t, a, a + r), 1 - seg(t, a + d, a + d + f)));
+const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+const rx = m => { m.rotation.x = Math.PI / 2; return m; };
+const TAU = Math.PI * 2;
+
+// ================= ZONA A (origem): capa, pergunta e fecho
+K.ground(0, 0, 90, 0xe9eef3);
+const car = K.carro(s); car.position.set(-1.6, 0, -1.2); car.rotation.y = .5; car.hood(1);
+const dr = K.drj(s);
+
+// ================= ZONA B (x = 200): um cilindro em corte, visto de frente
+K.ground(200, 0, 70, 0x0f2440);
+const E = grp(200, 0, 0);
+const mMet = M(0x8f9aa6, { emissive: 0xb3261e, emissiveIntensity: 0 });
+box(1.0, 7.0, 1.6, mMet, -2.35, 5.0, 0, E); box(1.0, 7.0, 1.6, mMet, 2.35, 5.0, 0, E);          // paredes do cilindro
+box(6.0, 1.3, 1.6, 0x6b7684, 0, 9.05, 0, E);                                                  // cabeçote
+box(3.7, 7.0, .2, 0x1c2733, 0, 5.0, -.75, E).castShadow = false;                               // fundo da câmara
+box(6.6, 1.6, 2.2, 0x55626f, 0, .8, -.3, E);                                                  // cárter
+// válvulas (admissão à esquerda, escape à direita)
+[-1.15, 1.15].forEach((x, i) => { box(.22, 1.4, .3, 0xc2cbd4, x, 9.0, .3, E); const v = box(1.0, .18, .3, 0xc2cbd4, x, 8.3, .3, E); v.rotation.z = i ? -.12 : .12; });
+// vela no meio
+const vela = grp(0, 9.7, .3, E); cyl(.32, .32, 1.4, 0xffffff, 0, .55, 0, vela, 8); cyl(.42, .42, .45, 0xaab4bf, 0, -.2, 0, vela, 6); box(.12, .35, .12, 0x6b7684, 0, -.55, 0, vela);
+const faisca = box(.5, .5, .3, M(0xffffff, { emissive: 0xfff3a0, emissiveIntensity: 2 }), 0, 8.55, .45, E); faisca.castShadow = false;
+// pistão, biela e virabrequim
+const pis = grp(0, 0, 0, E); const mPis = M(0xd5dde6, { emissive: 0xff5a1f, emissiveIntensity: 0 });
+box(3.6, 1.7, 1.3, mPis, 0, 0, 0, pis); [.45, .15].forEach(y => box(3.62, .1, 1.32, 0x55626f, 0, y, 0, pis));
+const carv = [...Array(7)].map((_, i) => box(.42 + rnd(i) * .2, .2, .5, 0x16181b, -1.3 + i * .43, .92, .2 + rnd(i + 3) * .2, pis));
+const carvH = [...Array(4)].map((_, i) => box(.45, .2, .5, 0x16181b, i < 2 ? -1.6 + i * .4 : 1.2 + (i - 2) * .4, 8.3, .3, E));
+const biela = box(.5, 3.6, .5, 0xaab4bf, 0, 0, .25, E);
+const vb = grp(0, 2.2, .4, E); rx(cyl(1.0, 1.0, .5, 0x6b7684, 0, 0, 0, vb, 18)); const mo = box(.45, .45, .7, 0xffd21f, 0, 1.0, 0, vb);
+const R = 1.0, L = 3.6;
+// as duas frentes de chama (discos no plano XY, atrás das paredes)
+const fl = c => { const m = rx(cyl(1, 1, .1, M(c, { emissive: c, emissiveIntensity: 1.3, transparent: true, opacity: .92 }), 0, 0, -.2, E, 24)); m.castShadow = false; m.visible = false; return m; };
+const f1 = fl(0xffa21f), f2 = fl(0xff3b30);
+const quente = box(.4, .4, .3, M(0xff3b30, { emissive: 0xff3b30, emissiveIntensity: 0 }), 1.7, 8.25, .2, E);
+const flash = box(3.6, 1.4, .2, M(0xffffff, { emissive: 0xffffff, emissiveIntensity: 3, transparent: true, opacity: 0 }), 0, 7.6, .1, E); flash.castShadow = false;
+// combustível ruim entrando pela admissão
+const sujo = [...Array(10)].map(() => { const m = box(.2, .2, .2, M(0x7a5a24, { emissive: 0x3a2a0c, emissiveIntensity: .5 }), 0, 0, .3, E); m.castShadow = false; m.visible = false; return m; });
+
+// ================= ZONA C (x = -200): carro subindo a ladeira
+K.ground(-200, 0, 120, 0xdfe7ee);
+const rampa = grp(-200, 0, 0); rampa.rotation.z = .2;
+box(40, .6, 7, 0x5d6672, 10, -.3, 0, rampa); for (let i = 0; i < 9; i++) box(1.6, .05, .25, 0xffffff, -4 + i * 4.4, .02, 0, rampa);
+const car2 = K.carro(rampa); const dr2 = K.drj(s); dr2.position.set(-199.2, 0, 3.4); dr2.rotation.y = .45; dr2.scale.setScalar(.85);
+
+// ================= ZONA D (z = 200): pé no acelerador, galão de combustível bom
+K.ground(0, 200, 70, 0xe9eef3);
+const D = grp(0, 0, 200);
+const pedG = grp(-.1, 6.0, 0, D); box(.9, .4, .9, 0x6b7684, 0, .1, 0, pedG);
+const pedP = grp(0, 0, 0, pedG); box(.36, 3.6, .4, 0x55626f, 0, -1.8, 0, pedP); const padA = grp(-.1, -3.7, 0, pedP); padA.rotation.z = .9; box(1.3, .35, 1.5, 0x161b22, 0, 0, 0, padA);
+const sapA = grp(0, 0, 0, pedG); box(1.9, .22, 1.1, 0xffffff, .25, .11, 0, sapA); box(1.9, .62, 1.05, 0xe0473c, .25, .52, 0, sapA); box(.7, .5, 1.0, 0xe0473c, -.35, 1.0, 0, sapA); box(.75, 3.8, .85, 0x2f5f9e, -.35, 3.0, 0, sapA);
+const gal = K.galao(D, 0x12a35a); gal.position.set(4.6, 0, -.6);
+const dr3 = K.drj(D); dr3.position.set(2.7, 0, 1.4); dr3.rotation.y = -.3;
+
+// ---------- motor: ângulo do virabrequim (somado quadro a quadro) e intensidade das chamas
+const rpm = t => t < 8.8 ? 1.05 : t < 12.4 ? (t < 11.6 ? .12 : .9) : t < 19.2 ? 1.25 : 1.4;     // voltas por segundo
+const NT = Math.ceil(DUR * 60) + 2, aC = new Float32Array(NT); for (let i = 1; i < NT; i++) aC[i] = aC[i - 1] + TAU * rpm(i / 60) / 60;
+const tab = t => { const x = Math.max(0, Math.min(NT - 2, t * 60)), i = Math.floor(x); return mix(aC[i], aC[i + 1], x - i); };
+const crank = (t, off) => { const a = tab(t) - (off || 0); const px = R * Math.sin(a), py = R * Math.cos(a); const h = py + Math.sqrt(L * L - px * px); return { a, px, py, top: 2.2 + h + 1.15 }; };
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [6.5, 7.6, 33], l: [-.2, 2.4, 0] }, { t: 3.95, p: [5.6, 7.2, 30.5], l: [-.2, 2.4, 0], e: 'lin' },
+  { t: 3.95, p: [201.5, 6.4, 50], l: [200.6, 5.6, 0] }, { t: 7.6, p: [201, 6.3, 47], l: [200.6, 5.6, 0], e: 'lin' },
+  { t: 7.6, p: [199.4, 6.6, 46], l: [200.6, 5.8, 0] }, { t: 12.4, p: [200.2, 7.0, 39], l: [200.6, 6.2, 0], e: 'lin' },
+  { t: 12.4, p: [-190.5, 8.5, 40], l: [-195.2, 2.8, 0] }, { t: 15.5, p: [-191, 8.2, 37], l: [-195.2, 2.8, 0], e: 'lin' },
+  { t: 15.5, p: [201.6, 6.4, 49], l: [200.6, 5.6, 0] }, { t: 19.2, p: [200.8, 6.4, 45], l: [200.6, 5.7, 0], e: 'lin' },
+  { t: 19.2, p: [3.2, 5.4, 231], l: [1.6, 3.3, 200] }, { t: 21.4, p: [2.8, 5.2, 229], l: [1.6, 3.3, 200], e: 'lin' },
+  { t: 21.4, p: [199.4, 6.4, 49], l: [200.6, 5.6, 0] }, { t: 24.9, p: [200.4, 6.2, 45], l: [200.6, 5.6, 0], e: 'lin' },
+  { t: 24.9, p: [6.0, 7.4, 32], l: [-.2, 2.4, 0] }, { t: 26.95, p: [5.4, 7.2, 30], l: [-.2, 2.4, 0], e: 'lin' },
+  { t: 26.95, p: [0, 5.6, 36], l: [0, 4.3, 0] }, { t: 30.6, p: [0, 5.4, 33.5], l: [0, 4.2, 0], e: 'lin' },
+]);
+const lbs = [[$('lVel'), 4.5, 7.6, () => [200 + 2.2, 10.8, 0]], [$('lPis'), 5.2, 7.6, () => [200 - 3.6, 4.6, 0]], [$('lFai'), 6.3, 7.6, () => [200 + 1.9, 8.0, 0]],
+  [$('lQue'), 9.0, 11.0, () => [200 + 2.0, 8.9, 0]], [$('lCar'), 18.1, 19.2, () => [200 - 4.2, 7.0, 0]]];
+const tocs = [[$('t1'), [.72, 2.3, 13.0, 14.6], [180, 470, 160, 680]], [$('t2'), [1.12, 3.0, 13.8], [700, 650, 560]], [$('t3'), [11.55], [600]]];
+const tocY = [[690, 640, 640, 600], [760, 700, 700], [520]];
+
+window.setT = t => {
+  const zb = (t >= 3.95 && t < 12.4) || (t >= 15.5 && t < 19.2) || (t >= 21.4 && t < 24.9);
+  const zc = t >= 12.4 && t < 15.5, zd = t >= 19.2 && t < 21.4, za = !zb && !zc && !zd;
+  K.fundo(zb ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(zb ? 200 : zc ? -200 : 0, zd ? 200 : 0);
+  // bate-pino: momentos de choque das duas chamas
+  const knocks = [.72, 1.12, 2.3, 3.0];
+  let tr = 0;
+  if (t < 3.95 || (t >= 24.9 && t < 26.95)) tr = .06 * Math.max(...knocks.map(k => pul(t, k, .05, .02, .2)));
+  K.camAt(t, tr); K.cam.updateMatrixWorld();
+  // ---- zona A
+  const fim = t >= 26.95;
+  car.visible = za && !fim; dr.visible = !zc && !zd;
+  if (za && !fim) {
+    const sh = Math.max(...knocks.map(k => pul(t, k, .05, .02, .2)));
+    car.position.y = sh * .06 * Math.sin(t * 90);
+    dr.position.set(3.0, 0, 2.2); dr.rotation.y = -.5; dr.scale.setScalar(.95);
+    const sus = t < 24.9 ? .6 + .3 * Math.sin(t * 7) : .35;
+    dr.fala(sus); dr.cab.rotation.set(0, -.3, Math.sin(t * 4) * .06);
+    if (t < 24.9) { dr.be.rotation.set(0, 0, -2.6); dr.bd.rotation.set(0, 0, 2.6 - Math.sin(t * 6) * .15); dr.position.y = .1 * Math.abs(Math.sin(t * 8)); }
+    else { dr.be.rotation.set(0, 0, -2.3 + Math.sin(t * 6) * .1); dr.bd.rotation.set(0, 0, 0); dr.position.y = 0; }
+  }
+  if (fim) {
+    dr.position.set(0, 0, 0); dr.rotation.y = 0; dr.scale.setScalar(Math.max(.001, .9 * back(seg(t, 26.95, 27.4))));
+    dr.fala(.12); dr.be.rotation.set(0, 0, 0); dr.bd.rotation.set(0, 0, 2.5 + Math.sin(t * 7) * .32); dr.cab.rotation.set(0, 0, Math.sin(t * 3.5) * .08); dr.position.y = .1 * Math.abs(Math.sin(t * 5));
+  }
+  // ---- zona B: o cilindro
+  if (zb) {
+    const c = crank(t), top = c.top;
+    pis.position.set(0, top - .85, 0);
+    const pinY = top - 1.15, cx = c.px, cy = 2.2 + c.py;
+    biela.position.set(cx / 2, (pinY + cy) / 2, .25); biela.rotation.z = Math.atan2(cx, pinY - cy); biela.scale.y = Math.hypot(cx, pinY - cy) / 3.6;
+    vb.rotation.z = -c.a;
+    // fase: 0 no ponto morto superior de cada volta; a queima acontece em voltas alternadas
+    const turns = c.a / TAU, ph = turns - Math.round(turns), even = Math.round(turns) % 2 == 0;
+    const modo = t < 7.6 ? 'normal' : t < 12.4 ? 'lento' : 'bate';
+    let k1 = 0, k2 = 0, sp = 0, fx = 0, hot = 0;
+    if (modo == 'normal' || modo == 'bate') {
+      if (even && ph > -.02 && ph < .3) { sp = ph < .05 ? 1 : 0; k1 = seg(ph, 0, .14) * (1 - seg(ph, .2, .3)); }
+      if (modo == 'bate' && even && ph > -.1 && ph < .3) { k2 = seg(ph, -.1, .05) * (1 - seg(ph, .2, .3)); fx = pul(ph, .05, .03, .01, .08); hot = 1; }
+    } else {
+      // câmera lenta: o ponto quente acende antes da faísca e as duas chamas se encontram no TOC
+      hot = seg(t, 8.6, 9.0);
+      k2 = seg(t, 9.1, 11.4) * (1 - seg(t, 11.9, 12.3)); sp = t >= 10.5 && t < 10.7 ? 1 : 0; k1 = seg(t, 10.5, 11.4) * (1 - seg(t, 11.9, 12.3));
+      fx = pul(t, 11.45, .12, .04, .35);
+      if (t < 8.8) { k1 = 0; k2 = 0; sp = 0; if (even && ph > -.02 && ph < .3) { sp = ph < .05 ? 1 : 0; k1 = seg(ph, 0, .14) * (1 - seg(ph, .2, .3)); } }
+    }
+    const camY = top + .05, chH = 8.4 - camY; // altura livre da câmara
+    f1.visible = k1 > .01; f1.position.set(0, 8.4, -.2); f1.scale.set(Math.max(.01, k1 * 1.75), 1, Math.max(.01, k1 * Math.min(1.25, Math.max(.3, chH))));
+    f2.visible = k2 > .01; f2.position.set(1.5, 8.3, -.15); f2.scale.set(Math.max(.01, k2 * 1.3), 1, Math.max(.01, k2 * Math.min(1.25, Math.max(.3, chH))));
+    faisca.visible = sp > 0; faisca.rotation.z = t * 30;
+    quente.material.emissiveIntensity = hot * (1.2 + .6 * Math.sin(t * 20)); quente.visible = modo != 'normal';
+    flash.material.opacity = fx * .9; flash.position.y = (camY + 8.4) / 2; flash.scale.y = Math.max(.2, chH / 1.4);
+    // carvão no pistão e no cabeçote (cena dos suspeitos em diante)
+    const kc = t >= 15.5 ? back(seg(t, 18.0, 18.5)) : 0;
+    carv.forEach((m, i) => { const v = Math.max(.001, Math.min(1.2, back(seg(t, 18.0 + i * .05, 18.4 + i * .05)))); m.scale.setScalar(t >= 15.5 && t < 19.2 || t >= 21.4 ? (t >= 21.4 ? 1 : v) : .001); m.visible = (t >= 18 && t < 19.2) || t >= 21.4; });
+    carvH.forEach(m => { m.visible = (t >= 18.1 && t < 19.2) || t >= 21.4; m.scale.setScalar(Math.max(.001, t >= 21.4 ? 1 : kc)); });
+    // combustível ruim
+    const ks = t >= 16.7 && t < 19.2;
+    sujo.forEach((m, i) => { const u = (t * .9 + i / 10) % 1; m.visible = ks; m.position.set(-1.15 + u * .6 + Math.sin(i * 3) * .2, 8.1 - u * 1.4, .35); });
+    // aquecimento no fim
+    const kh = t >= 21.4 ? seg(t, 21.6, 23.6) : 0;
+    mPis.emissiveIntensity = kh * .7; mMet.emissiveIntensity = kh * .35;
+    // tremor do motor a cada choque
+    E.position.x = 200 + (fx > .05 ? Math.sin(t * 90) * .06 : 0);
+    // mascote ao lado
+    dr.position.set(204.6, 0, 2.4); dr.rotation.y = -.35; dr.scale.setScalar(.85); dr.position.y = .05 * Math.abs(Math.sin(t * 5));
+    let be = -2.3, bd = 0, boca = .15, cy2 = .2;
+    if (t < 7.6) { be = -2.5; boca = .3; }
+    else if (t < 12.4) { be = t > 11.4 ? -2.6 : -2.4; bd = t > 11.4 ? 2.6 : 0; boca = t > 11.4 ? .9 : .4; cy2 = .1; }
+    else if (t < 19.2) { be = -2.5; bd = t >= 18 ? .6 : 0; boca = .35; cy2 = Math.sin(t * 3) * .2; }
+    else { be = -2.6; bd = 2.6; boca = .7; cy2 = .15; }
+    dr.be.rotation.set(0, 0, be + Math.sin(t * 6) * .06); dr.bd.rotation.set(0, 0, bd); dr.fala(boca); dr.cab.rotation.set(0, cy2, 0);
+  }
+  // ---- zona C: subida
+  if (zc) {
+    const u = seg(t, 12.4, 15.5), sh = Math.max(pul(t, 13.0, .05, .02, .2), pul(t, 13.8, .05, .02, .2), pul(t, 14.6, .05, .02, .2));
+    car2.position.set(3.2 + u * 2.6, .02 + sh * .08 * Math.sin(t * 90), 0);
+    dr2.fala(.6 + .3 * Math.sin(t * 7)); dr2.be.rotation.set(0, 0, -2.5); dr2.bd.rotation.set(0, 0, 2.5); dr2.cab.rotation.set(0, -.2, 0);
+    dr2.position.y = .08 * Math.abs(Math.sin(t * 8));
+  }
+  // ---- zona D: alivia o pé
+  if (zd) {
+    const lift = seg(t, 19.45, 19.9), th = .32 * (1 - io(lift));
+    pedP.rotation.z = th;
+    const px = -.1 * Math.cos(th) + 3.7 * Math.sin(th), py = -.1 * Math.sin(th) - 3.7 * Math.cos(th), nx = -Math.sin(.9 + th), ny = Math.cos(.9 + th), d = .24 + io(lift) * 1.0;
+    sapA.rotation.z = .9 + th; sapA.position.set(px + nx * d, py + ny * d, 0);
+    gal.scale.setScalar(Math.max(.001, back(seg(t, 20.35, 20.7))));
+    dr3.fala(.25); dr3.be.rotation.set(0, 0, t >= 20.4 ? -2.6 : -.3); dr3.bd.rotation.set(0, 0, .3); dr3.cab.rotation.set(0, .3, 0); dr3.position.y = .06 * Math.abs(Math.sin(t * 5));
+  }
+  // TOC TOC por cima
+  tocs.forEach(([e, ts, xs], j) => { let o = 0, x = 0, y = 0; ts.forEach((t0, i) => { const a = t - t0; if (a >= 0 && a < .7) { o = 1 - seg(a, .45, .7); x = xs[i]; y = tocY[j][i] - a * 60; e.style.transform = `scale(${mix(.5, 1, back(seg(a, 0, .2)))}) rotate(${j % 2 ? 8 : -8}deg)`; } }); e.style.opacity = o; e.style.left = x + 'px'; e.style.top = y + 'px'; });
+  lbs.forEach(([e, a, b, f]) => { const v = zb && t >= a && t < b; e.style.opacity = v ? Math.min(1, seg(t, a, a + .15)) : 0; if (v) { const q = f(); K.pin(e, q[0], q[1], q[2]); e.style.transform = `scale(${mix(.6, 1, back(seg(t, a, a + .35)))})`; } });
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
