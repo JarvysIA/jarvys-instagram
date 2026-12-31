@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.tt.h{font-size:108px}
+.lb{position:absolute;opacity:0}
+.gz{position:absolute;opacity:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#18314f,#08121f 70%);border:10px solid #fff;box-shadow:0 20px 60px rgba(11,27,46,.45)}
+.gz svg{width:100%;height:100%;display:block}
+.ph{position:absolute;opacity:0;background:#0b1b2e;border:10px solid #fff;border-radius:56px;box-shadow:0 20px 60px rgba(11,27,46,.45);text-align:center;color:#fff}
+.ph .hd{font-size:34px;color:#7fd3ff;letter-spacing:4px;margin-top:38px}
+.ph .pin2{font-size:70px;margin-top:14px}
+.ph .vv{font-size:150px;line-height:1;letter-spacing:-6px;color:#7ff0b3;margin-top:8px}
+.ph .un{font-size:40px;color:#cfe3f5}
+.big{position:absolute;opacity:0;left:0;right:0;text-align:center;font-size:120px;color:#fff;-webkit-text-stroke:16px #0b1b2e;paint-order:stroke fill}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D P03 (série "Por dentro do carro", com o Dr. Jarvys de blocos): Seu velocímetro mente? (31 s; AutoPapo 2018, 2022 e 23/01/2026, Vrum 25/06/2026) -->
+<div id="ui">
+  <div class="gz" id="gz"><svg viewBox="0 0 400 400" id="gsv"></svg></div>
+  <div class="ph" id="ph"><div class="hd">GPS</div><div class="pin2">📍</div><div class="vv" id="pv">95</div><div class="un">km/h</div></div>
+
+  <div class="ov tt h" data-a="-1" data-b="3.55" data-fx="fade" style="top:262px;font-size:88px;white-space:nowrap">Seu velocímetro<br><b style="font-size:118px">mente?</b></div>
+  <div class="ov row" data-a="-1" data-b="3.55" data-fx="fade" style="top:520px"><span class="chip y s">🔧 POR DENTRO DO CARRO</span></div>
+  <div class="ov row" data-a="2.35" data-b="3.55" style="top:625px"><span class="chip">😏 E É DE PROPÓSITO</span></div>
+
+  <div class="ov tt m" data-a="3.6" data-b="8.35" style="top:215px">Ele mede<br>a <b>rotação</b></div>
+  <div class="ov row" data-a="5.45" data-b="8.35" style="top:412px"><span class="chip s">📏 PELO TAMANHO DA RODA ORIGINAL</span></div>
+
+  <div class="ov tt m" data-a="8.4" data-b="12.45" style="top:215px">Marca um pouco<br><b>a mais</b></div>
+  <div class="ov row" data-a="10.55" data-b="12.45" style="top:412px"><span class="chip ok">✅ A MAIS: PODE</span></div>
+  <div class="ov row" data-a="11.65" data-b="12.45" style="top:527px"><span class="chip bad">❌ A MENOS: NÃO PODE</span></div>
+
+  <div class="ov tt m" data-a="12.5" data-b="15.9" style="top:215px">Marcou <b>100</b>?</div>
+  <div class="ov row" data-a="12.9" data-b="15.9" style="top:1000px;justify-content:flex-start;padding-left:118px"><span class="chip s">PAINEL</span></div>
+  <div class="ov row" data-a="14.65" data-b="15.9" style="top:1000px;justify-content:flex-end;padding-right:70px"><span class="chip ok s">REAL: PERTO DE 95</span></div>
+
+  <div class="ov tt m" data-a="15.95" data-b="20.1" style="top:215px">Roda <b>maior</b><br>que a original?</div>
+  <div class="ov row" data-a="17.2" data-b="20.1" style="top:412px"><span class="chip s">🔁 MESMAS VOLTAS, ANDA MAIS</span></div>
+  <div class="ov row" data-a="19.05" data-b="20.1" style="top:520px"><span class="chip bad">⚠️ MARCA A MENOS</span></div>
+
+  <div class="ov tt m" data-a="20.15" data-b="22.5" style="top:215px">A multa chega<br><b>sem você ver</b></div>
+  <div class="ov stamp" data-a="20.55" data-b="22.5" data-fx="stamp" data-rot="-6" style="top:440px"><span>MULTA!</span></div>
+
+  <div class="ov tt m" data-a="22.55" data-b="24.45" style="top:262px">Confia<br>no <b>painel</b>?</div>
+  <div class="ov row" data-a="22.6" data-b="24.45" style="top:470px"><span class="chip">📲 MANDA PRA QUEM CONFIA</span></div>
+
+  <div class="ov tt m" data-a="24.5" data-b="27.25" style="top:215px">Já comparou<br>com o <b>GPS?</b></div>
+  <div class="ov row" data-a="26.0" data-b="27.25" style="top:880px"><span class="chip y">💬 COMENTA AÍ: JÁ OU NUNCA</span></div>
+
+  <div class="ov end g" data-a="27.27" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="27.5" data-fx="up" style="top:552px">Seu carro por dentro,<br>toda semana.</div>
+  <div class="ov end" data-a="27.8" style="top:690px"><span class="btn">Segue @jarvys.ia</span></div>
+  <div class="ov end url" data-a="28.3" data-fx="up" style="top:845px;font-size:48px">App 100% grátis · jarvys.com.br</div>
+
+  <span class="lb chip y s" id="lSen">SENSOR</span><span class="lb chip s" id="lRod">RODA</span>
+  <span class="lb chip s" id="lOri">ORIGINAL</span><span class="lb chip bad s" id="lMai">MAIOR</span>
+  <div id="flash"></div>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 31;
+const W0 = [0,0.267,0.96,1.68,1.8,1.92,2.16,3.2,3.36,3.92,4.08,4.16,5,5.08,5.24,5.68,6,6.24,6.68,6.8,7.04,8,8.24,8.84,9.36,9.52,9.84,9.96,10.2,10.32,10.92,11.28,11.44,12.08,12.48,13.12,13.36,13.52,13.84,14.12,14.24,15.52,15.64,16.56,16.92,17.04,17.36,17.68,17.9,18.18,18.4,18.64,18.92,19.04,19.72,19.8,19.92,20.28,20.64,20.84,21.2,22.12,22.4,22.533,22.8,23.12,23.32,24.04,24.24,24.6,24.68,24.8,25.84,26.2,26.64,26.84,26.987,27.04];
+const TXT = "Seu velocímetro mente, e é de propósito! Um sensor mede a rotação, e o painel calcula pelo tamanho da roda original. As montadoras calibram pra marcar um pouco a mais, nunca a menos. Marcou 100? Você deve estar perto de 95. Mas cuidado: roda ou pneu maior que o original faz marcar a menos, e a multa chega sem você perceber. Manda pra quem confia no painel. Já comparou com o GPS? Comenta aí e segue o Jarvys!".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 28.4);
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2;
+
+// ---------- velocímetro em SVG (0 a 200 km/h em 240 graus)
+(() => {
+  let h = '<circle cx="200" cy="200" r="170" fill="none" stroke="#1f3b5c" stroke-width="6"/>';
+  h += '<path d="M ' + (200 + 160 * Math.cos(Math.PI * (210 - 192) / 180)) + ' ' + (200 - 160 * Math.sin(Math.PI * (210 - 192) / 180)) + ' A 160 160 0 0 0 ' + (200 + 160 * Math.cos(Math.PI * (210 - 240) / 180)) + ' ' + (200 - 160 * Math.sin(Math.PI * (210 - 240) / 180)) + '" fill="none" stroke="#ff3b30" stroke-width="12"/>';
+  for (let v = 0; v <= 200; v += 10) { const a = Math.PI * (210 - v * 1.2) / 180, r1 = v % 40 ? 150 : 138, c = Math.cos(a), sn = Math.sin(a); h += `<line x1="${200 + r1 * c}" y1="${200 - r1 * sn}" x2="${200 + 166 * c}" y2="${200 - 166 * sn}" stroke="#fff" stroke-width="${v % 40 ? 3 : 7}"/>`; if (v % 40 == 0) h += `<text x="${200 + 108 * c}" y="${200 - 108 * sn + 12}" fill="#cfe3f5" font-size="34" text-anchor="middle" font-family="Inter" font-weight="800">${v}</text>`; }
+  h += '<text x="200" y="300" fill="#fff" font-size="64" text-anchor="middle" font-family="Inter" font-weight="800" id="gv">0</text><text x="200" y="336" fill="#7fd3ff" font-size="24" text-anchor="middle" font-family="Inter" font-weight="800">km/h</text>';
+  h += '<g id="nd"><polygon points="196,200 204,200 201,52 199,52" fill="#ff8a3d"/></g><circle cx="200" cy="200" r="18" fill="#ffd21f" stroke="#0b1b2e" stroke-width="5"/>';
+  $('gsv').innerHTML = h;
+})();
+const gauge = (o, x, y, sz, v) => { const e = $('gz'); e.style.opacity = o; if (o <= 0) return; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = e.style.height = sz + 'px'; $('nd').setAttribute('transform', `rotate(${-120 + v * 1.2} 200 200)`); $('gv').textContent = Math.round(v); };
+const phone = (o, x, y, w, h, v) => { const e = $('ph'); e.style.opacity = o; if (o <= 0) return; Object.assign(e.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); $('pv').textContent = Math.round(v); };
+
+// ---------- roda de frente (eixo em z): pneu, aro, raios e a roda dentada que o sensor lê
+function roda(p, r) {
+  const g = grp(0, 0, 0, p), spin = grp(0, 0, 0, g);
+  const pn = cyl(r, r, r * .5, 0x20262e, 0, 0, 0, spin, 28); pn.rotation.x = Math.PI / 2;
+  for (let i = 0; i < 14; i++) { const b = grp(0, 0, 0, spin); b.rotation.z = i * TAU / 14; box(r * .16, r * .12, r * .52, 0x2c343e, 0, r * .97, 0, b); } // gomos
+  const aro = cyl(r * .64, r * .64, r * .54, 0xcfd8e2, 0, 0, 0, spin, 20); aro.rotation.x = Math.PI / 2;
+  for (let i = 0; i < 5; i++) { const b = grp(0, 0, r * .28, spin); b.rotation.z = i * TAU / 5; box(r * .14, r * .5, r * .08, 0x8f9aa6, 0, r * .3, 0, b); }
+  const cubo = cyl(r * .16, r * .16, r * .6, 0x55626f, 0, 0, 0, spin, 10); cubo.rotation.x = Math.PI / 2;
+  g.spin = spin; return g;
+}
+const dentes = (p, r, n, z) => { const d = grp(0, 0, z, p); for (let i = 0; i < n; i++) { const b = grp(0, 0, 0, d); b.rotation.z = i * TAU / n; box(r * .18, r * .22, .2, 0xffd21f, 0, r, 0, b); } cyl(r * .9, r * .9, .18, 0x55626f, 0, 0, -.05, d, 24).rotation.x = Math.PI / 2; return d; };
+
+// ================= ZONA A (origem): capa, perguntas e fecho
+K.ground(0, 0, 90, 0xe9eef3);
+const car = K.carro(s); car.position.set(-1.6, 0, -1.2); car.rotation.y = .5;
+const dr = K.drj(s);
+
+// ================= ZONA B (x = 200): a roda e o sensor; depois, roda original x roda maior
+K.ground(200, 0, 90, 0x0f2440);
+const B = grp(199.3, 2.6, 0);
+const rB = roda(B, 2.4); const tone = dentes(B, 1.15, 16, 1.0);
+const sen = grp(0, 1.15 + .55, 1.0, B); box(.55, .7, .5, M(0x2f3e52, { emissive: 0x38bdf8, emissiveIntensity: 0 }), 0, .2, 0, sen);
+const senL = box(.3, .2, .52, M(0x38bdf8, { emissive: 0x38bdf8, emissiveIntensity: 0 }), 0, -.2, 0, sen);
+box(.16, 2.2, .16, 0x0b1b2e, 0, 1.6, 0, sen);   // fio até o painel
+// cena da roda maior: duas pistas, uma em cima da outra
+const C2 = grp(200, 0, -20);
+box(16, .3, 1.6, 0x5d6672, 0, 4.25, 0, C2); box(16, .3, 1.6, 0x5d6672, 0, -.15, 0, C2);
+const rO = roda(C2, 1.4), rM = roda(C2, 1.9);
+const ini = [box(.12, 1.0, 1.7, 0xffffff, -5.0, 4.9, 0, C2), box(.12, 1.0, 1.7, 0xffffff, -5.0, .5, 0, C2)];
+const tr0 = box(1, .06, 1.62, 0x7fd3ff, 0, 4.42, 0, C2), tr1 = box(1, .06, 1.62, 0xff6b5e, 0, .02, 0, C2);
+
+// ================= ZONA C (x = -200): estrada com o carro andando e o radar
+K.ground(-200, 0, 120, 0xcfe0c4);
+const RD = grp(-200, 0, 0);
+box(90, .1, 7, 0x5d6672, 0, .05, 0, RD);
+const dash = [...Array(14)].map((_, i) => box(2, .04, .3, 0xffffff, 0, .12, 0, RD));
+const arv = [...Array(10)].map((_, i) => { const a = grp(0, 0, i % 2 ? -7 : -9.5, RD); box(.5, 1.6, .5, 0x7a5232, 0, .8, 0, a); box(2, 2, 2, i % 3 ? 0x3c9a55 : 0x2f8a48, 0, 2.4, 0, a); return a; });
+const car3 = K.carro(RD); car3.position.set(0, 0, .6);
+const radar = grp(0, 0, -5.0, RD); box(.3, 5.4, .3, 0x8f9aa6, 0, 2.7, 0, radar); box(1.2, .9, .8, 0x2f3e52, 0, 5.2, .3, radar);
+const lens = box(.5, .5, .1, M(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0 }), 0, 5.2, .75, radar);
+const placa = grp(0, 0, -5.0, RD); box(.15, 3, .15, 0x8f9aa6, 0, 1.5, 0, placa); cyl(.9, .9, .12, 0xffffff, 0, 3.4, 0, placa, 20).rotation.x = Math.PI / 2; cyl(.75, .75, .14, 0xe03437, 0, 3.4, .01, placa, 20).rotation.x = Math.PI / 2; cyl(.6, .6, .16, 0xffffff, 0, 3.4, .02, placa, 20).rotation.x = Math.PI / 2;
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [1.2, 4.6, 38], l: [1.2, 4.2, 0] }, { t: 3.55, p: [1.0, 4.5, 35.5], l: [1.2, 4.2, 0], e: 'lin' },
+  { t: 3.55, p: [200.6, 3.6, 30], l: [200.2, 3.1, 0] }, { t: 8.35, p: [200.2, 3.4, 27.5], l: [200.2, 3.1, 0], e: 'lin' },
+  { t: 8.35, p: [-189, 6.8, 31], l: [-200.6, 2.0, 0] }, { t: 12.45, p: [-189.6, 6.6, 29], l: [-200.6, 2.0, 0], e: 'lin' },
+  { t: 12.45, p: [-205, 3.6, 24], l: [-199.5, 1.8, 0] }, { t: 15.9, p: [-204, 3.6, 22.5], l: [-199.5, 1.8, 0], e: 'lin' },
+  { t: 15.9, p: [200, 3.9, 21], l: [200, 3.9, -20] }, { t: 20.1, p: [200, 3.9, 20], l: [200, 3.9, -20], e: 'lin' },
+  { t: 20.1, p: [-187, 5.2, 25], l: [-199.5, 2.6, -1] }, { t: 22.5, p: [-187.6, 5.0, 23.5], l: [-199.5, 2.6, -1], e: 'lin' },
+  { t: 22.5, p: [6.0, 7.4, 32], l: [-.2, 2.4, 0] }, { t: 24.45, p: [5.4, 7.2, 30], l: [-.2, 2.4, 0], e: 'lin' },
+  { t: 24.45, p: [1.2, 4.6, 38], l: [1.2, 4.2, 0] }, { t: 27.25, p: [1.0, 4.5, 36], l: [1.2, 4.2, 0], e: 'lin' },
+  { t: 27.25, p: [0, 5.6, 36], l: [0, 4.3, 0] }, { t: 31.1, p: [0, 5.4, 33.5], l: [0, 4.2, 0], e: 'lin' },
+]);
+
+// ângulo da roda (somado quadro a quadro) para a zona B
+const rps = t => t < 3.55 ? 0 : t < 8.35 ? .25 + 1.4 * seg(t, 3.8, 6.5) : .8;
+const NT = Math.ceil(DUR * 60) + 2, aW = new Float32Array(NT); for (let i = 1; i < NT; i++) aW[i] = aW[i - 1] + TAU * rps(i / 60) / 60;
+const ang = t => { const x = Math.max(0, Math.min(NT - 2, t * 60)), i = Math.floor(x); return mix(aW[i], aW[i + 1], x - i); };
+const lbs = [[$('lSen'), 4.0, 8.35, () => [199.3 + 1.6, 2.6 + 1.9, 1.0]], [$('lRod'), 4.5, 8.35, () => [199.3 - 2.0, 2.6 + 2.9, 0]],
+  [$('lOri'), 16.3, 18.95, () => [200 + rO.position.x, 7.55, -20]], [$('lMai'), 16.5, 18.95, () => [200 + rM.position.x - 2.6, 3.0, -20]]];
+
+window.setT = t => {
+  const s2 = t >= 3.55 && t < 8.35, s5 = t >= 15.9 && t < 20.1;
+  const zb = s2 || s5, zc = (t >= 8.35 && t < 15.9) || (t >= 20.1 && t < 22.5), za = !zb && !zc;
+  K.fundo(zb ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(zb ? 200 : zc ? -200 : 0, s5 ? -20 : 0);
+  K.camAt(t, 0); K.cam.updateMatrixWorld();
+  // ---- zona A
+  const fim = t >= 27.25, capa = t < 3.55, s8 = t >= 24.45 && t < 27.25, s7 = t >= 22.5 && t < 24.45;
+  car.visible = s7; dr.visible = za || s2;
+  if (za && !fim) {
+    if (capa || s8) { dr.position.set(3.2, 0, 2); dr.rotation.y = -.35; dr.scale.setScalar(1); }
+    else { dr.position.set(3.0, 0, 2.2); dr.rotation.y = -.5; dr.scale.setScalar(.95); }
+    let be = -.4, bd = 0, boca = .2, cz = Math.sin(t * 3) * .06;
+    if (capa) { bd = t < 2.3 ? -2.0 : 2.5 + Math.sin(t * 6) * .12; be = -.3; boca = t < 2.3 ? .1 : .5; }        // mão no queixo, depois aponta
+    else if (s7) { be = -2.6; bd = 2.6; boca = .6 + .3 * Math.sin(t * 7); }
+    else if (s8) { bd = 2.3 + Math.sin(t * 5) * .15; be = -.2; boca = .35; }
+    dr.be.rotation.set(0, 0, be); dr.bd.rotation.set(0, 0, bd); dr.fala(boca); dr.cab.rotation.set(0, -.25, cz); dr.position.y = .06 * Math.abs(Math.sin(t * 5));
+  }
+  if (fim) {
+    dr.position.set(0, 0, 0); dr.rotation.y = 0; dr.scale.setScalar(Math.max(.001, .9 * back(seg(t, 27.25, 27.7))));
+    dr.fala(.12); dr.be.rotation.set(0, 0, 0); dr.bd.rotation.set(0, 0, 2.5 + Math.sin(t * 7) * .32); dr.cab.rotation.set(0, 0, Math.sin(t * 3.5) * .08); dr.position.y = .1 * Math.abs(Math.sin(t * 5));
+  }
+  // ---- zona B, cena 2: a roda e o sensor
+  B.visible = s2; C2.visible = s5;
+  if (s2) {
+    const a = ang(t); rB.spin.rotation.z = -a; tone.rotation.z = -a;
+    const ph = ((a * 16 / TAU) % 1 + 1) % 1, hit = ph < .35 ? 1 : 0;
+    senL.material.emissiveIntensity = hit * 2.2; sen.children[0].material.emissiveIntensity = hit * .35;
+    dr.position.set(202.7, 0, 2.2); dr.rotation.y = -.4; dr.scale.setScalar(.9);
+    dr.be.rotation.set(0, 0, -.2); dr.bd.rotation.set(0, 0, t > 4.2 ? 2.2 + Math.sin(t * 5) * .1 : 0); dr.fala(.25 + .15 * Math.sin(t * 8)); dr.cab.rotation.set(0, -.3, 0); dr.position.y = .05 * Math.abs(Math.sin(t * 5));
+  }
+  // ---- zona B, cena 5: mesmas voltas, a roda maior anda mais
+  if (s5) {
+    const k = io(seg(t, 16.6, 19.0)), turns = .66 * k, aa = turns * TAU;
+    rO.position.set(-5.0 + aa * 1.4, 4.4 + 1.4, .0); rO.spin.rotation.z = -aa;
+    rM.position.set(-5.0 + aa * 1.9, 1.9, .0); rM.spin.rotation.z = -aa;
+    const d0 = aa * 1.4, d1 = aa * 1.9;
+    tr0.scale.x = Math.max(.001, d0); tr0.position.x = -5.0 + d0 / 2; tr1.scale.x = Math.max(.001, d1); tr1.position.x = -5.0 + d1 / 2;
+  }
+  // ---- zona C: estrada (o carro fica, o mundo passa)
+  if (zc) {
+    const v = t < 15.9 ? 9 : 11, off = t * v;
+    dash.forEach((m, i) => { m.position.x = ((i * 6 - off) % 84 + 84) % 84 - 42; });
+    arv.forEach((m, i) => { m.position.x = ((i * 9 + 3 - off * .9) % 90 + 90) % 90 - 45; });
+    car3.position.y = .03 * Math.sin(t * 30);
+    const r6 = t >= 20.1;
+    radar.visible = r6; placa.visible = t < 15.9;
+    placa.position.x = ((14 - (t - 8.35) * v) % 60 + 60) % 60 - 30;
+    if (r6) radar.position.x = 1.5 - (t - 20.5) * 6;
+    const fl = r6 ? Math.max(0, 1 - Math.abs(t - 20.5) / .12) : 0;
+    lens.material.emissiveIntensity = fl * 4; $('flash').style.opacity = fl * .75;
+  } else $('flash').style.opacity = 0;
+  // ---- painel e GPS por cima
+  let go = 0, gx = 0, gy = 0, gs = 0, gvv = 0, po = 0, px = 0, py = 0, pw = 0, phh = 0, pvv = 95;
+  const fi = (a, b) => Math.min(seg(t, a, a + .25), 1 - seg(t, b - .2, b));
+  if (capa) { go = fi(-1, 3.55); gx = 70; gy = 720; gs = 470; gvv = 100 + Math.sin(t * 7) * .6; }
+  if (s2) { go = fi(5.2, 8.35); gx = 745; gy = 500; gs = 270; gvv = 40 * rps(t) / 1.65; }
+  if (t >= 8.35 && t < 12.45) { go = fi(8.6, 12.45); gx = 720; gy = 640; gs = 300; gvv = 100 + Math.sin(t * 7) * .6; }
+  if (t >= 12.45 && t < 15.9) { go = fi(12.5, 15.9); gx = 70; gy = 520; gs = 450; gvv = 100 + Math.sin(t * 7) * .6; po = fi(14.2, 15.9); px = 600; py = 520; pw = 410; phh = 450; pvv = 95; }
+  if (s8) { go = fi(24.6, 27.25); gx = 70; gy = 430; gs = 410; gvv = 100 + Math.sin(t * 7) * .6; po = fi(25.1, 27.25); px = 600; py = 430; pw = 410; phh = 410; pvv = 95; }
+  gauge(go, gx, gy, gs, gvv); phone(po, px, py, pw, phh, pvv);
+  lbs.forEach(([e, a, b, f]) => { const v = t >= a && t < b; e.style.opacity = v ? Math.min(1, seg(t, a, a + .15)) : 0; if (v) { const q = f(); K.pin(e, q[0], q[1], q[2]); e.style.transform = `scale(${mix(.6, 1, back(seg(t, a, a + .35)))})`; } });
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
