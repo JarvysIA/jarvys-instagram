@@ -1,0 +1,190 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit3d.css">
+<style>
+.tt.h{font-size:108px}
+.lb{position:absolute;opacity:0}
+.gz{position:absolute;opacity:0;border-radius:64px;background:radial-gradient(circle at 50% 40%,#18314f,#08121f 72%);border:10px solid #fff;box-shadow:0 20px 60px rgba(11,27,46,.45)}
+.gz svg{width:100%;height:100%;display:block}
+</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="kit3d.js"></script>
+<!-- Reel 3D P04 (série "Por dentro do carro", com o Dr. Jarvys de blocos): De que lado fica o tanque? (28,5 s; AutoPapo/Boris Feldman 2018 e 2026, Olhar Digital 12/05/2026) -->
+<div id="ui">
+  <div class="gz" id="gz"><svg viewBox="0 0 400 400" id="gsv"></svg></div>
+
+  <div class="ov tt h" data-a="-1" data-b="2.95" data-fx="fade" style="top:262px;font-size:92px;white-space:nowrap">De que lado fica<br><b style="font-size:118px">o tanque?</b></div>
+  <div class="ov row" data-a="-1" data-b="2.95" data-fx="fade" style="top:520px"><span class="chip y s">🔧 POR DENTRO DO CARRO</span></div>
+  <div class="ov row" data-a="2.2" data-b="2.95" style="top:625px"><span class="chip">👀 OLHA O PAINEL</span></div>
+
+  <div class="ov tt m" data-a="3.0" data-b="8.75" style="top:215px">Do lado da bombinha<br>tem uma <b>setinha</b></div>
+  <div class="ov row" data-a="6.2" data-b="8.75" style="top:412px"><span class="chip ok">➡️ APONTA PRO LADO DA TAMPA</span></div>
+
+  <div class="ov tt m" data-a="8.8" data-b="12.2" style="top:215px">Seta pra<br><b>esquerda?</b></div>
+  <div class="ov row" data-a="10.0" data-b="12.2" style="top:412px"><span class="chip ok">⛽ TAMPA DO LADO DO MOTORISTA</span></div>
+
+  <div class="ov tt m" data-a="12.25" data-b="14.45" style="top:215px">Seta pra<br><b>direita?</b></div>
+  <div class="ov row" data-a="13.0" data-b="14.45" style="top:412px"><span class="chip ok">⛽ DO LADO DO PASSAGEIRO</span></div>
+
+  <div class="ov tt m" data-a="14.5" data-b="17.9" style="top:215px">E a <b>mangueira</b><br>do desenho?</div>
+  <div class="ov stamp" data-a="16.6" data-b="17.9" data-fx="stamp" data-rot="-6" style="top:1130px"><span>PODE ENGANAR!</span></div>
+  <div class="ov row" data-a="15.6" data-b="16.55" style="top:1180px"><span class="chip bad">❌ NÃO VAI POR ELA</span></div>
+
+  <div class="ov tt m" data-a="17.95" data-b="20.05" style="top:215px">Quase todo<br>carro <b>tem</b></div>
+  <div class="ov row" data-a="18.6" data-b="20.05" style="top:430px"><span class="chip ok">✅ É SÓ SEGUIR A SETINHA</span></div>
+
+  <div class="ov tt m" data-a="20.1" data-b="22.4" style="top:215px">Sempre erra<br>o lado <b>no posto?</b></div>
+  <div class="ov row" data-a="20.2" data-b="22.4" style="top:430px"><span class="chip">📲 MANDA PRA QUEM ERRA</span></div>
+
+  <div class="ov tt m" data-a="22.45" data-b="24.15" style="top:262px">O seu<br><b>tem?</b></div>
+  <div class="ov row" data-a="23.2" data-b="24.15" style="top:470px"><span class="chip y">💬 COMENTA AÍ: TEM OU NÃO</span></div>
+
+  <div class="ov end g" data-a="24.17" style="top:205px"><img src="icon-512.png"></div>
+  <div class="ov end sub" data-a="24.4" data-fx="up" style="top:552px">Seu carro por dentro,<br>toda semana.</div>
+  <div class="ov end" data-a="24.7" style="top:690px"><span class="btn">Segue @jarvys.ia</span></div>
+  <div class="ov end url" data-a="25.2" data-fx="up" style="top:845px;font-size:48px">App 100% grátis · jarvys.com.br</div>
+
+  <span class="lb chip y s" id="lTE">TAMPA</span><span class="lb chip y s" id="lTD">TAMPA</span>
+  <span class="lb chip s" id="lMot">MOTORISTA</span><span class="lb chip s" id="lPas">PASSAGEIRO</span>
+  <span class="lb chip bad s" id="lErr">🤦 A TAMPA É DO OUTRO LADO</span>
+</div>
+<script>
+const { T, s, seg, io, out, back, mix, box, cyl, grp, M } = K;
+const VO = .4, DUR = 28.5;
+const W0 = [0, 0.32, 0.44, 0.56, 0.853, 1, 1.16, 1.84, 1.973, 2.16, 2.96, 3.08, 3.32, 3.44, 3.8, 3.92, 4.64, 4.8, 5.04, 5.84, 6.12, 6.56, 6.76, 7.08, 7.28, 7.56, 7.68, 8.48, 8.76, 8.88, 9.76, 10.08, 10.16, 10.44, 10.64, 11.52, 11.8, 11.92, 12.72, 12.88, 13.16, 13.28, 14.16, 14.4, 14.72, 14.92, 15.16, 15.52, 15.72, 16.4, 16.56, 16.88, 17.6, 18.08, 18.4, 18.72, 18.84, 19.04, 19.76, 20, 20.12, 20.4, 20.72, 20.92, 21, 21.28, 21.52, 22.08, 22.16, 22.4, 22.96, 23.36, 23.68, 23.84, 24.04, 24.16];
+const TXT = "Sabe de que lado fica o tanque? Olha o painel! Do lado da bombinha de combustível tem uma setinha. Ela aponta pro lado da tampa do tanque. Seta pra esquerda? Tampa do lado do motorista. Seta pra direita? Do lado do passageiro. E não vai pela mangueira do desenho: ela pode enganar. Quase todo carro tem a setinha. Manda pra quem sempre erra o lado no posto. O seu tem? Comenta aí e segue o Jarvys!".split(' ');
+K.setCaps(TXT, W0.map(w => w + VO), 25.3);
+const $ = id => document.getElementById(id);
+
+// ---------- marcador de combustível em SVG: arco, ponteiro, bombinha com mangueira e a setinha
+(() => {
+  const P = (a, r) => [200 + r * Math.cos(a), 215 - r * Math.sin(a)];
+  let h = '';
+  const a0 = Math.PI * .85, a1 = Math.PI * .15;
+  const [x0, y0] = P(a0, 150), [x1, y1] = P(a1, 150), [xr, yr] = P(Math.PI * .72, 150);
+  h += `<path d="M ${x0} ${y0} A 150 150 0 0 1 ${x1} ${y1}" fill="none" stroke="#1f3b5c" stroke-width="18" stroke-linecap="round"/>`;
+  h += `<path d="M ${x0} ${y0} A 150 150 0 0 1 ${xr} ${yr}" fill="none" stroke="#ff3b30" stroke-width="18" stroke-linecap="round"/>`;
+  for (let k = 0; k <= 4; k++) { const a = a0 + (a1 - a0) * k / 4, [xa, ya] = P(a, 126), [xb, yb] = P(a, 162); h += `<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="#fff" stroke-width="${k % 2 ? 4 : 8}"/>`; }
+  const [l0x, l0y] = P(a0, 100), [l1x, l1y] = P(a1, 100);
+  h += `<text x="${l0x + 6}" y="${l0y + 14}" fill="#cfe3f5" font-size="38" text-anchor="middle" font-family="Inter" font-weight="800">0</text><text x="${l1x - 6}" y="${l1y + 14}" fill="#cfe3f5" font-size="38" text-anchor="middle" font-family="Inter" font-weight="800">1</text>`;
+  h += '<g id="nd"><polygon points="195,215 205,215 201,88 199,88" fill="#ff8a3d"/></g><circle cx="200" cy="215" r="16" fill="#ffd21f" stroke="#0b1b2e" stroke-width="5"/>';
+  // bombinha (corpo, visor, base) e mangueira (id hose, lado trocável)
+  h += '<g id="pump"><rect x="168" y="262" width="58" height="82" rx="8" fill="#fff"/><rect x="178" y="272" width="38" height="24" rx="4" fill="#0b1b2e"/><rect x="160" y="340" width="74" height="12" rx="4" fill="#fff"/>';
+  h += '<g id="hose"><path d="M 226 280 C 252 280 254 300 254 320 L 254 336" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="246" y="330" width="16" height="16" rx="3" fill="#fff"/><circle id="hring" cx="248" cy="312" r="44" fill="none" stroke="#ff3b30" stroke-width="8" opacity="0"/></g></g>';
+  // setinha (id arw): triângulo que aponta para fora
+  h += '<g id="arw"><circle id="aglow" cx="0" cy="0" r="40" fill="#ffd21f" opacity="0"/><polygon points="-18,-22 -18,22 22,0" fill="#ffd21f" stroke="#0b1b2e" stroke-width="3"/></g>';
+  $('gsv').innerHTML = h;
+})();
+// dir: -1 esquerda, +1 direita. hose: -1 ou +1. hoseHi e arrHi de 0 a 1.
+const gauge = (o, x, y, sz, t, dir, hose, hoseHi, arrHi) => {
+  const e = $('gz'); e.style.opacity = o; if (o <= 0) return;
+  e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = e.style.height = sz + 'px';
+  $('nd').setAttribute('transform', `rotate(${38 + Math.sin(t * 1.3) * 2} 200 215)`);   // perto de 3/4 de tanque
+  $('hose').setAttribute('transform', hose > 0 ? '' : 'translate(394 0) scale(-1 1)');
+  $('hring').setAttribute('opacity', hoseHi);
+  const pul = 1 + arrHi * (.18 + .14 * Math.sin(t * 9));
+  $('arw').setAttribute('transform', `translate(${200 + dir * 96} 304) scale(${dir * pul} ${pul})`);
+  $('aglow').setAttribute('opacity', arrHi * (.35 + .25 * Math.sin(t * 9)));
+};
+
+// tampas do tanque nos dois lados (o carro do kit tem a frente em +x; lado direito em +z)
+function tampas(car) {
+  const mk = z => box(.7, .6, .08, M(0x2a3340, { emissive: 0xffd21f, emissiveIntensity: 0 }), -2.2, 1.95, z, car);
+  const halo = z => { const m = box(1.8, .06, 1.2, M(0xffd21f, { emissive: 0xffd21f, emissiveIntensity: 1, transparent: true, opacity: 0 }), -2.2, .08, z, car); m.castShadow = false; return m; };
+  return { E: mk(-1.49), D: mk(1.49), hE: halo(-2.3), hD: halo(2.3) };
+}
+function acende(tp, lado, k) {
+  tp.E.material.emissiveIntensity = lado < 0 ? k * 1.6 : 0; tp.D.material.emissiveIntensity = lado > 0 ? k * 1.6 : 0;
+  tp.hE.material.opacity = lado < 0 ? k * .55 : 0; tp.hD.material.opacity = lado > 0 ? k * .55 : 0;
+}
+
+// ================= ZONA A (origem): posto com a bomba do lado errado, perguntas e fecho
+K.ground(0, 0, 90, 0xe9eef3);
+const posto = grp(0, 0, 0);
+const car = K.carro(posto); car.position.set(-2.2, 0, -1.6);
+const tpA = tampas(car);
+box(4.2, .25, 2.0, 0xd5dbe1, -4.4, .12, 1.5, posto);                            // ilha da bomba
+const bomba = grp(-4.9, .25, 1.5, posto);
+box(1.6, 4.2, 1.2, 0xf4f7fa, 0, 2.1, 0, bomba); box(1.7, .5, 1.3, 0x0a84d6, 0, 4.35, 0, bomba); box(1.7, .4, 1.3, 0xffd21f, 0, .2, 0, bomba);
+box(1.2, .8, .06, 0x0b1b2e, 0, 3.2, .62, bomba); box(.9, .25, .07, M(0x7CFF6B, { emissive: 0x7CFF6B, emissiveIntensity: .8 }), 0, 3.25, .64, bomba);
+box(.5, .7, .3, 0x20262e, .95, 2.2, .2, bomba);                                 // bico no suporte
+const mg = [...Array(7)].map((_, i) => box(.16, .16, .7, 0x20262e, .95 + .1 * i, 1.9 - .22 * i, .2 + .08 * i, bomba));
+const dr = K.drj(s);
+
+// ================= ZONA B (x = 200, fundo escuro): carro visto de trás e de cima, com as duas tampas
+K.ground(200, 0, 90, 0x0f2440);
+const carB = K.carro(); carB.position.set(200, 0, -2.5); carB.rotation.y = Math.PI / 2;     // frente para -z (para longe da câmera)
+const tpB = tampas(carB);
+const faixa = [...Array(8)].map((_, i) => box(.3, .04, 1.6, 0xffffff, 200 - 4.6, .1, -14 + i * 4));
+const faixa2 = [...Array(8)].map((_, i) => box(.3, .04, 1.6, 0xffffff, 200 + 4.6, .1, -14 + i * 4));
+
+// ================= CÂMERA
+K.camKeys([
+  { t: 0, p: [-0.4, 4.6, 38], l: [-0.6, 4.2, 0] }, { t: 2.95, p: [-0.5, 4.5, 35.5], l: [-0.6, 4.2, 0], e: 'lin' },
+  { t: 2.95, p: [200.6, 7.5, 30], l: [200.2, 4.5, 0] }, { t: 8.75, p: [200.2, 7.2, 27.5], l: [200.2, 4.5, 0], e: 'lin' },
+  { t: 8.75, p: [200, 38, 19], l: [200, 0, -2.6] }, { t: 14.45, p: [200, 36.5, 18], l: [200, 0, -2.6], e: 'lin' },
+  { t: 14.45, p: [200.6, 7.5, 30], l: [200.2, 4.5, 0] }, { t: 17.9, p: [200.2, 7.2, 28], l: [200.2, 4.5, 0], e: 'lin' },
+  { t: 17.9, p: [6.0, 7.4, 32], l: [-.6, 2.6, 0] }, { t: 20.05, p: [5.4, 7.2, 30.5], l: [-.6, 2.6, 0], e: 'lin' },
+  { t: 20.05, p: [-1.5, 6.2, 27], l: [-3.0, 2.4, 0] }, { t: 22.4, p: [-1.8, 6.0, 25], l: [-3.0, 2.4, 0], e: 'lin' },
+  { t: 22.4, p: [-0.4, 4.6, 38], l: [-0.6, 4.2, 0] }, { t: 24.15, p: [-0.5, 4.5, 36.5], l: [-0.6, 4.2, 0], e: 'lin' },
+  { t: 24.15, p: [0, 5.6, 36], l: [0, 4.3, 0] }, { t: 28.6, p: [0, 5.4, 33.5], l: [0, 4.2, 0], e: 'lin' },
+]);
+
+const lbs = [
+  [$('lTE'), 9.9, 12.2, () => K.wp(tpB.E).map((v, i) => v + [-.9, 1.6, 0][i])],
+  [$('lMot'), 99, 99, () => K.wp(tpB.E).map((v, i) => v + [-1.2, -1.3, 2.5][i])],
+  [$('lTD'), 12.9, 14.45, () => K.wp(tpB.D).map((v, i) => v + [.9, 1.6, 0][i])],
+  [$('lPas'), 99, 99, () => K.wp(tpB.D).map((v, i) => v + [1.2, -1.3, 2.5][i])],
+  [$('lErr'), 20.6, 22.4, () => [-2.2, 3.4, -1.6]],
+];
+
+window.setT = t => {
+  const sB = (t >= 2.95 && t < 8.75) || (t >= 14.45 && t < 17.9), sTop = t >= 8.75 && t < 14.45;
+  const zb = sB || sTop, za = !zb;
+  K.fundo(zb ? 'linear-gradient(#123052,#0b1b2e)' : 'linear-gradient(#a9d8f8,#e6f4ff)');
+  K.zone(zb ? 200 : -1, 0);
+  K.camAt(t, 0); K.cam.updateMatrixWorld();
+  const fim = t >= 24.15, capa = t < 2.95, s6 = t >= 17.9 && t < 20.05, s7 = t >= 20.05 && t < 22.4, s8 = t >= 22.4 && t < 24.15;
+  posto.visible = !fim; carB.visible = sTop;
+  faixa.concat(faixa2).forEach(m => m.visible = false);
+  // ---- mascote
+  dr.visible = za || sB;
+  if (za && !fim) {
+    dr.position.set(3.2, 0, 2); dr.rotation.y = -.35; dr.scale.setScalar(1);
+    let be = -.3, bd = 0, boca = .2, cz = Math.sin(t * 3) * .06, cy = -.25;
+    if (capa) { bd = t < 2.1 ? -2.0 : 2.5 + Math.sin(t * 6) * .12; boca = t < 2.1 ? .1 : .5; cz = t < 2.1 ? .15 : cz; }   // mão na cabeça, depois aponta pro painel
+    else if (s6) { bd = 2.6 + Math.sin(t * 5) * .15; be = -2.6 + Math.sin(t * 5) * .15; boca = .55; }                       // comemora
+    else if (s7) { bd = -2.35; be = -.2; boca = .15; cy = .3; cz = .12; }                                                     // mão na testa
+    else if (s8) { bd = 2.3 + Math.sin(t * 5) * .15; boca = .35; }
+    dr.be.rotation.set(0, 0, be); dr.bd.rotation.set(0, 0, bd); dr.fala(boca); dr.cab.rotation.set(0, cy, cz); dr.position.y = .06 * Math.abs(Math.sin(t * 5));
+  }
+  if (sB) {
+    dr.position.set(203.9, 0, 2.6); dr.rotation.y = -.45; dr.scale.setScalar(.95);
+    const nao = t >= 14.45 && t < 17.9;
+    dr.be.rotation.set(0, 0, -.2); dr.bd.rotation.set(0, 0, nao ? (t > 15.4 ? 2.3 + Math.sin(t * 9) * .25 : 0) : (t > 4.6 ? 2.2 + Math.sin(t * 5) * .1 : 0));
+    dr.fala(.25 + .15 * Math.sin(t * 8)); dr.cab.rotation.set(0, nao && t > 16.4 ? Math.sin(t * 10) * .35 : -.3, 0); dr.position.y = .05 * Math.abs(Math.sin(t * 5));
+  }
+  if (fim) {
+    dr.position.set(0, 0, 0); dr.rotation.y = 0; dr.scale.setScalar(Math.max(.001, .9 * back(seg(t, 24.15, 24.6))));
+    dr.fala(.12); dr.be.rotation.set(0, 0, 0); dr.bd.rotation.set(0, 0, 2.5 + Math.sin(t * 7) * .32); dr.cab.rotation.set(0, 0, Math.sin(t * 3.5) * .08); dr.position.y = .1 * Math.abs(Math.sin(t * 5));
+  }
+  // ---- tampas: zona A mostra a tampa do lado de lá (esquerdo, longe da bomba) só no "erra o lado"
+  acende(tpA, -1, s7 ? .6 + .4 * Math.sin(t * 8) : 0);
+  if (sTop) {
+    const lado = t < 12.2 ? -1 : 1, k0 = t < 12.2 ? 9.75 : 12.75;
+    acende(tpB, lado, seg(t, k0, k0 + .3) * (.75 + .25 * Math.sin(t * 8)));
+  } else acende(tpB, 0, 0);
+  // ---- marcador por cima
+  let go = 0, gx = 0, gy = 0, gs = 0, dir = 1, hose = 1, hh = 0, ah = 0;
+  const fi = (a, b) => Math.min(seg(t, a, a + .25), 1 - seg(t, b - .2, b));
+  if (capa) { go = fi(2.15, 3.2); gx = 80; gy = 700; gs = 430; dir = -1; hose = 1; ah = 0; }
+  if (t >= 2.95 && t < 8.75) { go = fi(2.95, 8.75); gx = 90; gy = 560; gs = 600; dir = -1; hose = 1; ah = seg(t, 5.2, 5.5); }
+  if (sTop) { go = fi(8.8, 14.45); gx = 730; gy = 560; gs = 290; dir = t < 12.2 ? -1 : 1; hose = t < 12.2 ? 1 : -1; ah = 1; }
+  if (t >= 14.45 && t < 17.9) { go = fi(14.45, 17.9); gx = 90; gy = 500; gs = 600; dir = -1; hose = 1; hh = seg(t, 15.4, 15.7) * (1 - seg(t, 16.6, 16.9)); ah = seg(t, 16.6, 16.9); }
+  if (s6) { go = fi(18.3, 20.05); gx = 80; gy = 560; gs = 380; dir = 1; hose = -1; ah = 1; }
+  if (s8) { go = fi(22.6, 24.15); gx = 80; gy = 640; gs = 400; dir = -1; hose = 1; ah = 1; }
+  gauge(go, gx, gy, gs, t, dir, hose, hh, ah);
+  lbs.forEach(([e, a, b, f]) => { const v = t >= a && t < b; e.style.opacity = v ? Math.min(1, seg(t, a, a + .15)) : 0; if (v) { const q = f(); K.pin(e, q[0], q[1], q[2]); e.style.transform = `scale(${mix(.6, 1, back(seg(t, a, a + .35)))})`; } });
+  K.ui(t); K.caps(t);
+  K.render();
+};
+window.setT(0); window.READY = true;
+</script></body></html>
